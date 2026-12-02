@@ -1927,5 +1927,3693 @@
         "section": "7 数据库专有规范"
       }
     ]
+  },
+  {
+    "id": "FDB001",
+    "topic": "适用范围",
+    "level": "基础",
+    "type": "single",
+    "stem": "《数据库设计开发规范》主要管理什么？",
+    "options": [
+      "数据库采购",
+      "数据库人员考勤",
+      "关系型数据库的设计和开发",
+      "数据分析报告的版式"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "管理对象是单体和分布式关系型数据库的设计和开发，面向数据设计、架构、开发和数据库管理人员。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "1 范围"
+      }
+    ]
+  },
+  {
+    "id": "FDB002",
+    "topic": "数据库术语",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "通用规范中，标为【分布式】的条款一律适用于任何分布式数据库。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "材料用【分布式】专指行内使用的 TDSQL 分布式数据库。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "3 术语和定义"
+      }
+    ]
+  },
+  {
+    "id": "FDB003",
+    "topic": "数据库术语",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "通用规范中，【单体】条款的适用范围包含 MySQL 和集中式 TDSQL。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "二者都在材料列举的单体关系型数据库范围内。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "3 术语和定义"
+      }
+    ]
+  },
+  {
+    "id": "FDB004",
+    "topic": "数据库术语",
+    "level": "基础",
+    "type": "single",
+    "stem": "客户付款后立即更新余额，属于哪类处理？",
+    "options": [
+      "OLAP",
+      "OLTP",
+      "冷库迁移",
+      "读写分离"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "OLTP 是联机事务处理，支付和余额更新都是典型的在线事务。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "3 术语和定义"
+      }
+    ]
+  },
+  {
+    "id": "FDB005",
+    "topic": "数据库术语",
+    "level": "基础",
+    "type": "single",
+    "stem": "分析人员在线汇总各地区季度交易量，主要属于哪类处理？",
+    "options": [
+      "OLTP",
+      "主备同步",
+      "OLAP",
+      "应用连接池管理"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "OLAP 是联机分析处理，按地区和时间汇总数据属于分析任务。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "3 术语和定义"
+      }
+    ]
+  },
+  {
+    "id": "FDB006",
+    "topic": "数据库术语",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "通用规范所说的“节点”指物理服务器节点。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "术语节将节点定义为物理服务器节点。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "3 术语和定义"
+      }
+    ]
+  },
+  {
+    "id": "FDB007",
+    "topic": "数据库术语",
+    "level": "基础",
+    "type": "single",
+    "stem": "按通用规范，一个 set 由几个主副本组成？",
+    "options": [
+      "没有主副本",
+      "一个主副本",
+      "两个主副本",
+      "主副本数量等于分片数量"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "一个 set 是一主多从的组织，能存一个或多个分片的数据。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "3 术语和定义"
+      }
+    ]
+  },
+  {
+    "id": "FDB008",
+    "topic": "数据库术语",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "TDSQL 集中式实例的全部数据存放在同一个 set 中。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "集中式实例有一组一主多从的副本，分布式实例则将分片存放在多个 set 中。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "3 术语和定义"
+      }
+    ]
+  },
+  {
+    "id": "FDB009",
+    "topic": "数据库术语",
+    "level": "基础",
+    "type": "single",
+    "stem": "通用规范里的“副本”由什么承载？",
+    "options": [
+      "一个应用线程",
+      "一个 MySQL 进程",
+      "一张业务表",
+      "一条 JDBC 连接"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "副本由节点上的一个 MySQL 进程承载。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "3 术语和定义"
+      }
+    ]
+  },
+  {
+    "id": "FDB010",
+    "topic": "数据库术语",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "使用 Hash、Range 或 List 按键值分散记录属于水平拆分。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "水平拆分根据分片键将记录分到不同的存放位置。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "3 术语和定义"
+      }
+    ]
+  },
+  {
+    "id": "FDB011",
+    "topic": "数据库术语",
+    "level": "基础",
+    "type": "single",
+    "stem": "一张表在多个物理节点存放，查询时逻辑上还是同一张表。这种拆分叫什么？",
+    "options": [
+      "垂直拆表",
+      "逻辑删除",
+      "分片",
+      "读写分离"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "材料将逻辑一表、数据在多个物理节点的水平拆分称为分片。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "3 术语和定义"
+      }
+    ]
+  },
+  {
+    "id": "FDB012",
+    "topic": "数据库术语",
+    "level": "基础",
+    "type": "single",
+    "stem": "按通用术语，同一张表的数据拆开后放进不同数据库实例，称为什么？",
+    "options": [
+      "分区",
+      "表空间隔离",
+      "列拆分",
+      "分库"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "分库的物理位置跨数据库实例，逻辑数据仍属于原表。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "3 术语和定义"
+      }
+    ]
+  },
+  {
+    "id": "FDB013",
+    "topic": "数据库术语",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "按通用规范，“分表”得到的各张表在逻辑上仍合为一张表。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "材料把分表定义为同一实例内的多张逻辑表。分区的数据仍属于同一张逻辑表。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "3 术语和定义"
+      }
+    ]
+  },
+  {
+    "id": "FDB014",
+    "topic": "数据库术语",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "按通用规范，分区的数据虽然物理存放分开，仍在同一实例、同一张逻辑表内。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "分区改变物理存储布局，表在逻辑上仍是一张。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "3 术语和定义"
+      }
+    ]
+  },
+  {
+    "id": "FDB015",
+    "topic": "数据库术语",
+    "level": "基础",
+    "type": "single",
+    "stem": "一张配置表在每个节点上都保留完整副本。它是哪一类表？",
+    "options": [
+      "单片表",
+      "分区表",
+      "广播表",
+      "本地临时表"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "广播表在每个节点保留完整数据。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "3 术语和定义"
+      }
+    ]
+  },
+  {
+    "id": "FDB016",
+    "topic": "数据库术语",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "分布式实例中的普通单片表会把完整数据复制到每个节点。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "单片表的数据通常集中在一个节点。每个节点都有全量数据是广播表的特征。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "3 术语和定义"
+      }
+    ]
+  },
+  {
+    "id": "FDB017",
+    "topic": "数据库术语",
+    "level": "基础",
+    "type": "single",
+    "stem": "客户、账号和二者之间的归属关系属于哪类业务表数据？",
+    "options": [
+      "参数表",
+      "日志表",
+      "业务流水表",
+      "业务模型表"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "业务模型表表达业务实体及其关联关系。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "3 术语和定义"
+      }
+    ]
+  },
+  {
+    "id": "FDB018",
+    "topic": "数据库术语",
+    "level": "基础",
+    "type": "single",
+    "stem": "订单状态、交易结果和交易处理时间主要适合放在哪类表？",
+    "options": [
+      "参数表",
+      "业务流水表",
+      "审计日志表",
+      "数据字典表"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "业务流水表记录业务开展过程及其状态。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "3 术语和定义"
+      }
+    ]
+  },
+  {
+    "id": "FDB019",
+    "topic": "数据库术语",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "记录审计事件和系统报文、但不承担业务状态存储的表，按材料属于日志表。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "日志表用来记录操作、审计和交互，业务流水表才记录业务状态。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "3 术语和定义"
+      }
+    ]
+  },
+  {
+    "id": "FDB020",
+    "topic": "总体设计",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "规范建议把本可在应用完成的计算优先放进数据库。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "数据库应尽量专注基础读写，能移到应用侧的计算可由应用横向扩展承担。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.1 总体规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB021",
+    "topic": "总体设计",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "普通在线 SQL 中的 BEGIN/END、LOOP 等复合语句属于强制限制；材料对批量场景另有例外。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "复合语句限制条款明确保留批量例外。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.1 总体规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB022",
+    "topic": "总体设计",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "普通应用只要连接了主库，就可以执行主备同步相关的 SQL。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "通用规范对主备同步相关 SQL 有强制使用限制。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.1 总体规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB023",
+    "topic": "总体设计",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "图片和文件应放在数据库之外。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "通用总体规范明确禁止把图片和文件存入数据库。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.1 总体规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB024",
+    "topic": "总体设计",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "未经验证的数据库新功能，只要能提升理论性能，就可以直接在核心交易中使用。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "总体规范明确限制未经验证或用途不明确的新功能。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.1 总体规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB025",
+    "topic": "总体设计",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "应用侧应尽量避免显式加锁。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "通用总体规范将避免应用程序显式加锁列为推荐项。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.1 总体规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB026",
+    "topic": "总体设计",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "经常一起查询，但更新频率不同的两组字段，可以评估拆到不同的表。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "更新频率差异大时，规范建议评估拆分，以提高更新效率。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.1 总体规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB027",
+    "topic": "总体设计",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "通用规范把在普通在线业务中使用视图、触发器和游标列为推荐做法。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "规范建议避免使用这些数据库对象，同时对 OLAP 的存储过程用途留有例外。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.1 总体规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB028",
+    "topic": "总体设计",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "按通用总体规范，OLAP 场景可以使用存储过程。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "一般场景推荐避免存储过程，材料明确给 OLAP 保留例外。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.1 总体规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB029",
+    "topic": "总体设计",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "通用总体规范推荐普通在线应用优先用临时表处理查询。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "通用规范建议避免使用临时表，批量场景例外。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.1 总体规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB030",
+    "topic": "总体设计",
+    "level": "基础",
+    "type": "single",
+    "stem": "普通 OLTP 查询应怎样使用绑定变量？",
+    "options": [
+      "只有排序时使用",
+      "只有涉及分片时使用",
+      "尽可能使用",
+      "全部改成拼接字面量"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "通用规范建议 OLTP 尽可能使用绑定变量，可减少重复解析开销。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.1 总体规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB031",
+    "topic": "总体设计",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "一个批量任务的不同参数值对应数据量差异很大，仍应无条件复用同一个绑定变量执行计划。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "数据分布明显偏斜时，材料建议评估避免绑定变量，让数据库按取值重新生成执行计划。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.1 总体规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB032",
+    "topic": "总体设计",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "上线前应估算数据量、访问量以及它们的增长，提前识别瓶颈。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "总体规范建议新项目上线或旧项目重构前做容量和访问评估。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.1 总体规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB033",
+    "topic": "架构设计",
+    "level": "基础",
+    "type": "single",
+    "stem": "单体数据库应对在线数据量增长时，通用规范建议优先评估哪组方案？",
+    "options": [
+      "强制分库分表",
+      "只调大连接池",
+      "分区、读写分离或冷热库",
+      "只加应用缓存"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "单体环境可考虑分区、读写分离和冷热库，材料指出分库分表对应用侵入较强。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.2 数据库架构设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB034",
+    "topic": "架构设计",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "同一分库分表方案中的各分库、分表必须保持结构一致。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "一致的物理结构是分库分表条款的强制要求。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.2.1 分库、分表设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB035",
+    "topic": "架构设计",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "订单数据分库后，应用可以直接 UPDATE 已有订单的分库键。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "通用规范禁止修改用于分库或分表定位的键值。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.2.1 分库、分表设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB036",
+    "topic": "架构设计",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "应用采用分库分表后，需自行定位记录所在的库和表。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "材料指出业务操作需要带库表定位，跨库表整合和排序由应用完成。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.2.1 分库、分表设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB037",
+    "topic": "架构设计",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "应控制在线库规模，并定期把历史数据转存到历史库。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "这两项写在通用分库分表规范的强制条款中。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.2.1 分库、分表设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB038",
+    "topic": "分区",
+    "level": "基础",
+    "type": "single",
+    "stem": "按通用分区规范，单表数据量超过多少行时应采用分区设计？",
+    "options": [
+      "10 万行",
+      "100 万行",
+      "500 万行",
+      "1000 万行"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "通用规范规定单表超过 1000 万行应分区。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.2.2 分区设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB039",
+    "topic": "分区",
+    "level": "基础",
+    "type": "single",
+    "stem": "按通用分区规范，每个分区的数据量不应超过多少行？",
+    "options": [
+      "100 万行",
+      "1000 万行",
+      "2000 万行",
+      "5000 万行"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "同一条款还限制每个分区不超过 1000 万行。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.2.2 分区设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB040",
+    "topic": "分区",
+    "level": "基础",
+    "type": "single",
+    "stem": "哪类表更适合按业务日期分区？",
+    "options": [
+      "没有保存期限的配置表",
+      "每天都要调整表结构的表",
+      "结构长期稳定、定期清理历史数据的流水表",
+      "记录数始终很少的枚举表"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "长期结构稳定且需要定期裁剪数据的表适合分区，材料以日志流水表为例。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.2.2 分区设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB041",
+    "topic": "分区",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "查询日期分区表时，建议在 WHERE 中带上日期分区键。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "用分区键限制条件有助于数据库定位所需分区。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.2.2 分区设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB042",
+    "topic": "分区",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "按通用规范，分区表应优先使用全局索引，以确保分区截断后索引有效。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "通用规范要求分区表使用本地索引，意在避免 TRUNCATE 分区后全局索引失效。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.2.2 分区设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB043",
+    "topic": "分区",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "按保留期清理分区时，执行前要核对目标分区，执行后要检查索引。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "通用规范要求防止误清理，并在清理后核验索引。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.2.2 分区设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB044",
+    "topic": "分区",
+    "level": "基础",
+    "type": "single",
+    "stem": "通用规范建议用什么方式清理已经确认过期的分区数据？",
+    "options": [
+      "按行 UPDATE",
+      "导出后直接删除表文件",
+      "对目标分区执行 TRUNCATE",
+      "改名后保留分区数据"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "通过核对后，材料建议用 TRUNCATE 清理相关分区的数据。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.2.2 分区设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB045",
+    "topic": "分区",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "清理过期分区后发现全局索引失效，需要重建失效索引。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "分区清理后的索引有效性检查和失效索引重建均有规定。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.2.2 分区设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB046",
+    "topic": "读写分离",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "必须立即读取刚写入余额的 SELECT 可以直接读从库。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "对主从延迟高度敏感的 SELECT 不允许使用读写分离。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.2.3 读写分离设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB047",
+    "topic": "读写分离",
+    "level": "基础",
+    "type": "single",
+    "stem": "主库 CPU 使用率超过哪个值时，可考虑把部分一致性要求不高的业务切到读库？",
+    "options": [
+      "40%",
+      "50%",
+      "60%",
+      "80%"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "通用规范把大于 60% 作为可考虑读写分离的条件之一。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.2.3 读写分离设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB048",
+    "topic": "读写分离",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "可接受一定主从延迟的历史统计，可以评估使用读写分离。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "通用规范把历史查询、统计和复杂耗时查询列为可考虑的场景。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.2.3 读写分离设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB049",
+    "topic": "读写分离",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "通用规范推荐不经评估直接打开数据库的智能读写分离。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "材料建议根据实际情况决定，并指出智能读写分离可能影响性能。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.2.3 读写分离设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB050",
+    "topic": "读写分离",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "采用读写分离前，应评估所用数据库在主从切换时的行为。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "通用规范建议阅读具体数据库的推荐方案，避免切换影响业务。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.2.3 读写分离设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB051",
+    "topic": "读写分离",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "对主从延迟不敏感的夜间跑批应使用读写分离，可采用只读用户或 slave 提示。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "该读写分离条款将延迟不敏感的跑批列为强制场景。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.2.3 读写分离设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB052",
+    "topic": "冷热库",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "冷、热库对应库表的参数和结构需要一致。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "冷热库设计规范将对应参数和结构一致列为强制要求。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.2.4 冷热库设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB053",
+    "topic": "冷热库",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "数据已归档到冷库后，应用仍可直接更新其中的业务记录。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "对于已迁移的冷库数据，规范禁止 INSERT、UPDATE 和 DELETE。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.2.4 冷热库设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB054",
+    "topic": "冷热库",
+    "level": "基础",
+    "type": "single",
+    "stem": "为了便于转存后清理在线旧数据，材料建议按什么粒度分区？",
+    "options": [
+      "按客户组",
+      "按数据文件",
+      "按日或按月",
+      "每条记录单独划分"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "冷热库条款给出按月或按日分区的建议。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.2.4 冷热库设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB055",
+    "topic": "库设计",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "同一应用的连接、数据库、表和字段应保持字符集一致。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "库设计规范要求各层字符集一致，避免在存储或传输时出现编码不一致。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.3.1 库设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB056",
+    "topic": "库设计",
+    "level": "基础",
+    "type": "single",
+    "stem": "通用规范规定数据库名最多多少个字符？",
+    "options": [
+      "16",
+      "24",
+      "32",
+      "64"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "数据库名必须控制在 32 个字符以内。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.3.1 库设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB057",
+    "topic": "库设计",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "通用规范允许数据库名使用英文字母和下划线。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "规范要求用英文字母命名，符号仅允许下划线。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.3.1 库设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB058",
+    "topic": "库设计",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "单体数据库的多个应用应共享同一个数据表空间和索引表空间。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "单体应用应有专用表空间，数据和索引应分别存放，并提供专用临时表空间。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.3.1 库设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB059",
+    "topic": "库设计",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "通用规范建议将不同应用的数据分别放在不同的数据库。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "不同应用分库是库设计推荐项。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.3.1 库设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB060",
+    "topic": "库设计",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "同一模块涉及的多个表，各表前缀应尽量不同。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "库设计建议同一模块使用统一表名前缀。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.3.1 库设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB061",
+    "topic": "表设计",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "每张业务表都必须有主键，主键值不能被更新。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "通用表设计规范明确禁止无主键的表和更新主键值。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.3.2 表设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB062",
+    "topic": "表设计",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "按通用规范，业务表的主键正好由三个字段组成，满足主键字段数限制。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "材料要求主键字段少于三个，三个字段不满足要求。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.3.2 表设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB063",
+    "topic": "表设计",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "OLTP 表直接使用 VARCHAR(600) 存备注，满足通用表设计规范。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "通用规范禁止 OLTP 表使用 BLOB、TEXT 和超过 500 的 VARCHAR 等大字段。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.3.2 表设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB064",
+    "topic": "表设计",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "通用规范要求业务自己保证数据一致性，不使用外键作为保障。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "表设计节明确数据一致性从业务层控制。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.3.2 表设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB065",
+    "topic": "表设计",
+    "level": "基础",
+    "type": "single",
+    "stem": "哪项表名符合通用规范的命名要求？",
+    "options": [
+      "customer-order",
+      "khdd_x",
+      "customer_order",
+      "order#2025"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "应使用有意义的英文单词，只用字母、数字和下划线，同时避免数据库关键字。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.3.2 表设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB066",
+    "topic": "表设计",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "业务表必须设置表级注释。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "表设计规范要求填写表级 comment。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.3.2 表设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB067",
+    "topic": "表设计",
+    "level": "基础",
+    "type": "single",
+    "stem": "业务表采用逻辑删除时，is_delete 的值如何约定？",
+    "options": [
+      "1 表示未删除，0 表示已删除",
+      "1 和 0 均表示已删除",
+      "1 表示已删除，0 表示未删除",
+      "由每张表自行定义"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "材料规定 1 表示已删除，0 表示未删除。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.3.2 表设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB068",
+    "topic": "表设计",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "通用规范建议跨表同类字段保持类型、属性和长度一致。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "这样可以减少类型转换开销并保持数据定义一致。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.3.2 表设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB069",
+    "topic": "表设计",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "业务上重要的用户号或订单号，可考虑设置唯一索引。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "表设计节将重要业务特性字段的唯一索引列为推荐。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.3.2 表设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB070",
+    "topic": "表设计",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "通用规范要求所有表只能完全遵循规范化设计，任何反范式设计都禁止。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "材料推荐 BCNF 或 3NF，也允许按场景评估适当的反范式设计。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.3.2 表设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB071",
+    "topic": "表设计",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "为了减少查询关联，可以优先冗余频繁修改、参与唯一索引的字段。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "冗余字段应避开频繁修改、唯一索引和超长字段，并考虑一致性。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.3.2 表设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB072",
+    "topic": "表设计",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "通用规范建议一条数据库记录尽量不超过一个数据页或块。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "记录略超出一页也可能占用额外存储并影响性能。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.3.2 表设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB073",
+    "topic": "列设计",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "字段名以数字开头符合通用命名建议。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "通用规范建议避免数字开头，并避免两个下划线之间只包含数字。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.3.3 列设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB074",
+    "topic": "列设计",
+    "level": "基础",
+    "type": "single",
+    "stem": "业务状态枚举将来可能增加取值。按通用规范，应选哪类字段表达状态？",
+    "options": [
+      "ENUM",
+      "SET",
+      "TINYINT 或 SMALLINT",
+      "CHAR(1) 存枚举说明"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "ENUM 和 SET 增加枚举项涉及 DDL，规范要求使用 TINYINT 或 SMALLINT。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.3.3 列设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB075",
+    "topic": "列设计",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "列名最多 32 个字符，只能使用小写字母、数字和下划线。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "列长和允许的字符是通用列设计的强制要求。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.3.3 列设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB076",
+    "topic": "列设计",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "如果一张表有表级 comment，新增列就可以省略列级 comment。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "表级和列级注释分别有要求。新列必须填写自己的注释。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.3.3 列设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB077",
+    "topic": "列设计",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "列的业务含义或状态取值发生变化时，应同步更新注释。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "材料要求注释跟随字段含义和状态设置调整。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.3.3 列设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB078",
+    "topic": "列设计",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "已有 VARCHAR(10) 字段可以直接改成 DECIMAL，只要应用已经同步修改。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "材料把 VARCHAR(10) 改为 DECIMAL 列为禁止的类型不兼容修改示例。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.3.3 列设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB079",
+    "topic": "列设计",
+    "level": "基础",
+    "type": "single",
+    "stem": "按通用列规范，字符串长度可能超过多少时，才可以考虑 TEXT、LONG 或 CLOB？",
+    "options": [
+      "500",
+      "1000",
+      "2000",
+      "20000"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "材料给出的门槛是字符串量可能超过 20000。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.3.3 列设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB080",
+    "topic": "列设计",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "按通用规范，业务确需使用 TEXT、LONG 或 CLOB 时，应将大字段与原表主键一起另表存放。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "材料要求把这类大文本从原表拆开，并保留原表主键供关联。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.3.3 列设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB081",
+    "topic": "列设计",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "通用规范建议为很长的 VARCHAR、TEXT、BLOB 或 VARBINARY 评估拆表。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "这类字段超过一定长度可能使用溢出页，材料建议同原表主键另表存放。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.3.3 列设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB082",
+    "topic": "列设计",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "订单状态更新时，应顺便覆盖原有的 create_time。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "create_time 在生成后不得修改，业务相关的行更新应同步更新 update_time。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.3.3 列设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB083",
+    "topic": "列设计",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "业务表必须包含创建时间和最后更新时间。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "材料要求业务表由 create_time 和 update_time 等字段记录这两个时间。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.3.3 列设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB084",
+    "topic": "列设计",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "通用规范建议为 update_time 建索引，或让它成为联合索引的首列。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "更新时点需要用于查询时，可利用该索引。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.3.3 列设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB085",
+    "topic": "列设计",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "需要精确到分的交易金额，优先用 DOUBLE 存储。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "浮点类型可能出现精度误差。材料推荐 DECIMAL，或将金额换成分、厘后使用整数。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.3.3 列设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB086",
+    "topic": "列设计",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "通用规范推荐用 UNSIGNED TINYINT 保存是否类标志，1 表示是、0 表示否。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "规范同时建议使用 is_xxx 或 isxxx 的字段名表达是与否。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.3.3 列设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB087",
+    "topic": "列设计",
+    "level": "基础",
+    "type": "single",
+    "stem": "按通用规范，一列 IPv4 地址推荐采用哪种类型？",
+    "options": [
+      "VARCHAR",
+      "CHAR(15)",
+      "INT",
+      "DOUBLE"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "IPv4 地址推荐使用 INT，不推荐 CHAR(15)。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.3.3 列设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB088",
+    "topic": "列设计",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "内容长度几乎相同的固定格式字符串，可以考虑用 CHAR。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "通用规范建议此场景采用定长字符类型。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.3.3 列设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB089",
+    "topic": "列设计",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "手机号字符串和业务日期都可以统一用 VARCHAR，不需要考虑数据自身的类型。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "材料建议使用字段固有类型，例如日期使用适合的日期时间类型。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.3.3 列设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB090",
+    "topic": "列设计",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "通用规范建议 VARCHAR 长度尽量小于 1000。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "字符列长度应按实际需求选择，以减少表和索引存储。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.3.3 列设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB091",
+    "topic": "列设计",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "通用规范提示可按需预留少量冗余字段，以减少将来影响较大的 DDL。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "这是材料列出的提示项，字段数量应结合实际设计。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.3.3 列设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB092",
+    "topic": "索引设计",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "业务唯一性由多个字段共同决定时，也必须为该字段组合建唯一索引。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "规范要求业务上具有唯一特性的单字段或字段组合建立唯一索引。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.3.4 索引设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB093",
+    "topic": "索引设计",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "取值重复率很高且更新频繁的状态字段，应优先建立索引。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "通用规范限制在重复度大或更新频繁的字段上建索引。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.3.4 索引设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB094",
+    "topic": "索引设计",
+    "level": "基础",
+    "type": "single",
+    "stem": "按通用规范，单表索引最好不超过几个？",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "8"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "单表索引数最好不超过五个，包含主键。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.3.4 索引设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB095",
+    "topic": "索引设计",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "统计单表索引数量时，应把主键索引算进去。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "单表索引数量建议明确包括主键。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.3.4 索引设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB096",
+    "topic": "索引设计",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "在查询条件允许时，组合索引宜把区分度最低的字段放到首列。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "通用规范建议将区分度最高的字段放在组合索引最前面。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.3.4 索引设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB097",
+    "topic": "索引设计",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "已有普通联合索引 (a,b)，用途相同时仍可能有一个冗余普通索引 (a)。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "通用规范以这一对索引说明，(a) 可成为冗余索引。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.3.4 索引设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB098",
+    "topic": "索引设计",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "长 VARCHAR 建索引时，可根据不同前缀的实际区分效果确定索引长度。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "长字符串没有必要总是全文建索引，规范建议指定合适的前缀长度。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.3.4 索引设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB099",
+    "topic": "索引设计",
+    "level": "基础",
+    "type": "single",
+    "stem": "通用规范建议一个复合索引原则上不超过几个字段？",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "材料给出的复合索引建议上限是三个字段。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.3.4 索引设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB100",
+    "topic": "连接配置",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "应用连接数据库必须设置连接超时时间。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "通用数据库连接条款把设置连接超时列为强制项。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "5.1 数据库连接规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB101",
+    "topic": "连接配置",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "应用应定期检查连接是否可用。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "通用连接条款要求定期检查可用性，并要求应用启用自动重连。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "5.1 数据库连接规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB102",
+    "topic": "连接配置",
+    "level": "基础",
+    "type": "single",
+    "stem": "通用数据库连接规范建议自动重连间隔为多久？",
+    "options": [
+      "5 秒",
+      "10 秒",
+      "30 秒",
+      "60 秒"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "材料要求应用开启自动重连，建议每 30 秒尝试重连。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "5.1 数据库连接规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB103",
+    "topic": "连接配置",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "使用前端连接池时，需要按业务配置初始、最小和最大连接数。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "通用连接规范要求设置这三个连接数参数。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "5.1 数据库连接规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB104",
+    "topic": "查询优化",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "在线 SQL 查询只用到两个字段，也推荐用 SELECT * 返回所有列。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "规范建议只查需要的列，既降低传输开销，也有助于利用覆盖索引。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "5.2.1 DQL 规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB105",
+    "topic": "查询优化",
+    "level": "基础",
+    "type": "single",
+    "stem": "普通在线查询含有 ORDER BY、GROUP BY 或 DISTINCT 时，WHERE 过滤结果一般应在多少行以内？",
+    "options": [
+      "100",
+      "500",
+      "5000",
+      "1000"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "材料建议过滤后结果保持在 1000 行以内，批量任务例外。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "5.2.1 DQL 规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB106",
+    "topic": "查询优化",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "使用 ORDER BY、GROUP BY 或 DISTINCT 时，应尽量利用索引直接取得有序的数据。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "排序、分组和去重可能消耗较多 CPU，材料建议利用索引。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "5.2.1 DQL 规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB107",
+    "topic": "查询优化",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "嵌套查询中的不同表应使用不同别名。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "DQL 规范要求用可区分的别名，便于明确字段来自哪一张表。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "5.2.1 DQL 规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB108",
+    "topic": "查询优化",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "通用规范将所有 LEFT JOIN、RIGHT JOIN 列为强制禁用。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "通用 DQL 规则建议避免左右外连接，可在应用侧加工，批量任务例外。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "5.2.1 DQL 规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB109",
+    "topic": "查询优化",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "对大数据量表做深分页时，通用规范建议优先使用很大的 LIMIT 偏移量。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "材料不推荐大表采用这种偏移分页。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "5.2.1 DQL 规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB110",
+    "topic": "查询优化",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "MD5、SHA 等计算宜尽量避开数据库端执行。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "通用 DQL 规范建议降低数据库承担的复杂计算。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "5.2.1 DQL 规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB111",
+    "topic": "查询优化",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "应优先把大批量全文检索和统计放入 OLTP 库。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "OLTP 库主要处理在线事务，材料建议尽量避免在其上做全文检索和统计查询。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "5.2.1 DQL 规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB112",
+    "topic": "结构变更",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "普通应用开发可使用 CREATE TABLE ... SELECT 同时创建表并导入查询数据。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "通用 DDL 规范限制应用开发人员使用此写法，批量和数据迁移操作有例外。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "5.2.2 DDL 规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB113",
+    "topic": "结构变更",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "应用开发人员在普通业务场景不能使用 RENAME 语句，材料为批量和数据迁移保留例外。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "普通场景下该语句的使用者为 DBA。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "5.2.2 DDL 规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB114",
+    "topic": "结构变更",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "使用 ALTER TABLE 时，可以把现有字符列从 VARCHAR(100) 缩到 VARCHAR(50)。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "通用 DDL 规范禁止将字符列长度由长改短。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "5.2.2 DDL 规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB115",
+    "topic": "结构变更",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "按通用规范，ALTER TABLE 新增列时可以使用 AFTER 指定列的位置。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "材料禁止在 ALTER 新增或修改字段时使用 AFTER 和 BEFORE。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "5.2.2 DDL 规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB116",
+    "topic": "结构变更",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "通用规范建议避免在同一条 ALTER TABLE 里完成多项操作。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "多项 ALTER 操作建议拆开执行。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "5.2.2 DDL 规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB117",
+    "topic": "写入变更",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "INSERT 和 REPLACE 都应显式列出写入字段。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "通用 DML 规范禁止不带列名的 INSERT 和 REPLACE。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "5.2.3 DML 规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB118",
+    "topic": "写入变更",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "应用执行 UPDATE 或 DELETE 时，如果目标表只有一行，可以省略 WHERE。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "材料强制要求 SELECT、UPDATE、DELETE 带 WHERE，UPDATE 和 DELETE 也有单独强调。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "5.2.3 DML 规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB119",
+    "topic": "写入变更",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "业务可以直接使用 INSERT INTO t SELECT * FROM s 把源表数据复制进目标表。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "材料禁止业务直接使用 INSERT INTO ... SELECT * 写法。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "5.2.3 DML 规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB120",
+    "topic": "写入变更",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "普通业务场景下执行 DROP 或 TRUNCATE，必须先经 DBA 审核。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "通用 DML 规范将 DBA 审核列为此类操作的前置条件，并规定批量例外。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "5.2.3 DML 规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB121",
+    "topic": "写入变更",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "执行 DROP INDEX 或 DROP COLUMN 前，必须经 DBA 审核。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "材料将删索引、删列列为 DBA 审核事项。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "5.2.3 DML 规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB122",
+    "topic": "写入变更",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "普通场景下，开发人员自行确认没有连接后即可执行 DROP DATABASE。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "通用 DML 规范明确禁止执行 DROP DATABASE。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "5.2.3 DML 规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB123",
+    "topic": "写入变更",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "通用规范推荐应用通过 INDEX_HINT 固定查询计划。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "INDEX_HINT 在通用 DML 规范中属于强制限制项。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "5.2.3 DML 规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB124",
+    "topic": "写入变更",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "普通场景清空整张表应由 DBA 审核，不应使用 DELETE 删除全表数据。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "经审核可考虑 TRUNCATE、RENAME 或 DROP 后重建，材料另有批量例外。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "5.2.3 DML 规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB125",
+    "topic": "写入变更",
+    "level": "基础",
+    "type": "single",
+    "stem": "通用 DML 规范建议子查询嵌套不超过多少层？",
+    "options": [
+      "1 层",
+      "2 层",
+      "3 层",
+      "5 层"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "该节建议避免超过三层的嵌套子查询。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "5.2.3 DML 规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB126",
+    "topic": "写入变更",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "材料建议应用频繁使用 SQL 会话变量保存中间结果。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "通用 DML 规范建议避免在 SQL 中引用和操作变量。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "5.2.3 DML 规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB127",
+    "topic": "事务设计",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "一个事务包含多条写入语句，只要每条操作不到 1000 行，事务合计超过 1000 行也达标。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "按该材料，普通事务内的 INSERT、UPDATE、DELETE、REPLACE 操作行数按整个事务统计，合计控制在 1000 行以内。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "5.2.4 事务规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB128",
+    "topic": "事务设计",
+    "level": "基础",
+    "type": "single",
+    "stem": "普通 OLTP 事务中，SQL 语句数量应控制在多少条以内？",
+    "options": [
+      "3 条",
+      "4 条",
+      "5 条",
+      "10 条"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "通用规范把最多 5 条作为普通事务的要求。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "5.2.4 事务规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB129",
+    "topic": "事务设计",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "事务中应尽量避免长时间未提交和一次修改大量记录。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "材料分别将长期未提交和操作记录较多列为需要避免的长事务、大事务特征。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "5.2.4 事务规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB130",
+    "topic": "事务设计",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "为确保外部接口先返回，通用规范建议把外部服务调用放入数据库事务中。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "材料要求将 WebService、文件存储等典型外部调用移出事务，避免事务过长。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "5.2.4 事务规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB131",
+    "topic": "事务设计",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "事务内的更新语句应基于主键或索引。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "主键或索引可帮助定位目标行，降低大范围扫描和加锁的影响。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "5.2.4 事务规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB132",
+    "topic": "事务设计",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "为了提高并发效率，材料建议事务中优先使用 SELECT ... FOR UPDATE。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "材料建议避免这种写法扩大加锁范围。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "5.2.4 事务规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB133",
+    "topic": "事务设计",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "同一事务的多个 SQL 需要不同大小的锁范围时，材料建议先执行锁粒度小的 SQL。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "按锁粒度从小到大安排语句是通用事务规范的推荐做法。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "5.2.4 事务规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB134",
+    "topic": "性能优化",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "普通 OLTP 模糊查询可以使用 LIKE '%abc'，因为它属于右模糊。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "通用规范将 LIKE '%abc' 作为左模糊，普通 OLTP 场景禁止左模糊和全模糊查询，OLAP 有例外。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "5.2.5 性能规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB135",
+    "topic": "性能优化",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "按通用性能规范设计 ORDER BY 时，需关注区分度较高的字段是否放在前面。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "这是该行的性能设计要求，具体排序仍要满足业务语义。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "5.2.5 性能规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB136",
+    "topic": "性能优化",
+    "level": "基础",
+    "type": "single",
+    "stem": "大表先由 DBA 改名后，需要观察多久才能在确认无影响时安排低峰期清理？",
+    "options": [
+      "1 天",
+      "3 天",
+      "7 天",
+      "10 天"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "通用性能规范给出了 10 天观察期。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "5.2.5 性能规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB137",
+    "topic": "性能优化",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "索引列参与 WHERE 中的函数计算或隐式类型转换，符合通用性能规范。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "材料将索引列参与计算、函数及隐式转换列为不符合规范的写法。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "5.2.5 性能规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB138",
+    "topic": "性能优化",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "按该行通用性能规范，索引字段可直接与未建索引字段的条件进行 OR，作为推荐写法。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "规范对此处的 OR 有限制；还给出按条件拆成 UNION 并分别建索引的优化思路。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "5.2.5 性能规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB139",
+    "topic": "性能优化",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "本行规范把索引列上的 !=、<>、IS NULL 和 IS NOT NULL 列入索引过滤限制。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "这是材料列出的性能验收口径，答题依据该条文。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "5.2.5 性能规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB140",
+    "topic": "性能优化",
+    "level": "基础",
+    "type": "single",
+    "stem": "普通关键交易链路的一次 JOIN，按通用规范最多涉及几张表？",
+    "options": [
+      "1 张",
+      "3 张",
+      "2 张",
+      "4 张"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "关键链路最多两张表。普通非关键链路最多三张表，OLAP 有例外。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "5.2.5 性能规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB141",
+    "topic": "性能优化",
+    "level": "基础",
+    "type": "single",
+    "stem": "普通非关键业务链路的一次 JOIN，按通用规范最多涉及几张表？",
+    "options": [
+      "2 张",
+      "4 张",
+      "3 张",
+      "5 张"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "材料要求普通非关键链路不超过三张表，OLAP 场景例外。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "5.2.5 性能规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB142",
+    "topic": "性能优化",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "JOIN 两端的关联字段数据类型必须一致，并应有索引。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "通用性能规范将关联字段的类型一致和索引列为强制约束。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "5.2.5 性能规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB143",
+    "topic": "性能优化",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "为了让数据库自行推导关系，通用规范建议多表查询可以省略显式 JOIN 和关联条件。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "多表关联要求显式 JOIN，以避免漏写条件产生笛卡尔积。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "5.2.5 性能规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB144",
+    "topic": "性能优化",
+    "level": "基础",
+    "type": "single",
+    "stem": "已有联合索引 (a,b)，下列哪个条件不能直接依靠该索引交付全局按 b 排序的结果？",
+    "options": [
+      "WHERE a=1 ORDER BY b",
+      "WHERE a=2 ORDER BY b",
+      "WHERE a=3 ORDER BY b",
+      "WHERE a>10 ORDER BY b"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "a>10 覆盖多个 a 值，每组 b 各自有序，跨组不保证按 b 排序。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "5.2.5 性能规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB145",
+    "topic": "性能优化",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "按通用性能规范，大批量导入或更新前应备份原始数据。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "材料建议先备份；如按计划暂时禁用相关约束，加载完成后应恢复。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "5.2.5 性能规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB146",
+    "topic": "性能优化",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "大型 DML 批操作可以按规范评估先移除索引，操作结束后重新建立。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "材料根据大型批操作场景给出移除和重建索引的推荐流程。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "5.2.5 性能规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB147",
+    "topic": "性能优化",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "大量插入或删除后，统计信息收集宜按数据变化情况安排在业务低峰。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "材料要求结合数据变动决定频率，并考虑业务低峰运行。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "5.2.5 性能规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB148",
+    "topic": "性能优化",
+    "level": "基础",
+    "type": "single",
+    "stem": "写入量超过多少 TPS 的表，建议在测试环境压测以模拟热点？",
+    "options": [
+      "50 TPS",
+      "80 TPS",
+      "100 TPS",
+      "1000 TPS"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "通用规范写明对超过 100 TPS 的高写入表做热点压测。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "5.2.5 性能规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB149",
+    "topic": "性能优化",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "查询含 OR 的多个分支都可分别走索引时，可以评估改成 UNION，但要核对结果语义。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "通用规范给出了把 OR 拆出各索引路径的改写方向，是否去重应符合原查询语义。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "5.2.5 性能规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB150",
+    "topic": "性能优化",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "与外层行有关联的子查询可能随外层记录多次执行。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "材料区分相关和非相关子查询，相关子查询要额外评估执行次数和索引。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "5.2.5 性能规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB151",
+    "topic": "性能优化",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "内外层去重结果等价时，材料建议优先在子查询中执行 DISTINCT。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "先去重可减少后续处理的中间结果。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "5.2.5 性能规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB152",
+    "topic": "性能优化",
+    "level": "基础",
+    "type": "single",
+    "stem": "按材料的存在性查询经验，过滤更强的条件在子查询中时，可以优先评估哪种写法？",
+    "options": [
+      "无条件优先 EXISTS",
+      "先对全表排序",
+      "IN",
+      "把 EXISTS 和 IN 同时加上"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "材料建议让过滤效果好的条件先处理，条件限制性强的部分在子查询时可考虑 IN。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "5.2.5 性能规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB153",
+    "topic": "性能优化",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "多表查询可优先让过滤后记录较少的表作为驱动表。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "材料建议限制性最强的表驱动，并使用被驱动表关联字段上的索引。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "5.2.5 性能规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB154",
+    "topic": "迁移验证",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "传统数据库迁移时，先在目标端建立表结构，再导入数据。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "传统到传统以及传统到分布式的迁移步骤都先建表后导数。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "5.2.6 数据迁移规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB155",
+    "topic": "迁移验证",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "迁入 TDSQL 分布式数据库时，应在目标表上设置主键并指定分片键。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "通用规范将主键和 shardkey 列入目标表结构适配事项。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "5.2.6 数据迁移规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB156",
+    "topic": "迁移验证",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "迁移完成后只需核对总记录数，不必核对表的约束和金额。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "材料要求核对表数、约束、数据总量，对涉及金额的表还需核对金额。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "5.2.6 数据迁移规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB157",
+    "topic": "例外审批",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "经开发 DBA 审核确认有 SQL 违反强制条款，仍必须投产时，可由项目组内部备案直接上线。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "需要走例外审批，由项目组向所在部门的分管领导提出申请。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "6.1 例外场景说明"
+      }
+    ]
+  },
+  {
+    "id": "FDB158",
+    "topic": "例外审批",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "例外申请应写明未及时修复的问题、原因和预计修复时间。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "这些内容属于例外申请管理要求。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "6.1 例外场景说明"
+      }
+    ]
+  },
+  {
+    "id": "FDB159",
+    "topic": "例外审批",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "分管领导批准例外后，不需要把审批信息通知开发 DBA。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "分管领导审批后应将申请及审批信息发给开发 DBA 团队，由团队建立台账并跟踪验证。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "6.2 审批流程"
+      }
+    ]
+  },
+  {
+    "id": "FDB305",
+    "topic": "表对象分类",
+    "level": "基础",
+    "type": "single",
+    "stem": "数据字典、系统配置项和业务参数记录，主要属于哪类表？",
+    "options": [
+      "日志表",
+      "业务流水表",
+      "历史归档表",
+      "参数表"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "参数表维护配置类数据，通常数据量较小、改动较少。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "3 术语和定义"
+      }
+    ]
+  },
+  {
+    "id": "FDB306",
+    "topic": "总体设计",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "普通应用可把自定义函数、数据库事件和专用表空间都作为总体规范推荐的默认方案。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "总体规范推荐避免使用自定义函数、事件和表空间，专用表空间另有单体环境适用条款。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.1 总体规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB307",
+    "topic": "分区",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "只要是分区表，分区粒度越细越好，数据文件越多越便于维护。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "通用规范建议按业务合理选择粒度，避免分区数过多。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.2.2 分区设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB308",
+    "topic": "冷热库",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "在线库可以划分热表和温表，并把低频访问的历史数据迁往独立历史实例。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "按访问频率和保留期分层，能减少在线表的数据量并降低在线集群压力。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.2.4 冷热库设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB309",
+    "topic": "库设计",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "按可确认的库设计建议，读写分离的读应用和统计任务宜使用专门的只读账户。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "只读账户用于把查询与业务写入权限分开。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.3.1 库设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB310",
+    "topic": "表设计",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "业务表的表名最多可以有 64 个字符。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "数据库设计开发规范给出 32 个字符的表名上限。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.3.2 表设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB311",
+    "topic": "列设计",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "设计业务字段时，应先检查数据字典里有没有对应的数据标准字段。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "通用规范要求优先参照行内数据字典；确实没有对应字段时，再考虑提出新增申请。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.3.3 列设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB312",
+    "topic": "列设计",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "update_time 应由数据库统一更新，通用规范推荐用数据库机制处理所有业务相关的更新时间变更。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "材料出于性能考虑，建议不要利用数据库功能实现；业务相关数据变更仍需要同步更新 update_time。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "4.3.3 列设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB313",
+    "topic": "写入变更",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "按照这份通用规范，普通应用 SELECT 查询可以省略 WHERE，只要列出了需要返回的列。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "材料把无 WHERE 条件的 SELECT 与 UPDATE、DELETE 一并列在强制限制里。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "5.2.3 DML 规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB314",
+    "topic": "性能优化",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "大批量数据加载前若按计划禁用了相关约束，加载完成后应重新启用。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "暂时禁用受影响表的约束是材料建议的可选措施，完成后要恢复。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "5.2.5 性能规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB315",
+    "topic": "性能优化",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "按材料的存在性查询经验，若外层过滤条件很强，也应该无条件选择 IN。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "材料建议外层过滤条件更强时优先评估 EXISTS。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "5.2.5 性能规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB316",
+    "topic": "性能优化",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "使用较强过滤条件的表作为驱动表后，可通过被驱动表关联列上的索引来匹配记录。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "材料给出的连接优化方向是少返回中间记录，并使用被驱动表上的连接索引。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "5.2.5 性能规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB317",
+    "topic": "例外审批",
+    "level": "基础",
+    "type": "single",
+    "stem": "SQL 例外审批通过并投产后，项目组完成修复，应由谁核验后关闭对应问题？",
+    "options": [
+      "数据库采购部门",
+      "项目组自行关闭",
+      "开发 DBA 团队",
+      "分管领导亲自验收每条 SQL"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "项目组将修复交给开发 DBA 团队验证，验证通过后由该团队关闭台账问题。",
+    "sources": [
+      {
+        "file": "general",
+        "section": "6.2 审批流程"
+      }
+    ]
   }
 ]

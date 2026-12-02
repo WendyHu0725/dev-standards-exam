@@ -2568,5 +2568,3866 @@
         "section": "集合处理"
       }
     ]
+  },
+  {
+    "id": "FJE002-01",
+    "topic": "Java · 规范说明",
+    "level": "基础",
+    "type": "single",
+    "stem": "Java 课件把规约分为强制、推荐和参考，三者按约束力由强到弱怎么排？",
+    "options": [
+      "参考 → 推荐 → 强制",
+      "强制 → 推荐 → 参考",
+      "推荐 → 强制 → 参考"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "优先遵守强制规约，接下来是推荐规约和参考规约。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 2,
+        "section": "规范说明 · 规约等级"
+      }
+    ]
+  },
+  {
+    "id": "FJE002-02",
+    "topic": "Java · 规范说明",
+    "level": "基础",
+    "type": "single",
+    "stem": "一条 Java 规约旁边打了勾，这个符号说明什么？",
+    "options": [
+      "这条规则已经纳入代码规则检查插件",
+      "这条规则只在单元测试中生效",
+      "这条规则可以由项目自行决定是否保留"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "勾号表示这条规则已在代码规则检查插件中实现。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 2,
+        "section": "规范说明 · 检查标记"
+      }
+    ]
+  },
+  {
+    "id": "FJE006-01",
+    "topic": "Java · 命名规范",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "判断：变量名 orderId$ 的美元符号只出现在末尾，按课件可以保留。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "规范同时限制开头和结尾。下划线和美元符号都不能出现在名字的这两个位置。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 6,
+        "section": "命名规范 · 命名的首尾字符"
+      }
+    ]
+  },
+  {
+    "id": "FJE007-01",
+    "topic": "Java · 命名规范",
+    "level": "基础",
+    "type": "single",
+    "stem": "一个方法负责按姓名查评分。按命名规范，哪种 Java 方法名合适？",
+    "options": [
+      "getPingfenByName",
+      "get分数ByName",
+      "getScoreByName"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "使用清楚的英文命名。getPingfenByName 混合了拼音和英文。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 7,
+        "section": "命名规范 · 使用英文"
+      }
+    ]
+  },
+  {
+    "id": "FJE007-02",
+    "topic": "Java · 命名规范",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "判断：材料示例允许把 hangzhou 这类国际通用的地名拼写视同英文使用。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "规范举了这类通用名称作为可视同英文的例子。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 7,
+        "section": "命名规范 · 地名例外"
+      }
+    ]
+  },
+  {
+    "id": "FJE008-01",
+    "topic": "Java · 命名规范",
+    "level": "基础",
+    "type": "single",
+    "stem": "按课件，涉及名单的变量名宜使用什么表述？",
+    "options": [
+      "blockList、allowList",
+      "任何历史称呼都可以继续使用",
+      "只要都大写就可以随意命名"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "课件给出 blockList、allowList 等按具体用途命名的写法，避免有歧视含义的词。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 8,
+        "section": "命名规范 · 避免歧视性用词"
+      }
+    ]
+  },
+  {
+    "id": "FJE009-01",
+    "topic": "Java · 命名规范",
+    "level": "基础",
+    "type": "single",
+    "stem": "普通 Java 类「订单服务」适合用哪个名称？",
+    "options": [
+      "orderService",
+      "OrderService",
+      "order_service"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "普通类名用 UpperCamelCase，每个单词的首字母大写。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 9,
+        "section": "命名规范 · 类名"
+      }
+    ]
+  },
+  {
+    "id": "FJE009-02",
+    "topic": "Java · 命名规范",
+    "level": "基础",
+    "type": "single",
+    "stem": "一个类负责传输订单数据。按课件命名，DTO 这个后缀应怎样写？",
+    "options": [
+      "OrderDTO",
+      "OrderDto",
+      "orderDTO"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "材料保留 DTO、DO、BO 等约定缩写的全大写形式。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 9,
+        "section": "命名规范 · 类名中的缩写"
+      }
+    ]
+  },
+  {
+    "id": "FJE009-03",
+    "topic": "Java · 命名规范",
+    "level": "基础",
+    "type": "single",
+    "stem": "一个普通变量记录订单编号，哪种写法符合 lowerCamelCase？",
+    "options": [
+      "OrderId",
+      "order_id",
+      "orderId"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "普通变量名从小写单词开始，后续单词首字母大写。方法名和参数名也遵循这一风格。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 9,
+        "section": "命名规范 · 方法和变量名"
+      }
+    ]
+  },
+  {
+    "id": "FJE009-04",
+    "topic": "Java · 命名规范",
+    "level": "基础",
+    "type": "single",
+    "stem": "一个常量表示最大库存数量，哪个名称符合规范？",
+    "options": [
+      "MAX_STOCK_COUNT",
+      "maxStockCount",
+      "Max_Stock_Count"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "常量用全大写字母，多词之间用下划线，名称要表达清楚用途。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 9,
+        "section": "命名规范 · 常量命名"
+      }
+    ]
+  },
+  {
+    "id": "FJE010-01",
+    "topic": "Java · 命名规范",
+    "level": "基础",
+    "type": "single",
+    "stem": "订单处理器是抽象类。按材料，哪个类名能体现这一点？",
+    "options": [
+      "OrderProcessorAbstract",
+      "AbstractOrderProcessor",
+      "OrderProcessorImpl"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "抽象类以 Abstract 或 Base 开头。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 10,
+        "section": "命名规范 · 抽象类"
+      }
+    ]
+  },
+  {
+    "id": "FJE010-02",
+    "topic": "Java · 命名规范",
+    "level": "基础",
+    "type": "single",
+    "stem": "自定义异常表示订单不存在。按规范，哪个名称合适？",
+    "options": [
+      "OrderNotFoundException",
+      "ExceptionOrderNotFound",
+      "OrderNotFoundHandler"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "异常类名以 Exception 结尾。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 10,
+        "section": "命名规范 · 异常类"
+      }
+    ]
+  },
+  {
+    "id": "FJE010-03",
+    "topic": "Java · 命名规范",
+    "level": "基础",
+    "type": "single",
+    "stem": "给 OrderService 写一个测试类，哪个类名符合课件？",
+    "options": [
+      "TestOrderService",
+      "OrderServiceCase",
+      "OrderServiceTest"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "测试类以被测类名开头，以 Test 结尾。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 10,
+        "section": "命名规范 · 测试类"
+      }
+    ]
+  },
+  {
+    "id": "FJE012-01",
+    "topic": "Java · 命名规范",
+    "level": "基础",
+    "type": "single",
+    "stem": "Java 数据类的布尔字段表示订单是否删除。按课件，字段名怎么写？",
+    "options": [
+      "isDeleted",
+      "deleted",
+      "is_deleted"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "数据类里的布尔字段避免使用 is 前缀。数据库列若叫 is_deleted，可用 resultMap 显式映射到 deleted。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 12,
+        "section": "命名规范 · 布尔字段"
+      }
+    ]
+  },
+  {
+    "id": "FJE012-02",
+    "topic": "Java · 命名规范",
+    "level": "基础",
+    "type": "single",
+    "stem": "数据库保留列名 is_deleted，Java 数据类属性叫 deleted。课件推荐在哪儿配置这两个名字的对应关系？",
+    "options": [
+      "在 resultMap 中显式映射",
+      "在 SQL 事务隔离级别中配置",
+      "在 Java 构造方法里改数据库列名"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "使用 resultMap 显式配置数据库列到 Java 属性的映射。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 12,
+        "section": "命名规范 · 数据库映射"
+      }
+    ]
+  },
+  {
+    "id": "FJE013-01",
+    "topic": "Java · 命名规范",
+    "level": "基础",
+    "type": "single",
+    "stem": "模块要新建一个存放订单工具类的包。哪组小写单数的写法符合课件约定？",
+    "options": [
+      "orders.utils",
+      "Order.Util",
+      "order.util"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "包名各段用小写、单数且有明确语义的英文单词。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 13,
+        "section": "命名规范 · 包名的分段"
+      }
+    ]
+  },
+  {
+    "id": "FJE014-01",
+    "topic": "Java · 命名规范",
+    "level": "基础",
+    "type": "single",
+    "stem": "父类和子类都声明了名为 stock 的字段。即使能编译，评审时按材料应怎么处理？",
+    "options": [
+      "保留两个字段，访问时依赖读者自行区分",
+      "给其中一个字段改个能区分用途的名字",
+      "把两个字段都改为 public 就可以保留原名"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "子类和父类的字段同名会让阅读者难以区分，规范要求避免。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 14,
+        "section": "命名规范 · 父子类字段同名"
+      },
+      {
+        "file": "java",
+        "page": 15,
+        "section": "命名规范 · 父子类字段同名"
+      }
+    ]
+  },
+  {
+    "id": "FJE014-02",
+    "topic": "Java · 命名规范",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "判断：同一方法的两个独立代码块都使用 money 作为局部变量名，即使能编译，规范也要求避免这种命名。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "重复的局部变量名会让读者误以为两个代码块在操作同一个量。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 14,
+        "section": "命名规范 · 局部变量同名"
+      },
+      {
+        "file": "java",
+        "page": 15,
+        "section": "命名规范 · 局部变量同名"
+      }
+    ]
+  },
+  {
+    "id": "FJE014-03",
+    "topic": "Java · 命名规范",
+    "level": "基础",
+    "type": "single",
+    "stem": "按材料，以下哪种形参与类字段同名的写法可以采用？",
+    "options": [
+      "业务方法 process(String bank) 的 bank 和字段同名",
+      "setter 写成 this.amount = amount，参数和字段都叫 amount",
+      "任意方法只要参数和字段类型一样就可以同名"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "普通业务方法的参数应避免和成员同名。setter 可用同名参数，并用 this 区分字段。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 14,
+        "section": "命名规范 · 形参与成员同名"
+      },
+      {
+        "file": "java",
+        "page": 15,
+        "section": "命名规范 · 形参与成员同名"
+      },
+      {
+        "file": "java",
+        "page": 67,
+        "section": "命名规范 · 形参与成员同名"
+      }
+    ]
+  },
+  {
+    "id": "FJE016-01",
+    "topic": "Java · 命名规范",
+    "level": "基础",
+    "type": "single",
+    "stem": "一个变量表示订单数量。按规范，哪种名字最容易让别人读懂？",
+    "options": [
+      "ordCntt",
+      "oc",
+      "orderCount"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "应避免随意截短英文。orderCount 能直接说明计数对象。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 16,
+        "section": "命名规范 · 易读的缩写"
+      }
+    ]
+  },
+  {
+    "id": "FJE017-01",
+    "topic": "Java · 命名规范",
+    "level": "基础",
+    "type": "single",
+    "stem": "一个字段存放待处理任务的队列。按课件，表示类型的词放在词尾，哪种命名合适？",
+    "options": [
+      "queueOfWork",
+      "workQueue",
+      "queueWork"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "workQueue 把表示类型的 Queue 放在末尾。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 17,
+        "section": "命名规范 · 名称词序"
+      }
+    ]
+  },
+  {
+    "id": "FJE017-02",
+    "topic": "Java · 命名规范",
+    "level": "基础",
+    "type": "single",
+    "stem": "一个类按工厂模式创建订单实例。哪个名称最能体现它的职责？",
+    "options": [
+      "OrderFactory",
+      "OrderHelper",
+      "OrderData"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "课件建议将所用设计模式写进名字。Factory 明确表达是工厂。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 17,
+        "section": "命名规范 · 体现设计模式"
+      }
+    ]
+  },
+  {
+    "id": "FJE018-01",
+    "topic": "Java · 命名规范",
+    "level": "基础",
+    "type": "single",
+    "stem": "声明一个普通接口方法 commit() 时，课件推荐采用哪种写法？",
+    "options": [
+      "public abstract void commit();，只保留签名",
+      "void commit();，并为方法写 Javadoc",
+      "private void commit();，并让所有实现类调用"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "接口方法通常省略重复的 public abstract，并用 Javadoc 交代用途和约定。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 18,
+        "section": "命名规范 · 接口方法写法"
+      }
+    ]
+  },
+  {
+    "id": "FJE018-02",
+    "topic": "Java · 命名规范",
+    "level": "基础",
+    "type": "single",
+    "stem": "接口要加入 default 方法。课件建议在什么情况下提供默认实现？",
+    "options": [
+      "该默认行为对实现类都有价值",
+      "只有一个特定实现类需要此行为",
+      "接口只想公开一个配置值"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "默认行为应对各实现类有共同价值；某个实现类的专有逻辑应留在该实现类里。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 18,
+        "section": "命名规范 · 默认实现"
+      }
+    ]
+  },
+  {
+    "id": "FJE018-03",
+    "topic": "Java · 命名规范",
+    "level": "基础",
+    "type": "single",
+    "stem": "确实要在接口中定义一个常量，课件建议它满足什么条件？",
+    "options": [
+      "任何模块内部常量都适合",
+      "和接口方法相关，且属于应用基础常量",
+      "只要值刚好相同，便可放进接口"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "常量应该与接口方法相关，并且属于整个应用的基础常量。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 18,
+        "section": "命名规范 · 接口常量"
+      }
+    ]
+  },
+  {
+    "id": "FJE019-01",
+    "topic": "Java · 命名规范",
+    "level": "基础",
+    "type": "single",
+    "stem": "对外提供 CacheService 时，规范如何称呼它的实现类？",
+    "options": [
+      "CacheServiceImpl",
+      "ImplCacheService",
+      "CacheServiceInterface"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Service 和 DAO 对外暴露接口，内部实现类用 Impl 后缀。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 19,
+        "section": "命名规范 · 接口与实现命名"
+      }
+    ]
+  },
+  {
+    "id": "FJE019-02",
+    "topic": "Java · 命名规范",
+    "level": "基础",
+    "type": "single",
+    "stem": "一个接口表达「可以被翻译」的能力，按课件建议选哪个名称？",
+    "options": [
+      "TranslateData",
+      "TranslatorImpl",
+      "Translatable"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "表达能力的接口名称通常用形容词，例如 Translatable。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 19,
+        "section": "命名规范 · 能力接口命名"
+      }
+    ]
+  },
+  {
+    "id": "FJE019-03",
+    "topic": "Java · 命名规范",
+    "level": "基础",
+    "type": "single",
+    "stem": "团队提供查询订单的 Service。按课件，对外提供的应是哪一层？",
+    "options": [
+      "对外提供接口，内部保留实现类",
+      "对外只给实现类，让调用方依赖具体实现",
+      "只对外发布实现类的构造方法"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Service 和 DAO 对外暴露接口，用带 Impl 后缀的类在内部实现。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 19,
+        "section": "命名规范 · 对外 Service 接口"
+      }
+    ]
+  },
+  {
+    "id": "FJE020-01",
+    "topic": "Java · 命名规范",
+    "level": "基础",
+    "type": "single",
+    "stem": "表示「处理完成」的枚举成员按课件应怎样命名？",
+    "options": [
+      "ProcessFinished",
+      "PROCESS_FINISHED",
+      "process_finished"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "枚举成员用全大写，多词之间用下划线。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 20,
+        "section": "命名规范 · 枚举成员格式"
+      }
+    ]
+  },
+  {
+    "id": "FJE020-02",
+    "topic": "Java · 命名规范",
+    "level": "基础",
+    "type": "single",
+    "stem": "枚举构造方法没有写访问修饰符，按课件，它的访问权限是什么？",
+    "options": [
+      "public",
+      "protected",
+      "private"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "枚举的构造方法默认是私有的。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 20,
+        "section": "命名规范 · 枚举构造方法"
+      }
+    ]
+  },
+  {
+    "id": "FJE021-01",
+    "topic": "Java · 命名规范",
+    "level": "基础",
+    "type": "single",
+    "stem": "订单 DAO 一个方法查单条订单，另一个返回多条订单。哪组名字符合约定？",
+    "options": [
+      "getOrder、listOrders",
+      "listOrder、getOrders",
+      "findOrder、findOrderList"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "单个对象用 get 开头，多个对象用 list 开头、后续名词用复数。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 21,
+        "section": "命名规范 · 查询方法前缀"
+      }
+    ]
+  },
+  {
+    "id": "FJE021-02",
+    "topic": "Java · 命名规范",
+    "level": "基础",
+    "type": "single",
+    "stem": "订单 DAO 有个方法只返回符合条件的订单数量，按课件用哪个名称？",
+    "options": [
+      "getOrderList",
+      "sumOrderAmount",
+      "countOrders"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "返回统计值的方法用 count 做前缀。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 21,
+        "section": "命名规范 · 统计方法前缀"
+      }
+    ]
+  },
+  {
+    "id": "FJE021-03",
+    "topic": "Java · 命名规范",
+    "level": "基础",
+    "type": "single",
+    "stem": "订单 DAO 按顺序需要实现新增、更新、删除三个操作。哪组名称符合约定？",
+    "options": [
+      "insertOrder、updateOrder、deleteOrder",
+      "updateOrder、insertOrder、deleteOrder",
+      "saveOrder、deleteOrder、updateOrder"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "新增可用 save 或 insert，更新用 update，删除可用 remove 或 delete。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 21,
+        "section": "命名规范 · 写入方法前缀"
+      }
+    ]
+  },
+  {
+    "id": "FJE021-04",
+    "topic": "Java · 命名规范",
+    "level": "基础",
+    "type": "single",
+    "stem": "哪个类名符合「把订单数据传给另一个服务」的用途？",
+    "options": [
+      "OrderVO",
+      "OrderDTO",
+      "OrderDO"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "用于数据传输的对象用 DTO 后缀。DO 用于数据对象，VO 用于展示。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 21,
+        "section": "命名规范 · 领域对象命名"
+      }
+    ]
+  },
+  {
+    "id": "FJE021-05",
+    "topic": "Java · 命名规范",
+    "level": "基础",
+    "type": "single",
+    "stem": "订单详情页专用的展示对象应使用哪个后缀？",
+    "options": [
+      "DO",
+      "POJO",
+      "VO"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "VO 是展示对象。DO 对应数据对象，DTO 用于数据传输。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 21,
+        "section": "命名规范 · 领域对象命名"
+      }
+    ]
+  },
+  {
+    "id": "FJE021-06",
+    "topic": "Java · 命名规范",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "判断：POJO 在材料里是 DO、DTO、BO、VO 的统称，因此可以把订单对象直接命名为 OrderPOJO。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "材料明确禁止用 xxxPOJO 命名具体的领域对象，应按用途挑合适的后缀。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 21,
+        "section": "命名规范 · POJO 命名"
+      }
+    ]
+  },
+  {
+    "id": "FJE021-07",
+    "topic": "Java · 命名规范",
+    "level": "基础",
+    "type": "single",
+    "stem": "一个类负责表示订单表里的一行数据，哪种名称符合材料？",
+    "options": [
+      "OrderDO",
+      "OrderVO",
+      "OrderDTO"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "DO 对应数据对象，通常按表名命名。VO 表示展示对象，DTO 用于传输。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 21,
+        "section": "命名规范 · 数据对象命名"
+      }
+    ]
+  },
+  {
+    "id": "FJE023-01",
+    "topic": "Java · 常量定义",
+    "level": "基础",
+    "type": "single",
+    "stem": "代码中多处直接写了同一个具有业务含义的超时时长。按课件，怎样维护这个值？",
+    "options": [
+      "每处分别抄一份数字并加注释",
+      "预先定义有意义的常量，各处使用它",
+      "保留每处的数字，只统一缩进"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "先给数值定义一个有意义的常量名，各处引用该常量，避免直接写未经定义的魔法值。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 23,
+        "section": "常量定义 · 魔法值"
+      }
+    ]
+  },
+  {
+    "id": "FJE025-01",
+    "topic": "Java · 常量定义",
+    "level": "基础",
+    "type": "single",
+    "stem": "新增缓存前缀和配置键时，规范建议怎样放常量？",
+    "options": [
+      "按缓存、配置各自归类",
+      "把全部文件的常量放在一个杂糅的类里",
+      "按谁最先写这个值来分组"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "不同功能的常量按用途分开维护，例如缓存常量与配置常量分别归类。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 25,
+        "section": "常量定义 · 常量分类"
+      }
+    ]
+  },
+  {
+    "id": "FJE026-01",
+    "topic": "Java · 常量定义",
+    "level": "基础",
+    "type": "single",
+    "stem": "几个应用都需要同一个常量。课件建议把它放在哪儿？",
+    "options": [
+      "任选一个应用的私有类",
+      "每个应用维护一份副本",
+      "各应用都可依赖的二方库"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "跨应用共享常量放到各应用可依赖的二方库。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 26,
+        "section": "常量定义 · 跨应用常量"
+      }
+    ]
+  },
+  {
+    "id": "FJE026-02",
+    "topic": "Java · 常量定义",
+    "level": "基础",
+    "type": "single",
+    "stem": "同一个应用有多个模块要共享常量，别的应用用不到。适合放在哪里？",
+    "options": [
+      "应用内的共享库",
+      "仅在当前方法里定义",
+      "分别在每个模块重复定义"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "应用内共享常量放在该应用的一方库，供各子模块统一引用。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 26,
+        "section": "常量定义 · 应用内常量"
+      }
+    ]
+  },
+  {
+    "id": "FJE026-03",
+    "topic": "Java · 常量定义",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "判断：只在同一个子工程内部共享的常量，可以留在该子工程的常量目录。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "常量按实际复用的范围存放。子工程内共享的常量不用扩到应用外。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 26,
+        "section": "常量定义 · 子工程常量"
+      }
+    ]
+  },
+  {
+    "id": "FJE026-04",
+    "topic": "Java · 常量定义",
+    "level": "基础",
+    "type": "single",
+    "stem": "几段代码位于同一个包，都要引用同一个常量，其他包用不到。规范建议怎么放？",
+    "options": [
+      "当前包下的常量目录",
+      "跨应用依赖库",
+      "各方法分别定义一个常量"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "包内共享的常量可放在当前包下的常量目录。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 26,
+        "section": "常量定义 · 包内常量"
+      }
+    ]
+  },
+  {
+    "id": "FJE026-05",
+    "topic": "Java · 常量定义",
+    "level": "基础",
+    "type": "single",
+    "stem": "只有一个 Java 类使用某个常量，可以用什么声明限制范围？",
+    "options": [
+      "public static",
+      "private static final",
+      "protected volatile"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "类内共享常量直接在类里用 private static final 定义。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 26,
+        "section": "常量定义 · 类内常量"
+      }
+    ]
+  },
+  {
+    "id": "FJE027-01",
+    "topic": "Java · 常量定义",
+    "level": "基础",
+    "type": "single",
+    "stem": "一个字段表示四种固定订单状态，未来还要给每种状态配一个外部编码。什么类型适合？",
+    "options": [
+      "String，允许写任意状态",
+      "boolean，靠 true 和 false 区分四种情况",
+      "enum，成员可以带编码"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "枚举能列出固定取值，也能为每个成员记录一个独立的编码属性。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 27,
+        "section": "常量定义 · 固定取值"
+      }
+    ]
+  },
+  {
+    "id": "FJE029-01",
+    "topic": "Java · 代码格式",
+    "level": "基础",
+    "type": "single",
+    "stem": "按课件，if 的代码块有实际语句时，左大括号放在哪里？",
+    "options": [
+      "与 if 条件同行，块内语句另起一行",
+      "放到条件的下一行",
+      "和块内第一条语句挤在同一行"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "左大括号紧跟在条件后面，同一行写；块内语句从下一行开始。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 29,
+        "section": "代码格式 · 非空代码块"
+      },
+      {
+        "file": "java",
+        "page": 34,
+        "section": "代码格式 · 非空代码块"
+      }
+    ]
+  },
+  {
+    "id": "FJE029-02",
+    "topic": "Java · 代码格式",
+    "level": "基础",
+    "type": "single",
+    "stem": "非空的 if 块写完后紧跟 else，课件推荐怎么写衔接处？",
+    "options": [
+      "右大括号单独一行，下两行写 else",
+      "写成 } else {",
+      "写成 else } {"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "如果右大括号后还有 else，else 应和右大括号同行，例如 } else {。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 29,
+        "section": "代码格式 · else 大括号"
+      },
+      {
+        "file": "java",
+        "page": 34,
+        "section": "代码格式 · else 大括号"
+      }
+    ]
+  },
+  {
+    "id": "FJE029-03",
+    "topic": "Java · 代码格式",
+    "level": "基础",
+    "type": "single",
+    "stem": "一个非空 if 块结束后没有 else。按课件，末尾的右大括号和下一条独立语句怎样排？",
+    "options": [
+      "右大括号和下一条语句各占一行",
+      "把最后一条块内语句和右大括号放在同一行",
+      "把右大括号和下一条独立语句一直放在同一行"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "右大括号前换行；右大括号表示当前块结束时，下一条独立语句另起一行。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 29,
+        "section": "代码格式 · 代码块收尾"
+      },
+      {
+        "file": "java",
+        "page": 34,
+        "section": "代码格式 · 代码块收尾"
+      }
+    ]
+  },
+  {
+    "id": "FJE030-01",
+    "topic": "Java · 代码格式",
+    "level": "基础",
+    "type": "single",
+    "stem": "按规范，if 条件两侧的小括号应怎么留空格？",
+    "options": [
+      "if ( a == b )",
+      "if (a == b)",
+      "if (a == b )"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "表达式紧贴小括号内侧，二目运算符两侧的空格照常保留。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 30,
+        "section": "代码格式 · 括号内空格"
+      }
+    ]
+  },
+  {
+    "id": "FJE030-02",
+    "topic": "Java · 代码格式",
+    "level": "基础",
+    "type": "single",
+    "stem": "if 语句的条件已经写好。下面哪个左大括号的空格符合课件？",
+    "options": [
+      "if (ready){",
+      "if (ready) {",
+      "if (ready ) {"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "左大括号前要加空格。小括号内侧不加额外空格。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 30,
+        "section": "代码格式 · 左大括号之前的空格"
+      }
+    ]
+  },
+  {
+    "id": "FJE031-01",
+    "topic": "Java · 代码格式",
+    "level": "基础",
+    "type": "single",
+    "stem": "只看 while 和左小括号之间，哪种格式合规范？",
+    "options": [
+      "while (ok)",
+      "while(ok)",
+      "while  ( ok )"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "if、for、while 等关键字与左小括号之间留空格。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 31,
+        "section": "代码格式 · 关键字后的空格"
+      }
+    ]
+  },
+  {
+    "id": "FJE035-01",
+    "topic": "Java · 代码格式",
+    "level": "基础",
+    "type": "single",
+    "stem": "下列行注释哪一条符合规范？",
+    "options": [
+      "//检查金额",
+      "//  检查金额",
+      "// 检查金额"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "双斜线 // 与注释正文之间需要恰好一个空格。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 35,
+        "section": "代码格式 · 行注释空格"
+      }
+    ]
+  },
+  {
+    "id": "FJE036-01",
+    "topic": "Java · 代码格式",
+    "level": "基础",
+    "type": "single",
+    "stem": "把 amount 强制转成 int 时，哪一行的空格符合规范？",
+    "options": [
+      "int total = (int)amount;",
+      "int total = (int) amount;",
+      "int total = ( int ) amount;"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "强制转换的右括号和被转换的值之间不加空格。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 36,
+        "section": "代码格式 · 类型转换空格"
+      }
+    ]
+  },
+  {
+    "id": "FJE037-01",
+    "topic": "Java · 代码格式",
+    "level": "基础",
+    "type": "single",
+    "stem": "按照 Java 课件，一行代码最多写多少个字符，超过就需要换行？",
+    "options": [
+      "80",
+      "100",
+      "120"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "课件规定单行长度不超过 120 个字符。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 37,
+        "section": "代码格式 · 行长上限"
+      }
+    ]
+  },
+  {
+    "id": "FJE037-02",
+    "topic": "Java · 代码格式",
+    "level": "基础",
+    "type": "single",
+    "stem": "一条代码要分三行。第二行相对第一行已多缩进 4 个空格，第三行的续行缩进怎么处理？",
+    "options": [
+      "和第二行一样",
+      "比第二行再深 4 个空格",
+      "回到第一行的缩进"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "第二行比首行多缩进 4 个空格。后续续行保持第二行的缩进，不再逐行增加。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 37,
+        "section": "代码格式 · 续行缩进"
+      },
+      {
+        "file": "java",
+        "page": 38,
+        "section": "代码格式 · 续行缩进"
+      }
+    ]
+  },
+  {
+    "id": "FJE037-03",
+    "topic": "Java · 代码格式",
+    "level": "基础",
+    "type": "single",
+    "stem": "一串方法调用超过行长限制，要在某个点号处断开。点号和后面的调用应怎样放？",
+    "options": [
+      "点号留在上一行末尾",
+      "点号和后面的方法一起移到下一行",
+      "让点号单独占一行"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "点号跟着后面的方法调用一起换到下一行。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 37,
+        "section": "代码格式 · 链式调用换行"
+      },
+      {
+        "file": "java",
+        "page": 38,
+        "section": "代码格式 · 链式调用换行"
+      }
+    ]
+  },
+  {
+    "id": "FJE037-04",
+    "topic": "Java · 代码格式",
+    "level": "基础",
+    "type": "single",
+    "stem": "方法调用的实参太多，要在两个参数之间断行时，逗号放在哪一行？",
+    "options": [
+      "留在上一行末尾",
+      "移到下一行开头",
+      "与两个参数分别隔开一行"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "参数之间应在逗号后换行，逗号留在上一行末尾。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 37,
+        "section": "代码格式 · 参数换行"
+      },
+      {
+        "file": "java",
+        "page": 38,
+        "section": "代码格式 · 参数换行"
+      }
+    ]
+  },
+  {
+    "id": "FJE037-05",
+    "topic": "Java · 代码格式",
+    "level": "基础",
+    "type": "single",
+    "stem": "一行加法表达式必须在 + 处换行，按课件建议，加号应放在哪里？",
+    "options": [
+      "留在上一行末尾",
+      "放到下一行，与后面的表达式同行",
+      "单独占一行"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "运算符随它后面的表达式一起移到下一行。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 37,
+        "section": "代码格式 · 运算符换行"
+      }
+    ]
+  },
+  {
+    "id": "FJE037-06",
+    "topic": "Java · 代码格式",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "判断：方法调用因行长需要换行时，可以把方法名留在上一行，并紧接着在下一行写左括号。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "课件明确不要在调用的左括号之前换行，可以在合适的参数逗号后断开。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 37,
+        "section": "代码格式 · 方法名与左括号的断行"
+      },
+      {
+        "file": "java",
+        "page": 38,
+        "section": "代码格式 · 方法名与左括号的断行"
+      }
+    ]
+  },
+  {
+    "id": "FJE039-01",
+    "topic": "Java · 代码格式",
+    "level": "基础",
+    "type": "single",
+    "stem": "以下哪个函数调用的参数空格符合规范？",
+    "options": [
+      "send(a,b,c)",
+      "send(a ,b ,c)",
+      "send(a, b, c)"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "无论定义参数还是传参，逗号后都要留空格。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 39,
+        "section": "代码格式 · 参数逗号格式"
+      }
+    ]
+  },
+  {
+    "id": "FJE040-01",
+    "topic": "Java · 代码格式",
+    "level": "基础",
+    "type": "single",
+    "stem": "团队要统一 Java 源文件的编码，课件规定使用哪种？",
+    "options": [
+      "UTF-8",
+      "GBK",
+      "UTF-16 LE"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "IDE 的文本文件编码设置为 UTF-8。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 40,
+        "section": "代码格式 · 文件编码"
+      }
+    ]
+  },
+  {
+    "id": "FJE040-02",
+    "topic": "Java · 代码格式",
+    "level": "基础",
+    "type": "single",
+    "stem": "Java 源文件的换行符按课件设置成什么格式？",
+    "options": [
+      "Windows CRLF",
+      "Unix LF",
+      "交替使用 LF 和 CRLF"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "规范使用 Unix 换行符 LF。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 40,
+        "section": "代码格式 · 文件换行符"
+      }
+    ]
+  },
+  {
+    "id": "FJE041-01",
+    "topic": "Java · 代码格式",
+    "level": "基础",
+    "type": "single",
+    "stem": "课件推荐单个方法最多多少行？",
+    "options": [
+      "60",
+      "80",
+      "120"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "建议单个方法不超过 80 行，注释排除，方法声明、代码、括号和空行等计入。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 41,
+        "section": "代码格式 · 方法行数"
+      }
+    ]
+  },
+  {
+    "id": "FJE041-02",
+    "topic": "Java · 代码格式",
+    "level": "基础",
+    "type": "single",
+    "stem": "统计一个 Java 方法的行数时，哪类内容按材料可以排除？",
+    "options": [
+      "方法签名",
+      "方法中的空行",
+      "注释"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "课件说明注释排除；方法签名、大括号、代码和空行等应计入。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 41,
+        "section": "代码格式 · 方法行数计算"
+      }
+    ]
+  },
+  {
+    "id": "FJE042-01",
+    "topic": "Java · 代码格式",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "判断：同一段代码里的多个赋值语句，必须加不同数量的空格，把所有等号对齐。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "规范建议无需为了跨行对齐额外补空格，通常保留赋值运算符两侧的正常空格即可。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 42,
+        "section": "代码格式 · 等号对齐"
+      }
+    ]
+  },
+  {
+    "id": "FJE043-01",
+    "topic": "Java · 代码格式",
+    "level": "基础",
+    "type": "single",
+    "stem": "一个方法有「读配置」和「计算」两段不同的逻辑。材料建议用几个空行区分？",
+    "options": [
+      "不留空行",
+      "一个空行",
+      "至少两个空行"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "不同逻辑之间留一个空行即可。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 43,
+        "section": "代码格式 · 逻辑分段"
+      }
+    ]
+  },
+  {
+    "id": "FJE045-01",
+    "topic": "Java · OOP 规约",
+    "level": "基础",
+    "type": "single",
+    "stem": "OrderRules 有一个静态常量 LIMIT，按课件怎样引用它？",
+    "options": [
+      "new OrderRules().LIMIT",
+      "OrderRules.LIMIT",
+      "从构造器返回 LIMIT"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "直接用声明类名访问静态成员。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 45,
+        "section": "OOP 规约 · 静态成员访问"
+      }
+    ]
+  },
+  {
+    "id": "FJE046-01",
+    "topic": "Java · OOP 规约",
+    "level": "基础",
+    "type": "single",
+    "stem": "类实现了接口中的方法。材料要求在覆写方法上加哪个注解？",
+    "options": [
+      "@Deprecated",
+      "@SuppressWarnings",
+      "@Override"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "@Override 让编译器检查方法是否真的覆写了父类或接口的方法。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 46,
+        "section": "OOP 规约 · 覆写注解"
+      }
+    ]
+  },
+  {
+    "id": "FJE047-01",
+    "topic": "Java · OOP 规约",
+    "level": "基础",
+    "type": "single",
+    "stem": "一个 Java 方法同时接收固定参数和可变参数，可变参数放在哪里？",
+    "options": [
+      "参数列表末尾",
+      "参数列表开头",
+      "任意位置"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "可变参数必须在参数列表的末尾。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 47,
+        "section": "OOP 规约 · 可变参数位置"
+      }
+    ]
+  },
+  {
+    "id": "FJE047-02",
+    "topic": "Java · OOP 规约",
+    "level": "基础",
+    "type": "single",
+    "stem": "按规约，哪些值适合放进同一组可变参数？",
+    "options": [
+      "订单 ID、用户姓名、金额混在一起",
+      "一组类型相同、含义都是订单 ID 的值",
+      "只要都能转成 Object 就可以混用"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "可变参数中的各项应类型一致、业务含义一致，例如一组订单 ID。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 47,
+        "section": "OOP 规约 · 可变参数含义"
+      }
+    ]
+  },
+  {
+    "id": "FJE048-01",
+    "topic": "Java · OOP 规约",
+    "level": "基础",
+    "type": "single",
+    "stem": "多个模块仍在调用旧接口，升级时能直接修改旧方法签名吗？",
+    "options": [
+      "能，发版后让所有调用方逐个排错",
+      "不能，应保留旧方法签名，另提供新入口",
+      "只改参数类型就可以，不影响调用方"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "课件要求保持外部正在使用的接口签名，避免已有调用方受影响。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 48,
+        "section": "OOP 规约 · 接口兼容"
+      }
+    ]
+  },
+  {
+    "id": "FJE048-02",
+    "topic": "Java · OOP 规约",
+    "level": "基础",
+    "type": "single",
+    "stem": "要把仍保留的旧接口标为过时，材料建议怎么做？",
+    "options": [
+      "只把方法名改为 old",
+      "只给旧接口加 @Override",
+      "加 @Deprecated，并告诉调用方用哪个替代接口"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "旧接口加 @Deprecated，并明确写出替代接口或服务。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 48,
+        "section": "OOP 规约 · 过时接口标识"
+      }
+    ]
+  },
+  {
+    "id": "FJE049-01",
+    "topic": "Java · OOP 规约",
+    "level": "基础",
+    "type": "single",
+    "stem": "维护代码时发现一个 API 已被标记为过时，调用方按课件该怎么做？",
+    "options": [
+      "查明替代方法并迁移调用",
+      "屏蔽警告后继续调用旧方法",
+      "换成一个名字类似的方法就行，不核对功能"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "调用方应查证并改用合适的替代方法，材料举例可选能显式指定编码的重载。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 49,
+        "section": "OOP 规约 · 调用弃用方法"
+      }
+    ]
+  },
+  {
+    "id": "FJE050-01",
+    "topic": "Java · OOP 规约",
+    "level": "基础",
+    "type": "single",
+    "stem": "变量 status 可能为 null，哪种比较写法能避免空指针异常？",
+    "options": [
+      "Objects.equals(status, \"OK\")",
+      "status.equals(\"OK\")",
+      "status.toString().equals(\"OK\")"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Objects.equals 可以处理 null。status.equals(...) 在 status 为 null 时无法调用。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 50,
+        "section": "OOP 规约 · 安全地比较字符串"
+      }
+    ]
+  },
+  {
+    "id": "FJE051-01",
+    "topic": "Java · OOP 规约",
+    "level": "基础",
+    "type": "single",
+    "stem": "给定两个非空 Integer，要判断它们表示的数值是否相同，课件要求用什么？",
+    "options": [
+      "==",
+      "equals()",
+      "System.identityHashCode()"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "整型包装对象使用 equals 比较值。== 比较的是引用，不能依赖 JVM 缓存行为。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 51,
+        "section": "OOP 规约 · 包装类型判等"
+      }
+    ]
+  },
+  {
+    "id": "FJE051-02",
+    "topic": "Java · OOP 规约",
+    "level": "基础",
+    "type": "single",
+    "stem": "有些较小的 Integer 值会复用同一个对象。这个现象能说明什么？",
+    "options": [
+      "所有同值 Integer 都保证是同一对象",
+      "== 可能碰巧得到 true，仍应用 equals 比较数值",
+      "较小的 Integer 只适合用 == 比较"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "有缓存时，同值的包装对象可能正好是同一引用，== 有时看似能比较数值。按课件仍应使用 equals。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 51,
+        "section": "OOP 规约 · 整数缓存"
+      }
+    ]
+  },
+  {
+    "id": "FJE052-01",
+    "topic": "Java · OOP 规约",
+    "level": "基础",
+    "type": "single",
+    "stem": "以「分」为最小货币单位，按课件，12.34 元可以怎样在金额字段中保存？",
+    "options": [
+      "整型 1234，单位为分",
+      "整型 12，单位为元",
+      "float 12.34，单位为元"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "货币以最小单位用整型保存。12.34 元等于 1234 分。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 52,
+        "section": "OOP 规约 · 金额存储"
+      }
+    ]
+  },
+  {
+    "id": "FJE053-01",
+    "topic": "Java · OOP 规约",
+    "level": "基础",
+    "type": "single",
+    "stem": "两个 float 计算结果在数学上应相等，但直接用 == 得到 false。通常是什么原因？",
+    "options": [
+      "float 不支持减法",
+      "两个结果的二进制表示可能有微小的舍入差异",
+      "float 的 == 比较的是对象地址"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "二进制浮点数不能精确表示很多十进制小数，计算后的舍入误差会影响严格等值比较。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 53,
+        "section": "OOP 规约 · 浮点数精度"
+      }
+    ]
+  },
+  {
+    "id": "FJE053-02",
+    "topic": "Java · OOP 规约",
+    "level": "基础",
+    "type": "single",
+    "stem": "业务允许两个测量值相差不到 tolerance 时视为相等。应该怎样比较 a 和 b？",
+    "options": [
+      "Math.abs(a - b) < tolerance",
+      "a == b",
+      "Float.valueOf(a).equals(Float.valueOf(b))"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "用 Math.abs 取差值的绝对值，判断是否在业务允许的误差范围内。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 53,
+        "section": "OOP 规约 · 浮点数容差"
+      },
+      {
+        "file": "java",
+        "page": 54,
+        "section": "OOP 规约 · 浮点数容差"
+      }
+    ]
+  },
+  {
+    "id": "FJE053-03",
+    "topic": "Java · OOP 规约",
+    "level": "基础",
+    "type": "single",
+    "stem": "两笔十进制金额来自文本，要求按十进制精确相减。按课件适合先转成哪种类型？",
+    "options": [
+      "float",
+      "double",
+      "BigDecimal"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "用原始文本构造 BigDecimal，再进行十进制运算。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 53,
+        "section": "OOP 规约 · 精确小数运算"
+      },
+      {
+        "file": "java",
+        "page": 54,
+        "section": "OOP 规约 · 精确小数运算"
+      }
+    ]
+  },
+  {
+    "id": "FJE055-01",
+    "topic": "Java · OOP 规约",
+    "level": "基础",
+    "type": "single",
+    "stem": "已经有两个 BigDecimal 对象 a 和 b。只需要判断数值是否相同，按课件应使用哪行代码？",
+    "options": [
+      "a.equals(b)",
+      "a.compareTo(b) == 0",
+      "a == b"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "compareTo 返回 0 表示数值相等。equals 还会看小数位数 scale。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 55,
+        "section": "OOP 规约 · BigDecimal 数值比较"
+      },
+      {
+        "file": "java",
+        "page": 56,
+        "section": "OOP 规约 · BigDecimal 数值比较"
+      }
+    ]
+  },
+  {
+    "id": "FJE055-02",
+    "topic": "Java · OOP 规约",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "判断：BigDecimal 的 equals() 会把字符串构造的 1.0 和 1.00 判为相等。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "equals 同时比较数值和 scale。这两个值的小数位数不同；用 compareTo 才会按数值判为相等。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 55,
+        "section": "OOP 规约 · BigDecimal 的小数位数"
+      },
+      {
+        "file": "java",
+        "page": 56,
+        "section": "OOP 规约 · BigDecimal 的小数位数"
+      }
+    ]
+  },
+  {
+    "id": "FJE057-01",
+    "topic": "Java · OOP 规约",
+    "level": "基础",
+    "type": "single",
+    "stem": "数据库字段是有符号 BIGINT。按课件示例，Java 数据对象用哪个类型对应？",
+    "options": [
+      "Integer",
+      "Long",
+      "Short"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "有符号 BIGINT 的范围与 Long 相匹配，把它映射为 Integer 可能超出范围。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 57,
+        "section": "OOP 规约 · 数据库与 Java 类型匹配"
+      }
+    ]
+  },
+  {
+    "id": "FJE058-01",
+    "topic": "Java · OOP 规约",
+    "level": "基础",
+    "type": "single",
+    "stem": "拿到原始文本 \"0.1\"，想精确构造 BigDecimal，哪行代码符合课件推荐？",
+    "options": [
+      "new BigDecimal(\"0.1\")",
+      "new BigDecimal(0.1d)",
+      "new BigDecimal(0.1f)"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "从字符串构造可以保留十进制文本表达的精确值。先转换为 double 或 float 再用构造方法，会将二进制误差带进来。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 58,
+        "section": "OOP 规约 · BigDecimal 字符串构造"
+      }
+    ]
+  },
+  {
+    "id": "FJE058-02",
+    "topic": "Java · OOP 规约",
+    "level": "基础",
+    "type": "single",
+    "stem": "手上只有一个 double 值 amount，哪种写法是课件推荐的 BigDecimal 转换方式？",
+    "options": [
+      "new BigDecimal(amount)",
+      "new BigDecimal((int)amount)",
+      "BigDecimal.valueOf(amount)"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "材料给出 BigDecimal.valueOf(double) 作为替代，避免直接用 BigDecimal(double) 构造。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 58,
+        "section": "OOP 规约 · BigDecimal 从 double 转换"
+      }
+    ]
+  },
+  {
+    "id": "FJE059-01",
+    "topic": "Java · OOP 规约",
+    "level": "基础",
+    "type": "single",
+    "stem": "表查询结果的整数列可能为 null。Java 数据类字段应选哪种类型保存？",
+    "options": [
+      "int",
+      "Integer",
+      "long"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "课件要求数据类的字段用包装类型，Integer 能表示缺失的 null，int 无法表示。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 59,
+        "section": "OOP 规约 · 数据类用包装类型"
+      }
+    ]
+  },
+  {
+    "id": "FJE059-02",
+    "topic": "Java · OOP 规约",
+    "level": "基础",
+    "type": "single",
+    "stem": "按课件，有整数参数和整数返回值的 RPC 远程调用，应怎样声明这两个类型？",
+    "options": [
+      "参数 int，返回 int",
+      "参数 Integer，返回 int",
+      "参数 Integer，返回 Integer"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "RPC 的参数和返回值都用包装类型。Integer 可以在业务允许时表达 null。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 59,
+        "section": "OOP 规约 · 远程接口用包装类型"
+      }
+    ]
+  },
+  {
+    "id": "FJE059-03",
+    "topic": "Java · OOP 规约",
+    "level": "基础",
+    "type": "single",
+    "stem": "数据库没有返回一个整数列的值，Java 先用 Integer result 接收，值是 null。执行 int value = result 会怎样？",
+    "options": [
+      "得到 0",
+      "得到 -1",
+      "抛 NullPointerException"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "把包装类型自动转换成基本类型叫拆箱。null 拆箱时会抛 NullPointerException。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 59,
+        "section": "OOP 规约 · 空值拆箱"
+      }
+    ]
+  },
+  {
+    "id": "FJE060-01",
+    "topic": "Java · OOP 规约",
+    "level": "基础",
+    "type": "single",
+    "stem": "按材料，Java 数据类的 createTime 字段应该在定义时直接赋 new Date() 吗？",
+    "options": [
+      "应该，加载任何记录时都自动覆盖创建时间",
+      "不应该，由确实需要设置创建时间的代码显式赋值",
+      "只有服务器用统一时区时才应直接赋值"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "课件要求数据类字段不设默认值。读取时缺失的字段若自动有值，更新时可能误写回数据库。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 60,
+        "section": "OOP 规约 · 数据类字段默认值"
+      }
+    ]
+  },
+  {
+    "id": "FJE061-01",
+    "topic": "Java · OOP 规约",
+    "level": "基础",
+    "type": "single",
+    "stem": "按课件，单独的业务初始化逻辑应该放在哪里？",
+    "options": [
+      "放在 init 方法",
+      "放在数据字段的 getter",
+      "放在构造方法里"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "构造方法中禁止加入业务逻辑。课件建议把初始化逻辑放在 init 方法。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 61,
+        "section": "OOP 规约 · 构造方法与初始化"
+      }
+    ]
+  },
+  {
+    "id": "FJE062-01",
+    "topic": "Java · OOP 规约",
+    "level": "基础",
+    "type": "single",
+    "stem": "Java 数据类要输出有用的字段信息，材料要求它实现哪个方法？",
+    "options": [
+      "hashCode()",
+      "getClass()",
+      "toString()"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "课件要求 POJO 写 toString()，方便排查时输出对象属性。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 62,
+        "section": "OOP 规约 · POJO 的 toString"
+      }
+    ]
+  },
+  {
+    "id": "FJE062-02",
+    "topic": "Java · OOP 规约",
+    "level": "基础",
+    "type": "single",
+    "stem": "子类输出自己的字段时，还想保留父类 toString() 已生成的内容。应怎样做？",
+    "options": [
+      "加入 super.toString()",
+      "在子类里调用自己的 toString()",
+      "只输出 getClass() 返回的类型名称"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "子类实现 toString() 时可以加入 super.toString()，把父类部分一并输出。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 62,
+        "section": "OOP 规约 · 继承与 toString"
+      }
+    ]
+  },
+  {
+    "id": "FJE063-01",
+    "topic": "Java · OOP 规约",
+    "level": "基础",
+    "type": "single",
+    "stem": "一个数据类对同一个 settled 字段同时提供 isSettled() 和 getSettled()。按课件怎样改？",
+    "options": [
+      "保留两套方法，依赖框架固定选其中一个",
+      "只保留一个适合该属性的读取方法",
+      "把两个方法改为 static"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "同一个属性避免同时出现两套读取方法，防止框架识别时有歧义。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 63,
+        "section": "OOP 规约 · 布尔访问方法"
+      }
+    ]
+  },
+  {
+    "id": "FJE064-01",
+    "topic": "Java · OOP 规约",
+    "level": "基础",
+    "type": "single",
+    "stem": "Java 使用 \"A,B,\".split(\",\") 处理文本。默认情况下数组中有几项？",
+    "options": [
+      "1 项",
+      "2 项",
+      "3 项"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "默认 split 会丢掉结尾的空字符串，例子只留下 A 和 B。取固定下标前需要检查长度。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 64,
+        "section": "OOP 规约 · split 尾部空项"
+      }
+    ]
+  },
+  {
+    "id": "FJE065-01",
+    "topic": "Java · OOP 规约",
+    "level": "基础",
+    "type": "single",
+    "stem": "一个类有两个同名方法，一个接收订单号，另一个还接收地区。课件建议把它们怎样排列？",
+    "options": [
+      "把两个方法放在相邻位置",
+      "按业务调用时间分开",
+      "按参数数目分配到不同类"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "多个同名方法应按顺序放在一起。多个构造方法也应相邻，方便对比。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 65,
+        "section": "OOP 规约 · 同名方法相邻"
+      }
+    ]
+  },
+  {
+    "id": "FJE065-02",
+    "topic": "Java · OOP 规约",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "判断：同一个类的多个构造方法，材料建议按顺序放在一起。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "将同类构造方法集中，便于阅读者查看不同参数版本。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 65,
+        "section": "OOP 规约 · 构造方法相邻"
+      }
+    ]
+  },
+  {
+    "id": "FJE066-01",
+    "topic": "Java · OOP 规约",
+    "level": "基础",
+    "type": "single",
+    "stem": "没有同名重载等特殊情况时，类中的公开或受保护方法、私有方法、getter/setter 建议怎样排序？",
+    "options": [
+      "getter/setter → 公开或受保护方法 → 私有方法",
+      "私有方法 → getter/setter → 公开或受保护方法",
+      "公开或受保护方法 → 私有方法 → getter/setter"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "通常先公开和受保护的方法，再私有方法，最后 getter/setter。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 66,
+        "section": "OOP 规约 · 类内方法顺序"
+      }
+    ]
+  },
+  {
+    "id": "FJE067-01",
+    "topic": "Java · OOP 规约",
+    "level": "基础",
+    "type": "single",
+    "stem": "订单的 getAmount() 还偷偷计算一笔手续费。按课件，评审应怎样处理？",
+    "options": [
+      "getter 只取字段，手续费计算移到业务方法",
+      "把手续费计算改到 setter，之后读字段时直接返回金额",
+      "继续在 getter 中计算，只需要补注释"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "getter/setter 用于读写属性。手续费等业务处理放在含义明确的业务方法中。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 67,
+        "section": "OOP 规约 · getter 和 setter 的职责"
+      }
+    ]
+  },
+  {
+    "id": "FJE068-01",
+    "topic": "Java · OOP 规约",
+    "level": "基础",
+    "type": "single",
+    "stem": "循环中要把每条记录追加到一段文本里，课件建议用哪个方法做追加？",
+    "options": [
+      "String.substring()",
+      "StringBuilder.append()",
+      "String.valueOf()"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "循环前创建 StringBuilder，循环中使用 append，最后转成字符串；这样可减少反复创建临时字符串。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 68,
+        "section": "OOP 规约 · 循环拼接字符串"
+      }
+    ]
+  },
+  {
+    "id": "FJE069-01",
+    "topic": "Java · OOP 规约",
+    "level": "基础",
+    "type": "single",
+    "stem": "Java 类声明为 final，子类还能继承它吗？",
+    "options": [
+      "可以，只要子类的访问权限相同",
+      "不能",
+      "可以，但只能有一个子类"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "final 用在类上禁止被继承。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 69,
+        "section": "OOP 规约 · final 类"
+      }
+    ]
+  },
+  {
+    "id": "FJE069-02",
+    "topic": "Java · OOP 规约",
+    "level": "基础",
+    "type": "single",
+    "stem": "父类的一个实例方法声明为 final，子类还能怎样处理这个方法？",
+    "options": [
+      "能调用，但不能覆写",
+      "可以覆写，只要方法名相同",
+      "不能调用，但能改变实现"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "final 方法不可被子类覆写。能够访问时，子类仍可调用它。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 69,
+        "section": "OOP 规约 · final 方法"
+      }
+    ]
+  },
+  {
+    "id": "FJE069-03",
+    "topic": "Java · OOP 规约",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "判断：用 final 声明一个可修改的 List 变量，就无法再向这个列表添加元素。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "final 限制变量不能改指另一个对象，引用指向的可修改列表仍可增删。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 69,
+        "section": "OOP 规约 · final 引用"
+      }
+    ]
+  },
+  {
+    "id": "FJE069-04",
+    "topic": "Java · OOP 规约",
+    "level": "基础",
+    "type": "single",
+    "stem": "一个局部变量设为 final 并初始化。方法后面还能给它重新赋值吗？",
+    "options": [
+      "可以，只要赋成同一个数",
+      "不能再次赋值",
+      "可以，只要没有离开当前方法"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "final 局部变量赋值后不能再次赋值，可避免流程中误改变量。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 69,
+        "section": "OOP 规约 · final 局部变量"
+      }
+    ]
+  },
+  {
+    "id": "FJE070-01",
+    "topic": "Java · OOP 规约",
+    "level": "基础",
+    "type": "single",
+    "stem": "订单对象有一个可变的 items 列表。执行默认的浅拷贝后，副本和原对象的 items 有什么关系？",
+    "options": [
+      "一定是不同列表，互不影响",
+      "可能指向同一个列表",
+      "副本里的列表一定为空"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "默认 clone 是浅拷贝。两个订单对象可以指向同一个列表，因此修改列表内容可能互相可见。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 70,
+        "section": "OOP 规约 · 浅拷贝"
+      }
+    ]
+  },
+  {
+    "id": "FJE070-02",
+    "topic": "Java · OOP 规约",
+    "level": "基础",
+    "type": "single",
+    "stem": "订单副本要独立修改 items，其中的订单项本身也是可修改对象。哪种做法能避免同时改到原订单？",
+    "options": [
+      "只复制订单对象，沿用原列表",
+      "复制列表，但让两个列表共用可变的订单项",
+      "复制列表及其中会修改的订单项"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "深拷贝需要复制列表和其中仍会修改的元素，避免副本沿用原对象里的可变引用。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 70,
+        "section": "OOP 规约 · 深拷贝"
+      }
+    ]
+  },
+  {
+    "id": "FJE071-01",
+    "topic": "Java · OOP 规约",
+    "level": "基础",
+    "type": "single",
+    "stem": "工具类只提供静态方法，业务代码无需创建实例。按规范怎样声明构造方法？",
+    "options": [
+      "public",
+      "private",
+      "不写访问修饰符，允许包内调用"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "不允许外部直接 new 时，使用私有构造方法。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 71,
+        "section": "OOP 规约 · 限制构造方法"
+      }
+    ]
+  },
+  {
+    "id": "FJE071-02",
+    "topic": "Java · OOP 规约",
+    "level": "基础",
+    "type": "single",
+    "stem": "工具类的静态字段和辅助方法只供这个类自己使用，规范建议设为什么权限？",
+    "options": [
+      "private",
+      "protected",
+      "public"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "只在类内使用的静态字段和方法应设为 private；静态字段还要根据需要考虑 final。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 71,
+        "section": "OOP 规约 · 类内成员权限"
+      }
+    ]
+  },
+  {
+    "id": "FJE071-03",
+    "topic": "Java · OOP 规约",
+    "level": "基础",
+    "type": "single",
+    "stem": "某个非静态成员需要让子类访问。按课件的权限建议，应选哪一项？",
+    "options": [
+      "public",
+      "private",
+      "protected"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "对于要与子类共享的非静态成员，课件要求使用 protected。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 71,
+        "section": "OOP 规约 · 子类可访问成员"
+      }
+    ]
+  },
+  {
+    "id": "FJE071-04",
+    "topic": "Java · OOP 规约",
+    "level": "基础",
+    "type": "single",
+    "stem": "一个普通实例字段只供当前类使用。按课件，字段应使用哪个访问修饰符？",
+    "options": [
+      "private",
+      "protected",
+      "public"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "只在本类使用的非静态字段也应收窄为 private。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 71,
+        "section": "OOP 规约 · 非静态字段的访问范围"
+      }
+    ]
+  },
+  {
+    "id": "FJE071-05",
+    "topic": "Java · OOP 规约",
+    "level": "基础",
+    "type": "single",
+    "stem": "静态字段只在类内使用，写入后不需要再赋值。课件建议除了限制访问范围，还考虑加哪个关键字？",
+    "options": [
+      "synchronized",
+      "final",
+      "abstract"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "对只用作固定值的静态成员，可考虑声明为 final。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 71,
+        "section": "OOP 规约 · 静态字段能否固定"
+      }
+    ]
+  },
+  {
+    "id": "FJE072-01",
+    "topic": "Java · OOP 规约",
+    "level": "基础",
+    "type": "single",
+    "stem": "两个金额 BigDecimal(\"0.10\") 和 BigDecimal(\"0.1\") 希望在集合内按数值算作同一项。按课件，哪种集合可直接用自然排序做到？",
+    "options": [
+      "HashSet",
+      "TreeSet",
+      "ArrayList"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "TreeSet 的自然排序用 compareTo 判断，数值比较为 0 的两个元素只保留一个。HashSet 依据 equals 和 hashCode。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 72,
+        "section": "OOP 规约 · BigDecimal 在集合中比较"
+      }
+    ]
+  },
+  {
+    "id": "FJE072-02",
+    "topic": "Java · OOP 规约",
+    "level": "基础",
+    "type": "single",
+    "stem": "必须用 HashSet 对 BigDecimal 按数值去重时，存入前可统一做什么？",
+    "options": [
+      "调用 stripTrailingZeros()",
+      "调用 toPlainString()，继续把原对象放入集合",
+      "只调用 hashCode()，继续把原对象放入集合"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "课件建议先用 stripTrailingZeros() 去除不影响数值的末尾零，让同值金额采用一致表示。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 72,
+        "section": "OOP 规约 · BigDecimal 在哈希集合中比较"
+      }
+    ]
+  },
+  {
+    "id": "FJE073-01",
+    "topic": "Java · OOP 规约",
+    "level": "基础",
+    "type": "single",
+    "stem": "课件展示的 AbstractMap.equals() 先比较两个 Map 的条目数。条目数不同，直接返回什么？",
+    "options": [
+      "true",
+      "false",
+      "0"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "只要条目数不同，两个 Map 不可能含有完全相同的键值对，代码会返回 false。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 73,
+        "section": "OOP 规约 · AbstractMap 判等的条目数"
+      }
+    ]
+  },
+  {
+    "id": "FJE073-02",
+    "topic": "Java · OOP 规约",
+    "level": "基础",
+    "type": "single",
+    "stem": "课件代码比较两个 Map。第一个 Map 有键 k，值是 null；第二个 Map 的 get(k) 也返回 null。还要检查什么，才能确认第二个 Map 也有这条记录？",
+    "options": [
+      "检查第二个 Map 的 containsKey(k)",
+      "只比较两次 get 的结果",
+      "看两个 Map 的类名是否相同"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "get 返回 null 有两种可能，有键但值为 null，或根本没有键。该示例用 containsKey 区分。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 73,
+        "section": "OOP 规约 · AbstractMap 判等时的空值"
+      }
+    ]
+  },
+  {
+    "id": "FJE075-01",
+    "topic": "Java · 日期时间",
+    "level": "基础",
+    "type": "single",
+    "stem": "文件名应该显示日期所在的日历年。格式中的年份应选 yyyy 还是 YYYY？",
+    "options": [
+      "yyyy",
+      "YYYY",
+      "YYyy"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "小写 yyyy 取日历年；大写 YYYY 取日期所在周所属的年份，跨年附近结果可能不同。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 75,
+        "section": "日期时间 · 日历年与周年份"
+      }
+    ]
+  },
+  {
+    "id": "FJE076-01",
+    "topic": "Java · 日期时间",
+    "level": "基础",
+    "type": "single",
+    "stem": "Java 日期格式里，MM 和 mm 分别表示什么？",
+    "options": [
+      "MM 表示分钟，mm 表示月份",
+      "MM 表示月份，mm 表示分钟",
+      "两个都表示月份"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "大写 M 表示月份，小写 m 表示分钟。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 76,
+        "section": "日期时间 · 月份与分钟"
+      }
+    ]
+  },
+  {
+    "id": "FJE076-02",
+    "topic": "Java · 日期时间",
+    "level": "基础",
+    "type": "single",
+    "stem": "希望下午三点显示为 15:00，Java 的小时格式应选哪个？",
+    "options": [
+      "hh:mm",
+      "HH:mm",
+      "HH:MM"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "大写 H 用 24 小时制，小写 h 用 12 小时制。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 76,
+        "section": "日期时间 · 时钟格式"
+      }
+    ]
+  },
+  {
+    "id": "FJE077-01",
+    "topic": "Java · 日期时间",
+    "level": "基础",
+    "type": "single",
+    "stem": "程序只需要取当前毫秒时间戳。课件推荐直接用哪个方法？",
+    "options": [
+      "System.nanoTime()",
+      "System.currentTimeMillis()",
+      "LocalDate.now().lengthOfYear()"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "System.currentTimeMillis() 可直接得到毫秒时间戳，无需为此创建 Date 对象。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 77,
+        "section": "日期时间 · 当前毫秒值"
+      },
+      {
+        "file": "java",
+        "page": 78,
+        "section": "日期时间 · 当前毫秒值"
+      }
+    ]
+  },
+  {
+    "id": "FJE077-02",
+    "topic": "Java · 日期时间",
+    "level": "基础",
+    "type": "single",
+    "stem": "只想测一段代码运行了多久。课件给出的纳秒计时方法怎样用？",
+    "options": [
+      "开始和结束各读一次 System.nanoTime()，取差值",
+      "只读一次 System.nanoTime()，把读数当 Unix 时间戳",
+      "只读一次当前日期，直接当耗时"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "分别在开始和结束时调用 System.nanoTime()，两次读数相减得到耗时。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 77,
+        "section": "日期时间 · 测量运行耗时"
+      }
+    ]
+  },
+  {
+    "id": "FJE077-03",
+    "topic": "Java · 日期时间",
+    "level": "基础",
+    "type": "single",
+    "stem": "按材料，Java 8 在需要记录时间点的场景推荐哪一种类型？",
+    "options": [
+      "Instant",
+      "Calendar.JANUARY",
+      "java.sql.Time"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "课件在 JDK 8 时间统计场景推荐用 Instant 表示时间点。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 77,
+        "section": "日期时间 · JDK 8 时间类型"
+      }
+    ]
+  },
+  {
+    "id": "FJE079-01",
+    "topic": "Java · 日期时间",
+    "level": "基础",
+    "type": "single",
+    "stem": "按课件，哪一组旧类型都属于禁止直接在程序里使用的 java.sql 时间类？",
+    "options": [
+      "java.util.Date、java.time.Instant、java.time.LocalDate",
+      "java.sql.Date、java.sql.Time、java.sql.Timestamp",
+      "java.time.LocalDate、java.time.LocalTime、java.time.Instant"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "课件列出 java.sql.Date、java.sql.Time、java.sql.Timestamp 三个类型。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 79,
+        "section": "日期时间 · 避免旧 JDBC 日期类"
+      }
+    ]
+  },
+  {
+    "id": "FJE079-02",
+    "topic": "Java · 日期时间",
+    "level": "基础",
+    "type": "single",
+    "stem": "程序对 java.sql.Date 对象调用 getHours() 会有什么结果？",
+    "options": [
+      "返回午夜的小时数 0",
+      "返回该对象构造时的小时数",
+      "抛出异常"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "java.sql.Date 只表示日期；调用 getHours() 会抛异常。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 79,
+        "section": "日期时间 · SQL Date 取小时"
+      },
+      {
+        "file": "java",
+        "page": 80,
+        "section": "日期时间 · SQL Date 取小时"
+      }
+    ]
+  },
+  {
+    "id": "FJE079-03",
+    "topic": "Java · 日期时间",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "判断：java.sql.Time 只表示时间，调用 getYear() 获取年份会抛异常。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "该类不保存日期部分，getYear() 不适用。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 79,
+        "section": "日期时间 · SQL Time 取年份"
+      }
+    ]
+  },
+  {
+    "id": "FJE079-04",
+    "topic": "Java · 日期时间",
+    "level": "基础",
+    "type": "single",
+    "stem": "课件讲到 java.sql.Timestamp 时，强调它除了秒级部分，还会保存哪种更细的时间信息？",
+    "options": [
+      "月份",
+      "分钟",
+      "纳秒"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "示例说明 Timestamp 还会单独保存纳秒信息。课件将它列为业务程序中应该避免的旧 JDBC 时间类型。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 79,
+        "section": "日期时间 · Timestamp 的精度"
+      }
+    ]
+  },
+  {
+    "id": "FJE081-01",
+    "topic": "Java · 日期时间",
+    "level": "基础",
+    "type": "single",
+    "stem": "代码要为一年中的每天留一个数组位置，按课件怎样得到数组长度？",
+    "options": [
+      "始终开 365 个位置",
+      "用该年份的 LocalDate.lengthOfYear()",
+      "每年都开 366 个位置当作实际天数"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "应按具体年份取得天数，如 LocalDate.lengthOfYear()，避免闰年只有 365 个位置。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 81,
+        "section": "日期时间 · 公历年天数"
+      }
+    ]
+  },
+  {
+    "id": "FJE082-01",
+    "topic": "Java · 日期时间",
+    "level": "基础",
+    "type": "single",
+    "stem": "会员在闰年的 2 月 29 日注册，到期按日历算一年。进入非闰年时要处理什么问题？",
+    "options": [
+      "下一年可能没有同名日期，需要定义到期规则",
+      "下一年总有 2 月 29 日，不用处理",
+      "把所有年份固定成 365 天即可表达日历周年"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "非闰年没有 2 月 29 日，必须明确这个日期应怎样落到业务认可的到期日。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 82,
+        "section": "日期时间 · 闰日到期边界"
+      }
+    ]
+  },
+  {
+    "id": "FJE083-01",
+    "topic": "Java · 日期时间",
+    "level": "基础",
+    "type": "single",
+    "stem": "在旧 Calendar API 中设置一月时，按课件怎样写更清楚？",
+    "options": [
+      "Calendar.FEBRUARY",
+      "Calendar.JANUARY",
+      "整数 1"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "Calendar 的月份从 0 开始，用 Calendar.JANUARY 可以避免把数字 1 当成一月。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 83,
+        "section": "日期时间 · Calendar 月份"
+      }
+    ]
+  },
+  {
+    "id": "FJE085-01",
+    "topic": "Java · 集合处理",
+    "level": "基础",
+    "type": "single",
+    "stem": "Java 对象覆写 equals() 后，规范要求同时覆写哪个方法？",
+    "options": [
+      "hashCode()",
+      "toString()",
+      "getClass()"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "覆写 equals 时要一并覆写 hashCode，使 equals 相等的对象得到相同的哈希码。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 85,
+        "section": "集合处理 · equals 和 hashCode"
+      }
+    ]
+  },
+  {
+    "id": "FJE085-02",
+    "topic": "Java · 集合处理",
+    "level": "基础",
+    "type": "single",
+    "stem": "两个自定义订单键被 equals() 判为相等。它们的 hashCode() 应满足什么条件？",
+    "options": [
+      "必须取得相同的值",
+      "必须取得不同的值",
+      "只要都不是 0，就可以不同"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "相等对象的哈希码必须一致；哈希码相同的对象仍可能不相等。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 85,
+        "section": "集合处理 · 哈希键的一致性"
+      }
+    ]
+  },
+  {
+    "id": "FJE085-03",
+    "topic": "Java · 集合处理",
+    "level": "基础",
+    "type": "single",
+    "stem": "要用自定义订单对象做哈希 Map 的键，并按订单号识别相同键，需要覆写哪些方法？",
+    "options": [
+      "仅 toString",
+      "仅 hashCode",
+      "equals 和 hashCode"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "课件要求自定义 Map 键覆写 equals 和 hashCode。两者都应与订单号相等的定义一致。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 85,
+        "section": "集合处理 · 自定义 Map 键"
+      }
+    ]
+  },
+  {
+    "id": "FJE085-04",
+    "topic": "Java · 集合处理",
+    "level": "基础",
+    "type": "single",
+    "stem": "HashSet 存自定义对象，业务要求按编号去重。类需要提供哪两种能力？",
+    "options": [
+      "计算哈希码，并判断两个对象是否相等",
+      "打印对象内容，并显示它的类名",
+      "计算列表长度，并比较对象插入时间"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "哈希集合利用 hashCode 定位，再用 equals 判定是否相等。应按业务编号一致地实现这两个方法。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 85,
+        "section": "集合处理 · Set 的对象去重"
+      }
+    ]
+  },
+  {
+    "id": "FJE087-01",
+    "topic": "Java · 集合处理",
+    "level": "基础",
+    "type": "single",
+    "stem": "用 Collectors.toMap 收集数据时，同一个键可能出现两次。按课件应补上用来做什么的函数？",
+    "options": [
+      "把键从字符串转换成整数",
+      "在重复键时决定保留或合并哪个值",
+      "规定下一轮遍历从哪个元素开始"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "提供合并函数，把旧值和新值交给它处理，可以选择保留哪一个或按业务规则合并。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 87,
+        "section": "集合处理 · 重复键合并"
+      },
+      {
+        "file": "java",
+        "page": 88,
+        "section": "集合处理 · 重复键合并"
+      },
+      {
+        "file": "java",
+        "page": 89,
+        "section": "集合处理 · 重复键合并"
+      }
+    ]
+  },
+  {
+    "id": "FJE087-02",
+    "topic": "Java · 集合处理",
+    "level": "基础",
+    "type": "single",
+    "stem": "两条记录映射到相同的键。使用不带合并函数的 Collectors.toMap 时，会抛哪种异常？",
+    "options": [
+      "NullPointerException",
+      "IllegalStateException",
+      "ClassCastException"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "默认的重复键处理会抛 IllegalStateException。出现重复键的场景应明确合并策略。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 87,
+        "section": "集合处理 · 重复键异常"
+      },
+      {
+        "file": "java",
+        "page": 89,
+        "section": "集合处理 · 重复键异常"
+      }
+    ]
+  },
+  {
+    "id": "FJE087-03",
+    "topic": "Java · 集合处理",
+    "level": "基础",
+    "type": "single",
+    "stem": "同一个键已有值 oldValue，再遇到新值 newValue。toMap 的合并函数写成 (oldValue, newValue) -> oldValue，会保留哪个值？",
+    "options": [
+      "新值",
+      "原来的值",
+      "两个值都会作为 Map 的两个条目存在"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "函数返回哪个值，该键合并后就保留哪个值。此处返回 oldValue。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 87,
+        "section": "集合处理 · 合并函数结果"
+      },
+      {
+        "file": "java",
+        "page": 88,
+        "section": "集合处理 · 合并函数结果"
+      }
+    ]
+  },
+  {
+    "id": "FJE090-01",
+    "topic": "Java · 集合处理",
+    "level": "基础",
+    "type": "single",
+    "stem": "用 Collectors.toMap 收集记录，即使键不重复，映射结果的 value 是 null 时材料提示可能出现什么异常？",
+    "options": [
+      "NullPointerException",
+      "IllegalStateException",
+      "UnsupportedOperationException"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "toMap 的合并路径不接受 null 值。指定重复键处理函数也不能让 null 值自动通过。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 90,
+        "section": "集合处理 · 空值映射"
+      },
+      {
+        "file": "java",
+        "page": 91,
+        "section": "集合处理 · 空值映射"
+      },
+      {
+        "file": "java",
+        "page": 92,
+        "section": "集合处理 · 空值映射"
+      }
+    ]
+  },
+  {
+    "id": "FJE093-01",
+    "topic": "Java · 集合处理",
+    "level": "基础",
+    "type": "single",
+    "stem": "ArrayList 的 subList() 返回了什么？",
+    "options": [
+      "原列表范围的视图",
+      "一个类型保证为 ArrayList 的独立新列表",
+      "这段元素组成的数组"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "它返回原列表一段范围的视图，直接强转为 ArrayList 可能抛出 ClassCastException。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 93,
+        "section": "集合处理 · subList 的类型"
+      },
+      {
+        "file": "java",
+        "page": 94,
+        "section": "集合处理 · subList 的类型"
+      }
+    ]
+  },
+  {
+    "id": "FJE093-02",
+    "topic": "Java · 集合处理",
+    "level": "基础",
+    "type": "single",
+    "stem": "拿到 subList 后想增删列表元素，同时保持原列表结构。该怎么做？",
+    "options": [
+      "改用 List 变量引用同一个片段",
+      "将片段传进新的 ArrayList 再修改",
+      "直接在片段上调用 remove()"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "用 new ArrayList<>(片段) 复制列表结构，增删副本时不会改变原列表的结构。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 93,
+        "section": "集合处理 · 复制列表片段"
+      },
+      {
+        "file": "java",
+        "page": 94,
+        "section": "集合处理 · 复制列表片段"
+      }
+    ]
+  },
+  {
+    "id": "FJE093-03",
+    "topic": "Java · 集合处理",
+    "level": "基础",
+    "type": "single",
+    "stem": "直接把 ArrayList.subList() 的结果强制转换为 ArrayList，可能出现什么问题？",
+    "options": [
+      "ClassCastException",
+      "ArithmeticException",
+      "只会增加一个空元素"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "subList 返回的视图实现不等于 ArrayList，课件指出强转可能抛 ClassCastException。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 93,
+        "section": "集合处理 · subList 能否强转"
+      },
+      {
+        "file": "java",
+        "page": 94,
+        "section": "集合处理 · subList 能否强转"
+      }
+    ]
+  },
+  {
+    "id": "FJE095-01",
+    "topic": "Java · 集合处理",
+    "level": "基础",
+    "type": "single",
+    "stem": "想给已有 Map 添加键值对，直接使用 map.keySet().add(key) 可以吗？",
+    "options": [
+      "可以，Map 会自动给新键配一个值",
+      "不可以，应调用 map.put(key, value)",
+      "可以，但必须先调用 map.values()"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "Map 的 keySet、values、entrySet 视图不支持 add。要添加完整的键值对，应调用 Map.put。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 95,
+        "section": "集合处理 · Map 视图增元素"
+      }
+    ]
+  },
+  {
+    "id": "FJE096-01",
+    "topic": "Java · 集合处理",
+    "level": "基础",
+    "type": "single",
+    "stem": "方法返回 Collections.emptyList()，调用方想加入一条默认记录。应该怎样做？",
+    "options": [
+      "用返回列表直接 add",
+      "先复制到新的 ArrayList，再 add",
+      "用返回列表直接 addAll"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "emptyList 返回不支持新增的列表。可先复制成可修改的新列表，再调用 add。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 96,
+        "section": "集合处理 · 可修改的空列表"
+      },
+      {
+        "file": "java",
+        "page": 97,
+        "section": "集合处理 · 可修改的空列表"
+      }
+    ]
+  },
+  {
+    "id": "FJE098-01",
+    "topic": "Java · 集合处理",
+    "level": "基础",
+    "type": "single",
+    "stem": "得到 source.subList(...) 后，先给原 ArrayList 添加元素，再遍历这个子列表，可能抛什么异常？",
+    "options": [
+      "ClassCastException",
+      "NumberFormatException",
+      "ConcurrentModificationException"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "subList 依赖原列表结构。原列表增删元素后，继续使用视图可能抛 ConcurrentModificationException。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 98,
+        "section": "集合处理 · 原列表改动与视图"
+      },
+      {
+        "file": "java",
+        "page": 99,
+        "section": "集合处理 · 原列表改动与视图"
+      }
+    ]
+  },
+  {
+    "id": "FJE100-01",
+    "topic": "Java · 集合处理",
+    "level": "基础",
+    "type": "single",
+    "stem": "把 List<String> names 转成 String[]，课件推荐哪个调用？",
+    "options": [
+      "names.toArray()",
+      "names.toArray(new String[0])",
+      "names.toArray(new Object[0])"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "调用带数组参数的 toArray，传入元素类型一致、长度为 0 的 String 数组。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 100,
+        "section": "集合处理 · 列表转数组"
+      }
+    ]
+  },
+  {
+    "id": "FJE100-02",
+    "topic": "Java · 集合处理",
+    "level": "基础",
+    "type": "single",
+    "stem": "List<String> 调用不带参数的 toArray()，直接返回的数组类型是什么？",
+    "options": [
+      "Object[]",
+      "String[]",
+      "List<String>[]"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "无参 toArray 返回 Object[]。如果直接强转为 String[]，可能报类型转换异常。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 100,
+        "section": "集合处理 · 无参 toArray 的返回类型"
+      }
+    ]
+  },
+  {
+    "id": "FJE100-03",
+    "topic": "Java · 集合处理",
+    "level": "基础",
+    "type": "single",
+    "stem": "列表有 5 项，传给 toArray 的同类型数组只有 2 个位置。它会怎样返回全部 5 项？",
+    "options": [
+      "只返回前 2 项",
+      "向原来两个位置的数组末尾追加空间",
+      "新建一个能装下全部 5 项的数组"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "传入的数组装不下时，toArray 会新建一个同类型、能装下全部项的数组。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 100,
+        "section": "集合处理 · toArray 的数组太短"
+      }
+    ]
+  },
+  {
+    "id": "FJE100-04",
+    "topic": "Java · 集合处理",
+    "level": "基础",
+    "type": "single",
+    "stem": "列表有 3 项，给 toArray 传入一个长度 5 的 String 数组。填完三项后，紧挨着它们的第 4 个位置会是什么？",
+    "options": [
+      "null",
+      "最后一项的副本",
+      "空字符串"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "传入数组富余时，集合元素之后的第一个位置会被置为 null。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 100,
+        "section": "集合处理 · toArray 的数组太长"
+      }
+    ]
+  },
+  {
+    "id": "FJE102-01",
+    "topic": "Java · 集合处理",
+    "level": "基础",
+    "type": "single",
+    "stem": "String[] a 转为 Arrays.asList(a) 后，给 a[0] 赋新值，列表中第一个元素会怎样？",
+    "options": [
+      "列表第一个元素仍是原值",
+      "列表第一个元素也会反映新值",
+      "列表会失效，不能再读取"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "asList 返回由原数组支持的视图，数组元素的替换会反映在视图里。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 102,
+        "section": "集合处理 · 数组转列表视图"
+      },
+      {
+        "file": "java",
+        "page": 103,
+        "section": "集合处理 · 数组转列表视图"
+      },
+      {
+        "file": "java",
+        "page": 104,
+        "section": "集合处理 · 数组转列表视图"
+      }
+    ]
+  },
+  {
+    "id": "FJE102-02",
+    "topic": "Java · 集合处理",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "判断：列表由 Arrays.asList(String 数组) 得到后，可以用 add() 增加一个新元素。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "asList 返回固定大小的列表。允许用 set 替换现有元素，但 add 或 remove 不能改变其长度。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 102,
+        "section": "集合处理 · asList 的长度"
+      },
+      {
+        "file": "java",
+        "page": 103,
+        "section": "集合处理 · asList 的长度"
+      },
+      {
+        "file": "java",
+        "page": 104,
+        "section": "集合处理 · asList 的长度"
+      }
+    ]
+  },
+  {
+    "id": "FJE102-03",
+    "topic": "Java · 集合处理",
+    "level": "基础",
+    "type": "single",
+    "stem": "数组转成 Arrays.asList 视图后，对列表调用 set(0, \"新值\")，原数组第一个元素会怎样？",
+    "options": [
+      "也会变成「新值」",
+      "保持原值",
+      "被移除，数组长度少一个"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "列表由原数组支持，替换现有元素也会写到原数组对应位置。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 102,
+        "section": "集合处理 · 视图替换元素"
+      },
+      {
+        "file": "java",
+        "page": 103,
+        "section": "集合处理 · 视图替换元素"
+      },
+      {
+        "file": "java",
+        "page": 104,
+        "section": "集合处理 · 视图替换元素"
+      }
+    ]
+  },
+  {
+    "id": "FJE105-01",
+    "topic": "Java · 集合处理",
+    "level": "基础",
+    "type": "single",
+    "stem": "一个方法只从列表读出 Number，不往列表里放值。它还要能接收 List<Integer>。哪个参数类型合适？",
+    "options": [
+      "List<Number>",
+      "List<? extends Number>",
+      "List<? super Number>"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "只读的生产者适合用 extends。List<? extends Number> 可接收元素类型为 Number 或其子类的列表。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 105,
+        "section": "集合处理 · 泛型读取上界"
+      }
+    ]
+  },
+  {
+    "id": "FJE105-02",
+    "topic": "Java · 集合处理",
+    "level": "基础",
+    "type": "single",
+    "stem": "一个方法往列表里加入 Integer，希望调用方能传 List<Number>。哪个参数类型合适？",
+    "options": [
+      "List<Integer>",
+      "List<? extends Integer>",
+      "List<? super Integer>"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "常写入的消费者适合用 super。可以向 List<? super Integer> 加入 Integer，从中读取时只能安全地按 Object 处理。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 105,
+        "section": "集合处理 · 泛型写入下界"
+      }
+    ]
+  },
+  {
+    "id": "FJE105-03",
+    "topic": "Java · 集合处理",
+    "level": "基础",
+    "type": "single",
+    "stem": "从 List<? super Integer> 读取一个元素，变量应使用什么类型才安全？",
+    "options": [
+      "Integer",
+      "Object",
+      "String"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "通配下界允许写 Integer，但列表实际也可能是 Number 或 Object 的列表。因此读取结果只保证能按 Object 使用。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 105,
+        "section": "集合处理 · super 的读取类型"
+      }
+    ]
+  },
+  {
+    "id": "FJE106-01",
+    "topic": "Java · 集合处理",
+    "level": "基础",
+    "type": "single",
+    "stem": "旧接口返回没有写元素类型的 List，里面可能混有普通对象。把某一项当 String 使用之前，应该先做什么检查？",
+    "options": [
+      "检查列表长度是否大于 0",
+      "检查这一个元素是否 instanceof String",
+      "检查变量名是否包含 String"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "把元素先当 Object 取出，用 instanceof String 确认其运行时类型后再转换。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 106,
+        "section": "集合处理 · 原始列表的元素检查"
+      }
+    ]
+  },
+  {
+    "id": "FJE107-01",
+    "topic": "Java · 集合处理",
+    "level": "基础",
+    "type": "single",
+    "stem": "单线程遍历 ArrayList 时，已经用 Iterator.next() 读到当前元素。按课件，要删掉它应调哪个方法？",
+    "options": [
+      "iterator.remove()",
+      "list.remove()，绕过迭代器",
+      "iterator.next()，再次读取即可删除"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "应由正在遍历的迭代器删除当前元素，避免在增强 for 中直接改列表结构。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 107,
+        "section": "集合处理 · 遍历中删除"
+      }
+    ]
+  },
+  {
+    "id": "FJE107-02",
+    "topic": "Java · 集合处理",
+    "level": "基础",
+    "type": "single",
+    "stem": "按课件，多个线程可能同时操作同一个迭代器时，还需要怎样保护？",
+    "options": [
+      "只把迭代器变量声明为 final",
+      "对 Iterator 对象加锁",
+      "每次多调用一次 hasNext()"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "并发操作要做同步保护。该页建议对 Iterator 对象加锁。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 107,
+        "section": "集合处理 · 并发时操作迭代器"
+      }
+    ]
+  },
+  {
+    "id": "FJE108-01",
+    "topic": "Java · 集合处理",
+    "level": "基础",
+    "type": "single",
+    "stem": "比较器判断 a 大于 b 并返回正数。已知 a、b 不相等，交换顺序后 compare(b, a) 应返回什么？",
+    "options": [
+      "正数",
+      "0",
+      "负数"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "同一对元素交换比较顺序，比较结果的符号应相反。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 108,
+        "section": "集合处理 · 比较器的方向"
+      }
+    ]
+  },
+  {
+    "id": "FJE108-02",
+    "topic": "Java · 集合处理",
+    "level": "基础",
+    "type": "single",
+    "stem": "比较器认为 a 大于 b，b 又大于 c。按规范，a 和 c 的结果应怎样？",
+    "options": [
+      "a 大于 c",
+      "a 小于 c",
+      "a 必须等于 c"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "比较关系需满足传递性，否则排序结果可能不可靠。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 108,
+        "section": "集合处理 · 比较器的传递性"
+      }
+    ]
+  },
+  {
+    "id": "FJE108-03",
+    "topic": "Java · 集合处理",
+    "level": "基础",
+    "type": "single",
+    "stem": "比较器认为 a 与 b 相等。如果 a 大于 c，规范要求 b 与 c 怎么比较？",
+    "options": [
+      "b 也应大于 c",
+      "b 必须小于 c",
+      "b 必须等于 c"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "比较为相等的两个元素与第三个元素进行比较时，结果符号应相同。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 108,
+        "section": "集合处理 · 比较器一致性"
+      }
+    ]
+  },
+  {
+    "id": "FJE108-04",
+    "topic": "Java · 集合处理",
+    "level": "基础",
+    "type": "single",
+    "stem": "课件提示，比较规则相互矛盾时，用 Java 排序可能抛什么异常？",
+    "options": [
+      "IndexOutOfBoundsException",
+      "ClassCastException",
+      "IllegalArgumentException"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "如果排序实现检测到比较器违反约定，可能抛 IllegalArgumentException。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 108,
+        "section": "集合处理 · 比较器失约后的异常"
+      }
+    ]
+  },
+  {
+    "id": "FJE110-01",
+    "topic": "Java · 集合处理",
+    "level": "基础",
+    "type": "single",
+    "stem": "课件在估算 HashMap 初始容量时，默认负载因子是多少？",
+    "options": [
+      "0.50",
+      "0.75",
+      "1.00"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "材料给出的默认负载因子为 0.75；初始容量估算用预计元素个数除以负载因子再加 1。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 110,
+        "section": "集合处理 · HashMap 默认负载因子"
+      }
+    ]
+  },
+  {
+    "id": "FJE110-02",
+    "topic": "Java · 集合处理",
+    "level": "基础",
+    "type": "single",
+    "stem": "建一个预计会存很多条数据的 HashMap，课件建议用什么公式估算构造时的初始容量？",
+    "options": [
+      "预计元素个数 × 负载因子",
+      "预计元素个数 ÷ 负载因子 + 1",
+      "负载因子 ÷ 预计元素个数"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "估算式为预计元素个数 ÷ 负载因子 + 1，用于减少频繁扩容。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 110,
+        "section": "集合处理 · HashMap 容量估算"
+      }
+    ]
+  },
+  {
+    "id": "FJE110-03",
+    "topic": "Java · 集合处理",
+    "level": "基础",
+    "type": "single",
+    "stem": "若能大致预计 HashMap 将存多少元素，初始化时指定合理容量主要是为了什么？",
+    "options": [
+      "减少扩容和数据搬迁次数",
+      "保证所有键的 hashCode 都不同",
+      "把默认负载因子调成 0"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "预先预留容量，可以减少随数据增长而反复扩容和搬迁数据。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 110,
+        "section": "集合处理 · 哈希集合扩容"
+      }
+    ]
   }
 ]

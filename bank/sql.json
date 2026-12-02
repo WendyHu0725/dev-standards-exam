@@ -2761,5 +2761,4785 @@
         "section": "SQL审核工具的使用－非代码库的SQL扫描"
       }
     ]
+  },
+  {
+    "id": "FSQL001",
+    "topic": "数据库与架构",
+    "level": "基础",
+    "type": "single",
+    "stem": "下列哪组操作系统均在 MySQL 的跨平台支持范围内？",
+    "options": [
+      "Windows 和 Linux，macOS 除外",
+      "Windows、Linux 和 macOS",
+      "Linux 和 macOS，Windows 除外",
+      "只支持 Linux"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "课件列举 Windows、Linux 和 macOS，说明 MySQL 可运行在不同操作系统上。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 5,
+        "section": "MySQL数据库"
+      }
+    ]
+  },
+  {
+    "id": "FSQL002",
+    "topic": "数据库与架构",
+    "level": "基础",
+    "type": "multiple",
+    "stem": "按材料对 MySQL 的介绍，下列哪些说法正确？",
+    "options": [
+      "MySQL 是开源软件",
+      "MySQL 只提供命令行界面",
+      "MySQL 可以处理大量数据请求",
+      "MySQL 提供命令行和图形用户界面"
+    ],
+    "answer": [
+      0,
+      2,
+      3
+    ],
+    "explanation": "开源、高性能和易用性都是材料列出的特点。MySQL 提供两类界面。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 5,
+        "section": "MySQL数据库"
+      }
+    ]
+  },
+  {
+    "id": "FSQL003",
+    "topic": "数据库与架构",
+    "level": "基础",
+    "type": "single",
+    "stem": "关于 Oracle Database 的开发方和类型，下列说法正确的是哪项？",
+    "options": [
+      "由甲骨文公司推出，属于关系数据库管理系统",
+      "由瑞典 MySQL AB 开发，属于文档数据库",
+      "由腾讯云推出，属于关系数据库管理系统",
+      "由甲骨文公司推出，属于键值数据库"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Oracle Database 是甲骨文公司的关系数据库管理系统，可处理大型数据集、复杂查询和事务。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 6,
+        "section": "Oracle数据库"
+      }
+    ]
+  },
+  {
+    "id": "FSQL004",
+    "topic": "数据库与架构",
+    "level": "基础",
+    "type": "multiple",
+    "stem": "下列哪些语言在材料中被列为可用于 Oracle Database 应用开发？",
+    "options": [
+      "Java",
+      "C++",
+      "Python",
+      "只能通过 SQL 编程，因此以上语言均不支持"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "课件列出 Java、C++、Python 等语言和开发框架支持。数据库在故障后也提供恢复能力。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 6,
+        "section": "Oracle数据库"
+      }
+    ]
+  },
+  {
+    "id": "FSQL005",
+    "topic": "数据库与架构",
+    "level": "基础",
+    "type": "single",
+    "stem": "本行材料中介绍的 TDSQL 由哪家厂商研发？",
+    "options": [
+      "甲骨文公司",
+      "瑞典 MySQL AB",
+      "腾讯云",
+      "上海银行"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "TDSQL 是腾讯云研发的关系数据库管理系统。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 7,
+        "section": "TDSQL数据库"
+      }
+    ]
+  },
+  {
+    "id": "FSQL006",
+    "topic": "数据库与架构",
+    "level": "基础",
+    "type": "multiple",
+    "stem": "下列哪些是材料列出的 TDSQL 能力？",
+    "options": [
+      "通过安全可靠测评，满足信创要求",
+      "处理大型数据集、高并发访问及复杂事务",
+      "通过停用访问控制提高查询速度",
+      "提供故障恢复、备份等能力"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "TDSQL 也提供加密、访问控制、审计、数据分析和报表等功能。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 7,
+        "section": "TDSQL数据库"
+      }
+    ]
+  },
+  {
+    "id": "FSQL007",
+    "topic": "数据库与架构",
+    "level": "基础",
+    "type": "single",
+    "stem": "在 TDSQL MySQL 架构中，哪个管理组件负责维护配置、参与选举并同步路由？",
+    "options": [
+      "Zookeeper",
+      "Scheduler/Manager",
+      "PROXY",
+      "Agent"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Zookeeper 在管理层负责配置维护、选举决策和路由同步。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 8,
+        "section": "TDSQL MySQL核心架构"
+      }
+    ]
+  },
+  {
+    "id": "FSQL008",
+    "topic": "数据库与架构",
+    "level": "基础",
+    "type": "single",
+    "stem": "TDSQL MySQL 的主备切换、扩缩容和资源管理由哪个组件负责？",
+    "options": [
+      "Agent",
+      "PROXY",
+      "MySQL",
+      "Scheduler/Manager"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "这些调度工作由管理节点的 Scheduler/Manager 处理。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 8,
+        "section": "TDSQL MySQL核心架构"
+      }
+    ]
+  },
+  {
+    "id": "FSQL009",
+    "topic": "数据库与架构",
+    "level": "基础",
+    "type": "single",
+    "stem": "TDSQL MySQL 中，哪个组件负责数据库及存活监控，并将信息上报 Zookeeper？",
+    "options": [
+      "PROXY",
+      "Agent",
+      "Scheduler/Manager",
+      "赤兔"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "Agent 与 MySQL 一起部署在存储节点，负责监控、存活检测和上报。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 8,
+        "section": "TDSQL MySQL核心架构"
+      }
+    ]
+  },
+  {
+    "id": "FSQL010",
+    "topic": "数据库与架构",
+    "level": "基础",
+    "type": "single",
+    "stem": "在 TDSQL MySQL 架构中，SQL 防火墙位于哪个模块？",
+    "options": [
+      "MySQL",
+      "Agent",
+      "PROXY",
+      "Zookeeper"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "PROXY 是计算节点的网关模块，负责鉴权、SQL 解析、转发和 SQL 防火墙。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 8,
+        "section": "TDSQL MySQL核心架构"
+      }
+    ]
+  },
+  {
+    "id": "FSQL011",
+    "topic": "数据库与架构",
+    "level": "基础",
+    "type": "multiple",
+    "stem": "下列哪些组件属于 TDSQL MySQL 的管理层？",
+    "options": [
+      "Zookeeper",
+      "PROXY",
+      "Scheduler/Manager",
+      "赤兔管理控制台"
+    ],
+    "answer": [
+      0,
+      2,
+      3
+    ],
+    "explanation": "管理层还包含监控采集程序和 HTTP 操作接口。PROXY 属于计算节点。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 8,
+        "section": "TDSQL MySQL核心架构"
+      }
+    ]
+  },
+  {
+    "id": "FSQL012",
+    "topic": "数据库与架构",
+    "level": "基础",
+    "type": "single",
+    "stem": "本行材料对采用 TDSQL MySQL 分布式实例有什么业务前提？",
+    "options": [
+      "应用达到一定交易量和数据量",
+      "必须是只读系统",
+      "必须没有数据增长",
+      "必须先部署 TDSQLPG"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "课件说明本行在达到一定交易量和数据量时才可采用分布式实例。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 8,
+        "section": "TDSQL MySQL核心架构"
+      }
+    ]
+  },
+  {
+    "id": "FSQL013",
+    "topic": "数据库与架构",
+    "level": "基础",
+    "type": "single",
+    "stem": "TDSQL MySQL 管理节点中，哪个组件提供 HTTP 操作接口？",
+    "options": [
+      "PROXY",
+      "MySQL",
+      "OSS",
+      "Agent"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "课件将 OSS 标注为 HTTP 操作接口，和 Scheduler/Manager、Zookeeper 等同属管理节点。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 8,
+        "section": "TDSQL MySQL核心架构"
+      }
+    ]
+  },
+  {
+    "id": "FSQL014",
+    "topic": "数据库与架构",
+    "level": "基础",
+    "type": "single",
+    "stem": "TDSQL MySQL 架构图中，哪个组合部署在存储节点？",
+    "options": [
+      "PROXY 和负载均衡",
+      "赤兔控制台和 OSS",
+      "Scheduler/Manager 和 Zookeeper",
+      "MySQL 和 Agent"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "存储节点包含 MySQL 数据库实例及负责监控与上报的 Agent。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 8,
+        "section": "TDSQL MySQL核心架构"
+      }
+    ]
+  },
+  {
+    "id": "FSQL015",
+    "topic": "数据库与架构",
+    "level": "基础",
+    "type": "single",
+    "stem": "按本行的 TDSQL MySQL 建设流程，集群搭建后如何接入赤兔？",
+    "options": [
+      "每次使用前由开发人员单独安装",
+      "集群搭建时默认安装赤兔，实例默认接入",
+      "只在实例出现故障后安装",
+      "只有 TDSQL MySQL 分布式实例才安装"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "本行搭建 TDSQL MySQL 集群时默认安装赤兔，实例默认已接入。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 9,
+        "section": "TDSQL MySQL的运营组件－赤兔"
+      }
+    ]
+  },
+  {
+    "id": "FSQL016",
+    "topic": "数据库与架构",
+    "level": "基础",
+    "type": "multiple",
+    "stem": "下列哪些是赤兔图中列出的日常运维功能？",
+    "options": [
+      "创建实例和用户管理",
+      "数据备份和资源扩容",
+      "自动容灾切换",
+      "调整参数和在线 SQL"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "赤兔把这些列入日常类事务。图中还列有读写分离、在线 DDL、手工切换、重做备机和下线实例。自动容灾切换归入故障类事务。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 9,
+        "section": "TDSQL MySQL的运营组件－赤兔"
+      }
+    ]
+  },
+  {
+    "id": "FSQL017",
+    "topic": "数据库与架构",
+    "level": "基础",
+    "type": "multiple",
+    "stem": "下列哪些被归为赤兔图中的故障类事务？",
+    "options": [
+      "问题诊断和性能分析",
+      "创建实例和用户管理",
+      "异常监控告警和自动容灾切换",
+      "数据回档和监控策略调整"
+    ],
+    "answer": [
+      0,
+      2,
+      3
+    ],
+    "explanation": "图中故障类功能还包括日常巡检。创建实例和用户管理列在日常类事务中。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 9,
+        "section": "TDSQL MySQL的运营组件－赤兔"
+      }
+    ]
+  },
+  {
+    "id": "FSQL018",
+    "topic": "数据库与架构",
+    "level": "基础",
+    "type": "single",
+    "stem": "本行的重要系统使用“两地三中心”时，三个中心是哪三个？",
+    "options": [
+      "主数据中心、同城数据中心、异地数据中心",
+      "主数据中心和两个同城数据中心",
+      "主数据中心和两个异地数据中心",
+      "三个异地数据中心"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "图中从左到右分别是主数据中心、同城数据中心和异地数据中心。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 10,
+        "section": "TDSQL MySQL部署架构"
+      }
+    ]
+  },
+  {
+    "id": "FSQL019",
+    "topic": "数据库与架构",
+    "level": "基础",
+    "type": "single",
+    "stem": "按两地三中心部署图的应用接入原则，应用应优先访问哪个数据库？",
+    "options": [
+      "任意中心的数据库",
+      "异地数据中心的数据库",
+      "本中心的数据库",
+      "同城对端中心的数据库"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "应用按所属中心垂直接入，避免常规跨中心访问数据库。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 10,
+        "section": "TDSQL MySQL部署架构"
+      }
+    ]
+  },
+  {
+    "id": "FSQL020",
+    "topic": "数据库与架构",
+    "level": "基础",
+    "type": "single",
+    "stem": "课件介绍的 TDSQL MySQL 网络层，用哪两项能力实现接入和对应用透明的故障切换？",
+    "options": [
+      "JDBC 和 NAS",
+      "Zookeeper 和 Agent",
+      "DCN 和 OSS",
+      "DNS 解析和 F5 负载均衡"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "网络负载层通过 DNS 解析和 F5 负载均衡接入，支持故障自动切换。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 10,
+        "section": "TDSQL MySQL部署架构"
+      }
+    ]
+  },
+  {
+    "id": "FSQL021",
+    "topic": "数据库与架构",
+    "level": "基础",
+    "type": "single",
+    "stem": "在课件的部署图中，主中心与同城中心的数据库之间如何保证跨机房数据一致性？",
+    "options": [
+      "只在夜间用 NAS 复制",
+      "采用强同步",
+      "采用跨地域 DCN 异步",
+      "由应用请求各写一次"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "图中主中心和同城中心之间做强同步。跨地域链路使用 DCN 异步。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 10,
+        "section": "TDSQL MySQL部署架构"
+      }
+    ]
+  },
+  {
+    "id": "FSQL022",
+    "topic": "数据库与架构",
+    "level": "基础",
+    "type": "single",
+    "stem": "两地三中心部署中，不同地域之间的数据同步在图中采用什么方式？",
+    "options": [
+      "共享一个存储节点",
+      "仅靠应用双写",
+      "通过 DCN 异步同步",
+      "全部链路强同步"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "材料在 DB 层说明，不同地域之间通过 DCN 做异步同步，以兼顾性能。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 10,
+        "section": "TDSQL MySQL部署架构"
+      }
+    ]
+  },
+  {
+    "id": "FSQL023",
+    "topic": "数据库与架构",
+    "level": "基础",
+    "type": "single",
+    "stem": "部署图里的数据备份用什么存储，以哪个中心为主？",
+    "options": [
+      "用 NAS，以异地中心为主",
+      "用 NAS，以主中心为主",
+      "用 DCN，以同城中心为主",
+      "用计算节点本地磁盘，以同城中心为主"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "材料明确使用 NAS 做备份，以主中心为主做备份。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 10,
+        "section": "TDSQL MySQL部署架构"
+      }
+    ]
+  },
+  {
+    "id": "FSQL024",
+    "topic": "数据库与架构",
+    "level": "基础",
+    "type": "multiple",
+    "stem": "下列哪些管控层配置出现在两地三中心部署图中？",
+    "options": [
+      "主集群 ZK 采用两地三中心五副本",
+      "异地集群 ZK 也跨两地三中心部署五副本",
+      "异地集群 ZK 采用单中心三副本",
+      "仲裁区部署 MC 和 ZK"
+    ],
+    "answer": [
+      0,
+      2,
+      3
+    ],
+    "explanation": "主、异地集群的 ZK 配置分别为两地三中心五副本和单中心三副本。其他组件冗余部署提高可用性。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 10,
+        "section": "TDSQL MySQL部署架构"
+      }
+    ]
+  },
+  {
+    "id": "FSQL025",
+    "topic": "数据库与架构",
+    "level": "基础",
+    "type": "single",
+    "stem": "本行部署异地灾备节点的主要目的是什么？",
+    "options": [
+      "支持跨地域容灾切换",
+      "取代应用层缓存",
+      "减少常规 SQL 所需的索引数",
+      "允许日常应用绕过主中心"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "异地灾备主要提供跨地域切换能力，具体集群配置按应用等级确定。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 10,
+        "section": "TDSQL MySQL部署架构"
+      }
+    ]
+  },
+  {
+    "id": "FSQL026",
+    "topic": "数据库与架构",
+    "level": "基础",
+    "type": "single",
+    "stem": "两地三中心部署里，管控组件为什么要做冗余部署？",
+    "options": [
+      "减少每条查询的字段数",
+      "防止单份组件发生故障时影响可用性",
+      "缩短应用的库表名称",
+      "使非索引列可以直接走索引"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "部署图要求管控组件冗余部署以实现高可用。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 10,
+        "section": "TDSQL MySQL部署架构"
+      }
+    ]
+  },
+  {
+    "id": "FSQL027",
+    "topic": "数据库与架构",
+    "level": "基础",
+    "type": "single",
+    "stem": "TDSQLPG 中负责存储实例数据的组件是什么？",
+    "options": [
+      "OSS",
+      "GTM",
+      "CN",
+      "DN"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "DN 是数据节点。热 DN 存热数据，冷 DN 用于存冷数据。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 11,
+        "section": "TDSQLPG架构"
+      }
+    ]
+  },
+  {
+    "id": "FSQL028",
+    "topic": "数据库与架构",
+    "level": "基础",
+    "type": "single",
+    "stem": "TDSQLPG 中用于存放冷数据的冷 DN 是否必须部署？",
+    "options": [
+      "按需部署，属于可选组件",
+      "分布式和集中式都必须部署",
+      "只能由 OSS 调度临时创建",
+      "必须部署，热 DN 才是可选项"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "材料标明冷 DN 可选。数据有冷热区分时，热 DN 与冷 DN 分别承担相应数据。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 11,
+        "section": "TDSQLPG架构"
+      }
+    ]
+  },
+  {
+    "id": "FSQL029",
+    "topic": "数据库与架构",
+    "level": "基础",
+    "type": "single",
+    "stem": "TDSQLPG 架构中的一个 Set 由怎样的节点组成？",
+    "options": [
+      "多个主节点，无备节点",
+      "只包含主节点，无备节点",
+      "一个主节点和多个备节点",
+      "任意数量的主节点和备节点"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "材料将 Set 定义为一主多备的节点集合，并列出 GTM Set、CN Set 和 DN Set。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 11,
+        "section": "TDSQLPG架构"
+      }
+    ]
+  },
+  {
+    "id": "FSQL030",
+    "topic": "数据库与架构",
+    "level": "基础",
+    "type": "single",
+    "stem": "TDSQLPG 中，一个实例表示什么？",
+    "options": [
+      "一个数据中心",
+      "一个独立的数据库",
+      "一个查询请求",
+      "一条同步链路"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "材料中的“实例”表示一个独立的数据库。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 11,
+        "section": "TDSQLPG架构"
+      }
+    ]
+  },
+  {
+    "id": "FSQL031",
+    "topic": "数据库与架构",
+    "level": "基础",
+    "type": "single",
+    "stem": "在 TDSQLPG 分布式架构中，哪个组件提供实例范围内的统一时钟，并支持分布式事务？",
+    "options": [
+      "GTM",
+      "CN",
+      "OSS",
+      "DN"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "GTM 是全局事务管理组件，负责统一时钟及支持分布式事务。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 11,
+        "section": "TDSQLPG架构"
+      }
+    ]
+  },
+  {
+    "id": "FSQL032",
+    "topic": "数据库与架构",
+    "level": "基础",
+    "type": "single",
+    "stem": "在 TDSQLPG 分布式架构中，哪个组件接收读写请求、转发给 DN 并汇总结果？",
+    "options": [
+      "OSS",
+      "GTM",
+      "存储侧 Agent",
+      "CN"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "CN 是协调节点，处理业务读写，将请求分发给数据节点并返回汇总结果。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 11,
+        "section": "TDSQLPG架构"
+      }
+    ]
+  },
+  {
+    "id": "FSQL033",
+    "topic": "数据库与架构",
+    "level": "基础",
+    "type": "single",
+    "stem": "按课件的 TDSQLPG 架构图，集中式实例中的数据库节点采用什么主备形式？",
+    "options": [
+      "多主无备",
+      "多主一备",
+      "一主多备",
+      "只有只读节点"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "集中式架构图显示一个主 DN 和多个备 DN。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 11,
+        "section": "TDSQLPG架构"
+      }
+    ]
+  },
+  {
+    "id": "FSQL034",
+    "topic": "数据库与架构",
+    "level": "基础",
+    "type": "single",
+    "stem": "按本行数据库选型，TDSQL MySQL 主要用于哪类系统？",
+    "options": [
+      "小型分析系统",
+      "存量混合负载系统",
+      "交易型系统",
+      "所有系统都优先使用 TDSQLPG"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "课件写明 TDSQL MySQL 为主，主要用于交易型系统。TDSQLPG 主要用于存量混合负载及小型分析。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 12,
+        "section": "TDSQL的使用场景"
+      }
+    ]
+  },
+  {
+    "id": "FSQL035",
+    "topic": "数据库与架构",
+    "level": "基础",
+    "type": "single",
+    "stem": "按本行数据库选型，哪些负载是 TDSQLPG 的典型使用场景？",
+    "options": [
+      "存量混合负载和小型分析",
+      "所有新建交易系统",
+      "所有只读卸数任务",
+      "常规交易系统及大规模分布式扩展"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "TDSQLPG 主要用于存量混合负载系统和小型分析类系统。新建应用用它还需例外评审。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 12,
+        "section": "TDSQL的使用场景"
+      }
+    ]
+  },
+  {
+    "id": "FSQL036",
+    "topic": "数据库与架构",
+    "level": "基础",
+    "type": "single",
+    "stem": "按存量系统改造口径，原数据库为 MySQL 或 UPSQL 时，应优先替换为哪个产品？",
+    "options": [
+      "TDSQLPG",
+      "Oracle",
+      "Informix",
+      "TDSQL MySQL"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "材料将存量 MySQL 和 UPSQL 的替代方案列为 TDSQL MySQL。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 12,
+        "section": "TDSQL的使用场景"
+      }
+    ]
+  },
+  {
+    "id": "FSQL037",
+    "topic": "数据库与架构",
+    "level": "基础",
+    "type": "single",
+    "stem": "原来使用 PG 的存量系统，按材料应替换为哪个数据库产品？",
+    "options": [
+      "TDSQL MySQL",
+      "TDSQLPG",
+      "Oracle Database",
+      "UPSQL"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "按存量选型规则，原 PG 应用改造时替换为 TDSQLPG。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 12,
+        "section": "TDSQL的使用场景"
+      }
+    ]
+  },
+  {
+    "id": "FSQL038",
+    "topic": "数据库与架构",
+    "level": "基础",
+    "type": "single",
+    "stem": "存量 Oracle 交易应用重构时，既无 Oracle 兼容要求，也无混合负载。按本行口径优先考虑什么产品？",
+    "options": [
+      "保留所有 Oracle 实例",
+      "TDSQLPG 分布式实例",
+      "TDSQL MySQL",
+      "UPSQL"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "Oracle 应用重构优先考虑 TDSQL MySQL。有 Oracle 兼容或混合负载要求时可以使用 TDSQLPG。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 12,
+        "section": "TDSQL的使用场景"
+      }
+    ]
+  },
+  {
+    "id": "FSQL039",
+    "topic": "数据库与架构",
+    "level": "基础",
+    "type": "single",
+    "stem": "存量 Oracle 应用改造后仍需要 Oracle 兼容，按本行选型应考虑哪个产品？",
+    "options": [
+      "TDSQLPG",
+      "UPSQL",
+      "TDSQL MySQL",
+      "Redis"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "材料将需要 Oracle 兼容或具有混合负载需求的 Oracle 应用列入 TDSQLPG 使用场景。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 12,
+        "section": "TDSQL的使用场景"
+      }
+    ]
+  },
+  {
+    "id": "FSQL040",
+    "topic": "数据库与架构",
+    "level": "基础",
+    "type": "single",
+    "stem": "不属于 MySQL、UPSQL、PG 或 Oracle 的其余存量数据库，按材料如何处理？",
+    "options": [
+      "统一改为 TDSQLPG",
+      "全部保留旧数据库",
+      "根据存量规模统一改用 MySQL 分布式",
+      "推进重构，并按新建系统口径选择数据库"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "对其余存量数据库，材料要求推进重构，并按新建系统的选型要求选择产品。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 12,
+        "section": "TDSQL的使用场景"
+      }
+    ]
+  },
+  {
+    "id": "FSQL041",
+    "topic": "数据库与架构",
+    "level": "基础",
+    "type": "single",
+    "stem": "新建系统已经选用 TDSQL MySQL，哪种情况下应考虑分布式实例？",
+    "options": [
+      "系统对扩展性要求高",
+      "系统数据量非常少",
+      "只为了使用不常见的 SQL 写法",
+      "新建系统一律应选分布式"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "新建应用默认使用集中式实例，扩展性要求高时考虑分布式。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 12,
+        "section": "TDSQL的使用场景"
+      }
+    ]
+  },
+  {
+    "id": "FSQL042",
+    "topic": "数据库与架构",
+    "level": "基础",
+    "type": "single",
+    "stem": "新建应用确需使用 TDSQLPG 时，需要交哪个机构评审？",
+    "options": [
+      "科室 DBA 组",
+      "架构管理委员会",
+      "数据中心现场运维",
+      "项目组技术经理"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "新建系统采用 TDSQLPG 属于例外，需提交架构管理委员会评审。本行只提供集中式 TDSQLPG。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 12,
+        "section": "TDSQL的使用场景"
+      }
+    ]
+  },
+  {
+    "id": "FSQL043",
+    "topic": "数据库与架构",
+    "level": "基础",
+    "type": "single",
+    "stem": "按行内选型材料，新建项目确需用 TDSQLPG 时，提供哪种实例形态？",
+    "options": [
+      "仅分布式",
+      "集中式和分布式都默认提供",
+      "只提供单台无备节点",
+      "仅集中式"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "材料明确新建项目使用的 TDSQLPG 只提供集中式，还需要走例外评审。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 12,
+        "section": "TDSQL的使用场景"
+      }
+    ]
+  },
+  {
+    "id": "FSQL044",
+    "topic": "通用设计原则",
+    "level": "基础",
+    "type": "multiple",
+    "stem": "《008 数据库设计开发规范 v1.8》的下列附件编号与主题，哪些配对正确？",
+    "options": [
+      "附件 2：Oracle",
+      "附件 4：Informix",
+      "附件 5：DB2",
+      "附件 6：Redis",
+      "附件 7：PostgreSQL"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "explanation": "主文档是通用要求，附件 1 是 TDSQL，附件 3 是 MySQL。其余四项对应 Oracle、Informix、DB2 和 Redis。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 14,
+        "section": "文档介绍"
+      }
+    ]
+  },
+  {
+    "id": "FSQL045",
+    "topic": "通用设计原则",
+    "level": "基础",
+    "type": "single",
+    "stem": "SQL 违反强制类开发规范，仍未整改。按课件，它能投产上线吗？",
+    "options": [
+      "如果已有 SQL 审核报告就能",
+      "只要在低峰执行就能",
+      "不能，必须遵守强制类要求",
+      "如果没有发生故障就能"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "强制类要求针对较大的生产风险，违反强制类开发规范的 SQL 不得上线。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 15,
+        "section": "规范的级别解释"
+      }
+    ]
+  },
+  {
+    "id": "FSQL046",
+    "topic": "通用设计原则",
+    "level": "基础",
+    "type": "single",
+    "stem": "开发测试中发现一条 SQL 违反推荐类命名规范，谁评估整改必要性？",
+    "options": [
+      "运维 DBA 一律要求封版前整改",
+      "项目组评估",
+      "只有平台自动认定是否整改",
+      "由外部厂商评估"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "推荐类规则仍应遵守。发现违规后项目组评估整改必要性，管理上不要求所有此类问题都在封版前改完。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 15,
+        "section": "规范的级别解释"
+      }
+    ]
+  },
+  {
+    "id": "FSQL047",
+    "topic": "通用设计原则",
+    "level": "基础",
+    "type": "single",
+    "stem": "数据库正在承担可由应用并行执行的复杂计算。按通用规范，通常应把这部分计算移到哪一层？",
+    "options": [
+      "应用层",
+      "存储引擎内部",
+      "数据库主节点",
+      "数据库只读副本"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "应用更适合横向扩展。把无须由数据库执行的计算交给应用，可减少数据库 CPU 和 I/O 负担。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 16,
+        "section": "通用规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL048",
+    "topic": "通用设计原则",
+    "level": "基础",
+    "type": "single",
+    "stem": "单体数据库在线数据量很大。下列哪组设计是材料推荐优先评估的？",
+    "options": [
+      "将跨库读写耦合进业务代码",
+      "默认将所有表分库再分表",
+      "分区、读写分离和冷热库",
+      "关闭归档与备份"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "单体数据库适合考虑分区、读写分离和冷热库。材料不推荐默认采用会侵入业务代码的分库分表。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 16,
+        "section": "通用规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL049",
+    "topic": "通用设计原则",
+    "level": "基础",
+    "type": "multiple",
+    "stem": "一个系统有海量在线数据和高性能访问要求，且使用分布式数据库。课件列出了哪些可评估的设计方式？",
+    "options": [
+      "分片、分库、分表",
+      "分区和缓存",
+      "不分析业务需求，先统一拆分所有表",
+      "读写分离和冷热库"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "课件要求先分析存储和使用需求，再按场景选择合适的架构措施。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 16,
+        "section": "通用规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL050",
+    "topic": "通用设计原则",
+    "level": "基础",
+    "type": "single",
+    "stem": "一笔写事务完成后，下一条 SELECT 必须读到最新数据。按通用规范，这条 SELECT 应走哪一侧？",
+    "options": [
+      "只读副本",
+      "随机准备好的任一副本",
+      "冷库",
+      "主库"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "对主从延迟严格敏感的 SELECT 禁止使用读写分离，应走主库。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 16,
+        "section": "通用规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL051",
+    "topic": "通用设计原则",
+    "level": "基础",
+    "type": "single",
+    "stem": "夜间数据导出可以容忍主从延迟。按通用规范，应如何降低主库压力？",
+    "options": [
+      "采用读写分离，可用只读账号或 /*slave*/",
+      "使用主库写账号，并要求走主库",
+      "改成对数据库执行全表写入",
+      "固定在冷库生成新数据"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "不敏感的卸数等作业应使用读写分离，材料给出的方式是只读用户或提示 /*slave*/。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 16,
+        "section": "通用规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL052",
+    "topic": "通用设计原则",
+    "level": "基础",
+    "type": "single",
+    "stem": "冷热库中对应表的结构和库表参数应怎样配置？",
+    "options": [
+      "热库和冷库分别独立定义",
+      "参数、结构都保持一致",
+      "只要求名称相同",
+      "只要求行数相同"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "通用规范要求对应的库表参数和结构保持一致。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 16,
+        "section": "通用规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL053",
+    "topic": "通用设计原则",
+    "level": "基础",
+    "type": "multiple",
+    "stem": "数据迁入冷库后，哪些操作禁止再作用于已迁移数据？",
+    "options": [
+      "INSERT",
+      "UPDATE",
+      "DELETE",
+      "SELECT"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "材料明确限制已迁冷数据的新增、修改和删除，查询不在这三项限制内。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 16,
+        "section": "通用规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL054",
+    "topic": "通用设计原则",
+    "level": "基础",
+    "type": "single",
+    "stem": "按数据库通用设计规范，应用程序端显式加锁属于哪类做法？",
+    "options": [
+      "所有应用必须采用",
+      "数据库拆表后就必须采用",
+      "一般不推荐",
+      "只在只读账户上强制采用"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "通用规范不推荐在应用程序端显式加锁。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 17,
+        "section": "通用规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL055",
+    "topic": "通用设计原则",
+    "level": "基础",
+    "type": "single",
+    "stem": "新应用上线或旧应用重构前，应评估哪些量来识别数据库性能瓶颈？",
+    "options": [
+      "数据量、访问量以及两者的增长",
+      "只有当前数据库大小",
+      "只有源代码行数和部署次数",
+      "只有当前数据库连接数"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "评估数据与访问的当前规模和变化趋势。若访问量大，可考虑缓存并合理设计前端架构。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 17,
+        "section": "通用规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL056",
+    "topic": "通用设计原则",
+    "level": "基础",
+    "type": "single",
+    "stem": "同一张表中少数列经常更新，其余列很少更新。按通用规范，怎样设计有助于提升更新效率？",
+    "options": [
+      "让所有列在每次更新时一起写入",
+      "考虑把高频更新列与低频更新列拆到不同表",
+      "在所有高频更新列上建索引",
+      "用数据库显式锁串行所有访问"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "通用规范推荐按更新频率拆分字段，减少更新压力。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 17,
+        "section": "通用规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL057",
+    "topic": "通用设计原则",
+    "level": "基础",
+    "type": "single",
+    "stem": "通用规范对存储过程的使用注明了哪类例外？",
+    "options": [
+      "所有 OLTP 系统都可用",
+      "主库跨中心复制时必须用",
+      "OLAP 可以使用存储过程",
+      "所有场景强制使用"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "视图、存储过程、触发器和游标通常不推荐，其中课件特别说明 OLAP 可以使用存储过程。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 17,
+        "section": "通用规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL058",
+    "topic": "通用设计原则",
+    "level": "基础",
+    "type": "single",
+    "stem": "通用规范对临时表的建议是什么？",
+    "options": [
+      "所有场景都强制禁止",
+      "所有业务查询都推荐使用",
+      "只有 OLAP 一律必须使用",
+      "通常不推荐，批量场景除外"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "临时表属于推荐层面的限制，批量场景是课件注明的例外。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 17,
+        "section": "通用规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL059",
+    "topic": "通用设计原则",
+    "level": "基础",
+    "type": "single",
+    "stem": "非批量场景需要使用含 BEGIN END 和 LOOP 的复合语句。按通用规范能否使用？",
+    "options": [
+      "不能，属于强制限制",
+      "能，只要写在同一个事务中",
+      "能，只要同时使用临时表",
+      "能，复合语句没有任何限制"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "非批量场景不允许使用这类复合语句。课件为批量场景保留例外。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 17,
+        "section": "通用规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL060",
+    "topic": "通用设计原则",
+    "level": "基础",
+    "type": "single",
+    "stem": "给分区表设计索引时，通用规范要求采用哪一类索引？",
+    "options": [
+      "全局索引",
+      "本地索引",
+      "隐式索引",
+      "全文索引"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "课件要求使用本地索引，以免清理分区时使全局索引失效。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 18,
+        "section": "通用规范－分区设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL061",
+    "topic": "通用设计原则",
+    "level": "基础",
+    "type": "single",
+    "stem": "选择要清理的分区表数据时，应以什么为基准？",
+    "options": [
+      "数据保留时间",
+      "分区名称的字母顺序",
+      "该分区的查询次数",
+      "每个分区的缓存命中率"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "以数据保留时间为基准，清理由期限判断为超时的分区数据。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 18,
+        "section": "通用规范－分区设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL062",
+    "topic": "通用设计原则",
+    "level": "基础",
+    "type": "single",
+    "stem": "分区表已选好待清理的数据，哪项操作顺序符合规范？",
+    "options": [
+      "直接 TRUNCATE，随后核对目标是否正确",
+      "先核对清理目标，再使用 DELETE 逐行清理",
+      "先核对清理目标，再执行 TRUNCATE",
+      "先删掉分区索引，再随意选择分区"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "操作前先检查目标的准确性，避免误删除，再用 TRUNCATE 清理。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 18,
+        "section": "通用规范－分区设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL063",
+    "topic": "通用设计原则",
+    "level": "基础",
+    "type": "single",
+    "stem": "分区清理后检查发现全局索引失效，应做什么？",
+    "options": [
+      "忽略失效，等下次清理时恢复",
+      "立刻删除分区键",
+      "只重新运行原查询",
+      "重建已经失效的全局索引"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "清理后应检查索引有效性，失效的全局索引需要重建。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 18,
+        "section": "通用规范－分区设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL064",
+    "topic": "通用设计原则",
+    "level": "基础",
+    "type": "single",
+    "stem": "为了提高分区表查询效率，WHERE 条件里推荐包含什么？",
+    "options": [
+      "分区键值",
+      "全部列",
+      "全局索引名称",
+      "分区保留期限的文字说明"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "查询条件带上分区键，可帮助数据库定位相关分区。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 18,
+        "section": "通用规范－分区设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL065",
+    "topic": "通用设计原则",
+    "level": "基础",
+    "type": "single",
+    "stem": "流水数据经常按月访问。为避免创建大量子表，哪种粒度符合课件的示例？",
+    "options": [
+      "每小时一个分区",
+      "每分钟一个分区",
+      "每月一个分区",
+      "每笔流水一个分区"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "课件以流水表按月分区为例，建议避免天级、小时级等不必要的细粒度。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 18,
+        "section": "通用规范－分区设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL066",
+    "topic": "库表与索引设计",
+    "level": "基础",
+    "type": "single",
+    "stem": "同一数据库中，哪些位置的字符集必须一致？",
+    "options": [
+      "数据库和表即可，应用连接可任意设置",
+      "只需应用连接和数据库一致",
+      "应用连接、数据库、表和字段",
+      "表和字段一致即可，数据库级别可忽略"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "库设计规范要求应用连接、库、表、字段的字符集一致。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 19,
+        "section": "通用规范－库设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL067",
+    "topic": "库表与索引设计",
+    "level": "基础",
+    "type": "single",
+    "stem": "按通用库设计规范，数据库名最多多少个字符？",
+    "options": [
+      "16",
+      "24",
+      "30",
+      "32"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "数据库名不超过 32 个字符，命名应使用英文小写字母，可以使用下划线。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 19,
+        "section": "通用规范－库设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL068",
+    "topic": "库表与索引设计",
+    "level": "基础",
+    "type": "single",
+    "stem": "按课件的默认授权规则，普通非查询应用用户应拥有什么权限？",
+    "options": [
+      "全行其他库的读取权限",
+      "本应用数据库的所有权限，含 DDL，不默认获得其他库权限",
+      "本库只读权限，不能执行任何 DDL",
+      "本库与相邻应用库的全部权限"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "课件按数据库划定应用用户的权限范围。非查询用户默认拥有本库权限，其他库不在默认授权内。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 19,
+        "section": "通用规范－库设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL069",
+    "topic": "库表与索引设计",
+    "level": "基础",
+    "type": "single",
+    "stem": "读写分离的读应用或统计作业，应申请什么账号？",
+    "options": [
+      "生产写入账号",
+      "应用管理员账号",
+      "跨库 DDL 管理账号",
+      "单独的只读账号"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "读应用与统计作业应单设只读账号。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 19,
+        "section": "通用规范－库设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL070",
+    "topic": "库表与索引设计",
+    "level": "基础",
+    "type": "single",
+    "stem": "多个应用各自管理数据。通用规范推荐怎样规划数据库？",
+    "options": [
+      "不同应用的数据放到不同库",
+      "所有应用强制共用同一个库",
+      "按表名称字母顺序放到各库",
+      "将写入数据和索引数据分到两个库"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "建议按应用分库，数据库名采用“业务系统名称_子系统名”形式。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 19,
+        "section": "通用规范－库设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL071",
+    "topic": "库表与索引设计",
+    "level": "基础",
+    "type": "single",
+    "stem": "对于同一模块使用的多张表，库设计规范推荐怎样命名？",
+    "options": [
+      "每张表改用不同的前缀",
+      "按部署日期命名",
+      "尽量统一表名前缀",
+      "只在表名中写开发人员代号"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "同一模块使用的表名尽量用统一前缀，便于识别归属。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 19,
+        "section": "通用规范－库设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL072",
+    "topic": "库表与索引设计",
+    "level": "基础",
+    "type": "single",
+    "stem": "通用表设计规范要求从哪里保证业务数据的一致性？",
+    "options": [
+      "依赖所有业务表建立外键",
+      "由业务逻辑控制，不以外键保证",
+      "给每列加唯一索引",
+      "加表级注释后，由数据库自动保证"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "课件明确不使用外键做数据一致性保证，应从业务上控制。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 20,
+        "section": "通用规范－表设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL073",
+    "topic": "库表与索引设计",
+    "level": "基础",
+    "type": "single",
+    "stem": "按通用表设计规范，表名的字符和长度要求是什么？",
+    "options": [
+      "不超过 64 个字符，可以使用大写字母",
+      "只允许小写字母，数字和下划线都不能用",
+      "最多 64 字符，只能由字母组成",
+      "不超过 32 个字符，可用小写字母、数字和下划线"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "表名上限是 32 个字符，允许字母小写、数字和下划线。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 20,
+        "section": "通用规范－表设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL074",
+    "topic": "库表与索引设计",
+    "level": "基础",
+    "type": "multiple",
+    "stem": "按通用表设计规范，活跃业务表中哪些属于不允许直接使用的大字段？",
+    "options": [
+      "BLOB",
+      "TEXT",
+      "VARCHAR(600)",
+      "VARCHAR(500)"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "规范禁用 BLOB、TEXT 和长度大于 500 的 VARCHAR 等大字段。恰好 500 不超过该数值边界。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 20,
+        "section": "通用规范－表设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL075",
+    "topic": "库表与索引设计",
+    "level": "基础",
+    "type": "single",
+    "stem": "业务表的 is_delete 字段用于逻辑删除。按规范，已删除和未删除分别用什么值？",
+    "options": [
+      "已删除为 1，未删除为 0",
+      "已删除为 0，未删除为 1",
+      "已删除为 2，未删除为 1",
+      "已删除为 NULL，未删除为 0"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "规范用 is_delete=1 表示删除，is_delete=0 表示未删除。业务删除时保留原行。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 20,
+        "section": "通用规范－表设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL076",
+    "topic": "库表与索引设计",
+    "level": "基础",
+    "type": "single",
+    "stem": "创建一条订单后，第一次修改它的业务状态。应怎样处理 create_time 和 update_time？",
+    "options": [
+      "两个值都改为本次修改时间",
+      "保留 create_time，同步更新 update_time",
+      "只修改 create_time",
+      "两个值都保持不变"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "create_time 记录原创建时间，不得修改。业务相关的变更需要同步更新 update_time。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 20,
+        "section": "通用规范－表设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL077",
+    "topic": "库表与索引设计",
+    "level": "基础",
+    "type": "single",
+    "stem": "更新订单业务字段时，怎样维护 update_time 更符合材料的建议？",
+    "options": [
+      "只在创建订单时维护",
+      "不存更新时间，靠表注释推断",
+      "业务修改时同步维护，避免专门依赖数据库功能实现",
+      "每天用批处理覆盖所有记录的更新时间"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "任何业务相关的行数据变更应同步维护更新时间。考虑性能，课件不建议依赖数据库功能实现。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 20,
+        "section": "通用规范－表设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL078",
+    "topic": "库表与索引设计",
+    "level": "基础",
+    "type": "single",
+    "stem": "列定义时要求填写字段的含义。应该使用哪种注释？",
+    "options": [
+      "列级 COMMENT",
+      "只写表级 COMMENT",
+      "只给项目文档写一条说明",
+      "只在连接字符串中填写"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "通用规范要求提供列级 COMMENT。字段含义或状态发生变化时也应同步更新注释。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 21,
+        "section": "通用规范－列设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL079",
+    "topic": "库表与索引设计",
+    "level": "基础",
+    "type": "single",
+    "stem": "两张表中的 customer_id 都表示同一业务属性。按规范，字段属性怎么处理？",
+    "options": [
+      "每张表独立确定类型和属性",
+      "统一列名即可，类型可以不同",
+      "只要求二者均允许 NULL",
+      "保持字段属性一致"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "相同属性的字段在不同表中应保持一致，以减少运行时类型转换。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 21,
+        "section": "通用规范－列设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL080",
+    "topic": "库表与索引设计",
+    "level": "基础",
+    "type": "single",
+    "stem": "按列设计规范，列名允许使用哪些字符，最长多少？",
+    "options": [
+      "允许大写和连字符，最长 32",
+      "英文小写字母、数字和下划线，最长 32",
+      "英文小写字母、数字和下划线，最长 64",
+      "任意可打印字符，最长 32"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "列名最多 32 个字符。允许小写字母、数字和下划线。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 21,
+        "section": "通用规范－列设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL081",
+    "topic": "库表与索引设计",
+    "level": "基础",
+    "type": "single",
+    "stem": "状态字段会增加新的取值。按列设计规范，应采用什么类型？",
+    "options": [
+      "ENUM",
+      "SET",
+      "按值域选 TINYINT 或 SMALLINT",
+      "不同状态分别建 BLOB 列"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "禁止使用 ENUM 和 SET，因为增加枚举值需要 DDL。课件列出的非负值域分别可到 255 和 65535。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 21,
+        "section": "通用规范－列设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL082",
+    "topic": "库表与索引设计",
+    "level": "基础",
+    "type": "single",
+    "stem": "对列类型从 VARCHAR(10) 直接改为 DECIMAL 的申请，通用列设计规范如何判断？",
+    "options": [
+      "属于不兼容的列类型修改",
+      "只要两种类型都能表示数字，就属于兼容修改",
+      "只要当前没有数据，就必须按兼容变更审批",
+      "属于规范推荐的字段缩短方式"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "材料以 VARCHAR(10) 直接改为 DECIMAL 为例，说明不兼容类型变更禁止。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 21,
+        "section": "通用规范－列设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL083",
+    "topic": "库表与索引设计",
+    "level": "基础",
+    "type": "single",
+    "stem": "字符数什么情况下才允许考虑使用 TEXT、LONG 或 CLOB？",
+    "options": [
+      "恰好 500 字符",
+      "超过 255 字符",
+      "任何字符数都可使用",
+      "可能超过 20000 字符"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "课件规定仅当字符数可能超过 20000 时才可使用这类长文本字段，并要求与原表分拆。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 21,
+        "section": "通用规范－列设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL084",
+    "topic": "库表与索引设计",
+    "level": "基础",
+    "type": "single",
+    "stem": "说明字段符合长文本条件，决定使用 TEXT。应和什么一起另存到独立表？",
+    "options": [
+      "原表中所有列",
+      "原表主键",
+      "原表的所有索引名称",
+      "原表的数据库账号"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "长文本字段与原表主键单独组成一张表，以保留与原行的对应关系。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 21,
+        "section": "通用规范－列设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL085",
+    "topic": "库表与索引设计",
+    "level": "基础",
+    "type": "single",
+    "stem": "候选列中，一个取值重复很多，另一个更新很频繁。按通用索引规范，应如何处理？",
+    "options": [
+      "优先为两列各建一个索引",
+      "避免在这两类字段上建索引",
+      "只要列很短，就一定适合建索引",
+      "将重复值最多的列固定用作联合索引的前导列"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "规范不在数据重复性大的字段上建索引，也指出频繁更新的字段不适合建索引。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 22,
+        "section": "通用规范－索引设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL086",
+    "topic": "库表与索引设计",
+    "level": "基础",
+    "type": "single",
+    "stem": "一张新表已经规划普通索引 KEY(a,b)。评审者又看到一个普通索引 KEY(a)。按材料，哪一个是冗余索引？",
+    "options": [
+      "KEY(a,b)",
+      "两个都冗余",
+      "KEY(a)",
+      "两个都应保留"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "KEY(a,b) 的左侧第一列就是 a，可覆盖以 a 为条件的普通索引使用场景。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 22,
+        "section": "通用规范－索引设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL087",
+    "topic": "库表与索引设计",
+    "level": "基础",
+    "type": "single",
+    "stem": "按通用规范，复合索引原则上最多几个字段？",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "复合索引原则上不超过 3 个字段。单表索引数量目标是另一项限制。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 22,
+        "section": "通用规范－索引设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL088",
+    "topic": "库表与索引设计",
+    "level": "基础",
+    "type": "single",
+    "stem": "两个字段常一起查询。组合索引的前导列，按课件推荐优先选择哪个？",
+    "options": [
+      "不同取值更少的字段",
+      "列名更长的字段",
+      "定义在表后方的字段",
+      "不同取值更多、区分度更高的字段"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "课件推荐区分度更高的字段放在前面，可用 COUNT(DISTINCT 列名) 查看不同值数量。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 22,
+        "section": "通用规范－索引设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL089",
+    "topic": "库表与索引设计",
+    "level": "基础",
+    "type": "single",
+    "stem": "一条普通索引的前缀取 ix_。按规范，后缀应采用什么方式？",
+    "options": [
+      "用表名和字段名的小写组合，以 _ 相连",
+      "用表名和字段名的大写组合，以 - 相连",
+      "只填 DBA 的账号",
+      "只填创建索引的年份"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "索引名 = 前缀 + 后缀。后缀使用表名和字段名的小写组合，用下划线连接。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 22,
+        "section": "通用规范－索引设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL090",
+    "topic": "SQL开发与性能",
+    "level": "基础",
+    "type": "single",
+    "stem": "在 qrtz_triggers 质量分析例题中，id 定义为 NOT NULL，脚本却没有 PRIMARY KEY。这符合表设计规范吗？",
+    "options": [
+      "符合，因为 NOT NULL 可代替主键",
+      "符合，只要已经写了表注释",
+      "不符合，表仍需有主键",
+      "不符合，因为主键必需含四个字段"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "列非空不等于声明为主键。课件的活跃表建表例题要求识别这项缺陷。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 23,
+        "section": "SQL质量分析"
+      },
+      {
+        "file": "sql",
+        "page": 20,
+        "section": "通用规范－表设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL091",
+    "topic": "SQL开发与性能",
+    "level": "基础",
+    "type": "single",
+    "stem": "建表脚本已经声明表级 COMMENT，但某业务列写成 COMMENT ''。按列设计规范应怎样处理？",
+    "options": [
+      "为该列填写能说明含义的列级注释",
+      "由表级注释自动覆盖该列",
+      "改列为大写就可保留空注释",
+      "只删除表级注释"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "列级注释应说明该列的意义，表级注释并不能替代。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 23,
+        "section": "SQL质量分析"
+      },
+      {
+        "file": "sql",
+        "page": 21,
+        "section": "通用规范－列设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL092",
+    "topic": "SQL开发与性能",
+    "level": "基础",
+    "type": "single",
+    "stem": "在 qrtz_triggers 的课件例题中，有多列长复合索引。审查复合索引长度时应检查哪项？",
+    "options": [
+      "表注释里不能出现索引编号",
+      "每条至少五列",
+      "必须为每列另建索引",
+      "复合索引原则上不超过三个字段"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "按通用索引规范，四列或五列的复合索引超出了原则上的三字段上限。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 23,
+        "section": "SQL质量分析"
+      },
+      {
+        "file": "sql",
+        "page": 22,
+        "section": "通用规范－索引设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL093",
+    "topic": "SQL开发与性能",
+    "level": "基础",
+    "type": "single",
+    "stem": "在 qrtz_triggers 的建表例题中，字段 SCHED_NAME 违反了哪项通用要求？",
+    "options": [
+      "活跃表不能定义 VARCHAR",
+      "数据库字段名不得使用大写字母",
+      "不能使用下划线",
+      "列名不能包含业务含义"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "表字段名必须使用小写。SCHED_NAME 大写，改名时可使用小写和下划线。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 23,
+        "section": "SQL质量分析"
+      },
+      {
+        "file": "sql",
+        "page": 17,
+        "section": "通用规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL094",
+    "topic": "SQL开发与性能",
+    "level": "基础",
+    "type": "single",
+    "stem": "在 qrtz_triggers 的建表例题中，KEY(a,b,c) 和 KEY(a,b,c,d) 都是普通索引，且前三列顺序相同。哪个索引可能被另一条覆盖？",
+    "options": [
+      "带 d 的较长索引",
+      "两个都被完全覆盖",
+      "两个都一定要保留",
+      "只有前三列的较短索引"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "普通索引的较长索引可覆盖以前三列为左前缀的查询，需审查较短索引是否冗余。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 23,
+        "section": "SQL质量分析"
+      },
+      {
+        "file": "sql",
+        "page": 22,
+        "section": "通用规范－索引设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL095",
+    "topic": "SQL开发与性能",
+    "level": "基础",
+    "type": "single",
+    "stem": "审查 qrtz_triggers 的建表例题。脚本声明 ENGINE=MyISAM。按配套 MySQL 库设计规范，应改成哪种引擎？",
+    "options": [
+      "InnoDB",
+      "仍用 MyISAM",
+      "MEMORY",
+      "不需要确定引擎"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "MySQL 开发规范要求默认存储引擎为 InnoDB，禁止使用 MyISAM。课件例题的脚本中出现了 MyISAM。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 23,
+        "section": "SQL质量分析"
+      },
+      {
+        "file": "mysql",
+        "page": 1,
+        "section": "1 库设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL096",
+    "topic": "SQL开发与性能",
+    "level": "基础",
+    "type": "single",
+    "stem": "qrtz_triggers 的建表例题使用 utf8mb4_general_ci。改用 InnoDB 后，按配套 MySQL 库设计规范应选哪种排序规则？",
+    "options": [
+      "保留 utf8mb4_general_ci",
+      "改为 latin1_general_ci",
+      "改为 utf8mb4_bin",
+      "改为任何不区分大小写的规则"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "配套规范要求 InnoDB 使用区分大小写的 utf8mb4_bin，禁用不区分大小写的 utf8mb4_general_ci。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 23,
+        "section": "SQL质量分析"
+      },
+      {
+        "file": "mysql",
+        "page": 1,
+        "section": "1 库设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL097",
+    "topic": "SQL开发与性能",
+    "level": "基础",
+    "type": "single",
+    "stem": "查询只需要 id 和 amount 两列。应如何编写 SELECT 列表？",
+    "options": [
+      "总是使用 SELECT *",
+      "只列出 id 和 amount",
+      "把排序列定义为 SELECT *",
+      "把所有列先读取再由程序丢弃"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "查询应按需读取列，可减少网络带宽消耗，也有机会用上覆盖索引。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 24,
+        "section": "通用规范－DQL规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL098",
+    "topic": "SQL开发与性能",
+    "level": "基础",
+    "type": "single",
+    "stem": "查询大表时，课件不推荐采用哪种分页方式？",
+    "options": [
+      "大偏移量的 LIMIT offset,count",
+      "按业务条件缩小查询范围",
+      "只读取当前页面需要的字段",
+      "按单个主键查找一条记录"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "课件不建议对大数据量的表采用 LIMIT (start,max) 偏移分页。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 24,
+        "section": "通用规范－DQL规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL099",
+    "topic": "SQL开发与性能",
+    "level": "基础",
+    "type": "multiple",
+    "stem": "下列哪些操作在课件中被列为可能较耗数据库 CPU 的操作？",
+    "options": [
+      "ORDER BY",
+      "GROUP BY",
+      "按已知主键直接读一列",
+      "DISTINCT"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "排序、分组和去重常消耗较多数据库 CPU，应减少非必要操作或按需要放到程序端处理。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 24,
+        "section": "通用规范－DQL规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL100",
+    "topic": "SQL开发与性能",
+    "level": "基础",
+    "type": "single",
+    "stem": "接口需要计算大量摘要，md5 或 sha 可以在应用完成。按通用 DQL 规范，应怎样处理？",
+    "options": [
+      "要求所有摘要都在数据库里算",
+      "每次额外执行 SELECT * 取全部字段",
+      "尽量将复杂摘要计算放到应用侧",
+      "只要增加 ORDER BY 就能减少计算开销"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "通用 DQL 规范不建议在数据库端做可由应用完成的复杂运算，md5 和 sha 是材料给出的例子。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 24,
+        "section": "通用规范－DQL规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL101",
+    "topic": "SQL开发与性能",
+    "level": "基础",
+    "type": "single",
+    "stem": "某列从 VARCHAR(80) 改为 VARCHAR(40)，没有数据标准变更要求。按通用 DDL 规范，这项改动是否允许？",
+    "options": [
+      "允许，缩短字段一般都允许",
+      "不允许，数据标准需求是例外",
+      "允许，只要给字段加注释",
+      "允许，只要通过 ALTER 执行"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "列长度由长变短属于强制限制，数标需求除外。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 25,
+        "section": "通用规范－DDL规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL102",
+    "topic": "SQL开发与性能",
+    "level": "基础",
+    "type": "multiple",
+    "stem": "使用 ALTER 增加或修改字段时，通用规范禁止使用哪些关键字来指定列的位置？",
+    "options": [
+      "AFTER",
+      "DEFAULT",
+      "BEFORE",
+      "COMMENT"
+    ],
+    "answer": [
+      0,
+      2
+    ],
+    "explanation": "通用 DDL 规范禁止在 ALTER 增加或修改字段时使用 AFTER 和 BEFORE。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 25,
+        "section": "通用规范－DDL规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL103",
+    "topic": "SQL开发与性能",
+    "level": "基础",
+    "type": "single",
+    "stem": "应用开发人员在一次普通开发任务中准备使用 CREATE TABLE … SELECT。按规范能否使用？",
+    "options": [
+      "允许，只要 SELECT 有 WHERE",
+      "只要目标表不存在就允许",
+      "只要采用日志记录就允许",
+      "通常不允许，批量和数据运维操作除外"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "应用开发人员不允许使用 CREATE TABLE … SELECT，材料注明批量和数据运维为例外。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 25,
+        "section": "通用规范－DDL规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL104",
+    "topic": "SQL开发与性能",
+    "level": "基础",
+    "type": "single",
+    "stem": "在普通业务上线中，谁是课件所列的 RENAME 语句使用者？",
+    "options": [
+      "任何应用开发人员",
+      "DBA",
+      "只读查询用户",
+      "业务测试人员"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "通用规范指定 DBA 使用 RENAME。对应用开发人员的限制注明批量、数据运维例外。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 25,
+        "section": "通用规范－DDL规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL105",
+    "topic": "SQL开发与性能",
+    "level": "基础",
+    "type": "single",
+    "stem": "一次表变更要增加一列并调整另一列。把多个动作写进一条 ALTER TABLE，按规范属于哪种做法？",
+    "options": [
+      "必须采用",
+      "数据库不支持这种语法",
+      "不推荐采用",
+      "只允许用在每次业务提交"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "课件从规范角度不推荐单条 ALTER TABLE 完成多个操作。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 25,
+        "section": "通用规范－DDL规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL106",
+    "topic": "SQL开发与性能",
+    "level": "基础",
+    "type": "single",
+    "stem": "按通用 DML 规范，编写 INSERT 或 REPLACE 时必须提供什么？",
+    "options": [
+      "目标列名列表",
+      "ORDER BY",
+      "GROUP BY",
+      "索引提示"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "通用规范禁止未写列名的 INSERT 和 REPLACE。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 26,
+        "section": "通用规范－DML规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL107",
+    "topic": "SQL开发与性能",
+    "level": "基础",
+    "type": "single",
+    "stem": "编写普通业务 UPDATE 或 DELETE 时，必须写哪个子句？",
+    "options": [
+      "ORDER BY",
+      "HAVING",
+      "LIMIT",
+      "WHERE"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "通用 DML 规范禁止没有 WHERE 的 UPDATE 或 DELETE。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 26,
+        "section": "通用规范－DML规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL108",
+    "topic": "SQL开发与性能",
+    "level": "基础",
+    "type": "single",
+    "stem": "一次非批量操作需清空表中所有数据。发起人首先需谁审核？",
+    "options": [
+      "应用统计用户",
+      "DBA",
+      "测试环境普通查询用户",
+      "数据库驱动供应商"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "非批量清空整表须经 DBA 审核，不能用 DELETE 清空，课件列出的方案包括 TRUNCATE、RENAME 或 DROP 后重建。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 26,
+        "section": "通用规范－DML规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL109",
+    "topic": "SQL开发与性能",
+    "level": "基础",
+    "type": "single",
+    "stem": "普通业务中的 INSERT INTO archive SELECT * FROM detail 是否符合通用 DML 规范？",
+    "options": [
+      "符合，目标表已存在就允许",
+      "符合，源表和目标表行数相同时允许",
+      "不符合，业务禁止直接使用这种写法",
+      "不符合，因为 INSERT 一律不能使用"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "业务不能直接使用 INSERT INTO … SELECT * FROM … 类型语句。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 26,
+        "section": "通用规范－DML规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL110",
+    "topic": "SQL开发与性能",
+    "level": "基础",
+    "type": "single",
+    "stem": "一个嵌套查询包含多张业务表。通用 DML 规范如何建议给这些表指定别名？",
+    "options": [
+      "不同表使用不同别名",
+      "所有表用同一个别名",
+      "不论表多少都禁止别名",
+      "让别名与字段值相同"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "不同表使用不同别名有助于明确引用对象。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 26,
+        "section": "通用规范－DML规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL111",
+    "topic": "SQL开发与性能",
+    "level": "基础",
+    "type": "single",
+    "stem": "按通用 DML 规范，嵌套子查询推荐不超过几层？",
+    "options": [
+      "1 层",
+      "2 层",
+      "3 层",
+      "5 层"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "课件建议嵌套子查询不超过三层。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 26,
+        "section": "通用规范－DML规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL112",
+    "topic": "SQL开发与性能",
+    "level": "基础",
+    "type": "single",
+    "stem": "一段业务 SQL 通过 SET @c=1, @d=@c+1; SELECT @c, @d 传递计算值。按通用 DML 规范，这属于哪类做法？",
+    "options": [
+      "所有业务查询必须这样写",
+      "不推荐在 SQL 中引用或操作这类变量",
+      "只有 SELECT 结果包含数字时才推荐",
+      "它是必须采用的数据库审计机制"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "课件用相近示例说明，不建议在 SQL 中引用和操作变量。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 26,
+        "section": "通用规范－DML规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL113",
+    "topic": "SQL开发与性能",
+    "level": "基础",
+    "type": "multiple",
+    "stem": "非批量操作已获 DBA 审核，需要处理整表数据。课件列出了哪些可评估的方式？",
+    "options": [
+      "使用 DELETE 删除所有行",
+      "TRUNCATE",
+      "RENAME 方式处置原表",
+      "DROP 后重建"
+    ],
+    "answer": [
+      1,
+      2,
+      3
+    ],
+    "explanation": "非批量清空表数据需要 DBA 审核，禁止通过 DELETE 清空。规范列出的替代方式包括 TRUNCATE、RENAME，或者 DROP 后重建。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 26,
+        "section": "通用规范－DML规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL114",
+    "topic": "SQL开发与性能",
+    "level": "基础",
+    "type": "single",
+    "stem": "事务已完成语句执行，但长时间没有提交。按课件，这属于哪类事务问题？",
+    "options": [
+      "普通短事务",
+      "长事务",
+      "只读快照",
+      "封版审批超时"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "材料用长时间未提交说明长事务，并要求避免长事务和处理数据过多的大事务。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 27,
+        "section": "通用规范－事务规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL115",
+    "topic": "SQL开发与性能",
+    "level": "基础",
+    "type": "single",
+    "stem": "按通用事务规范，单个事务中的 INSERT、UPDATE、DELETE、REPLACE 操作行数控制在多少以内？",
+    "options": [
+      "100 行",
+      "500 行",
+      "800 行",
+      "1000 行"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "课件给出的写操作行数上限是 1000 行。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 27,
+        "section": "通用规范－事务规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL116",
+    "topic": "SQL开发与性能",
+    "level": "基础",
+    "type": "single",
+    "stem": "一个既非支付业务、也非 OLAP 的普通事务，最多包含多少条 SQL？",
+    "options": [
+      "5 条",
+      "6 条",
+      "10 条",
+      "20 条"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "通常事务内 SQL 不超过 5 条，支付业务和 OLAP 为这项条数规则的例外。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 27,
+        "section": "通用规范－事务规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL117",
+    "topic": "SQL开发与性能",
+    "level": "基础",
+    "type": "single",
+    "stem": "写数据库前需访问外部 WebService。按事务规范，外部调用应放在哪里？",
+    "options": [
+      "每条 UPDATE 后各调用一次",
+      "数据库事务开始后、提交前",
+      "数据库事务外",
+      "主备同步完成后必须在同一事务再调用"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "把 WebService、文件存储等外部访问移出数据库事务，减少等待和占锁时间。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 27,
+        "section": "通用规范－事务规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL118",
+    "topic": "SQL开发与性能",
+    "level": "基础",
+    "type": "single",
+    "stem": "按通用事务规范，事务中的 UPDATE 应基于什么定位记录？",
+    "options": [
+      "未建立索引的任意字段",
+      "主键或索引",
+      "最长的字符串列",
+      "一律读全表再写入"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "事务中的更新语句应基于主键或索引，缩小数据库定位和操作范围。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 27,
+        "section": "通用规范－事务规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL119",
+    "topic": "SQL开发与性能",
+    "level": "基础",
+    "type": "single",
+    "stem": "通用事务规范对 SELECT … FOR UPDATE 的建议是什么？",
+    "options": [
+      "所有事务读操作都应使用",
+      "只读副本上的查询必须使用",
+      "所有使用索引的查询必须使用",
+      "事务中应尽量避免使用"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "课件认为该语句会扩大锁范围，影响并发事务效率，因此推荐避免。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 27,
+        "section": "通用规范－事务规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL120",
+    "topic": "SQL开发与性能",
+    "level": "基础",
+    "type": "single",
+    "stem": "在普通事务中，一次处理大量数据且运行时间很长。按课件术语，这通常称为什么？",
+    "options": [
+      "大事务",
+      "长事务是唯一可能的名称",
+      "分布式查询",
+      "只读事务"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "课件把运行时间较长、操作数据较多的事务称为大事务，将长时间未提交的事务称为长事务。通用规范都要求避免。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 27,
+        "section": "通用规范－事务规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL121",
+    "topic": "SQL开发与性能",
+    "level": "基础",
+    "type": "multiple",
+    "stem": "某普通交易查询用于按名称筛选。按性能规范，哪些 LIKE 条件属于禁用的左模糊或全模糊搜索？",
+    "options": [
+      "customer_name LIKE '%李'",
+      "customer_name LIKE '李%'",
+      "customer_name LIKE '%李%'",
+      "customer_name LIKE '李'"
+    ],
+    "answer": [
+      0,
+      2
+    ],
+    "explanation": "以通配符开头的左模糊、全模糊搜索属于限制项。课件为 OLAP 场景列出例外。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 28,
+        "section": "通用规范－性能规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL122",
+    "topic": "SQL开发与性能",
+    "level": "基础",
+    "type": "multiple",
+    "stem": "假设 amount 有索引，memo 没有索引。按课件，哪些 WHERE 条件需按索引列限制整改？",
+    "options": [
+      "amount + 1 > 100",
+      "ROUND(amount) = 100",
+      "amount = 100",
+      "amount = 100 OR memo = '待审'"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "禁止让索引列参与计算、套函数，或与无索引列构成 OR 条件。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 28,
+        "section": "通用规范－性能规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL123",
+    "topic": "SQL开发与性能",
+    "level": "基础",
+    "type": "single",
+    "stem": "在 WHERE 中比较一个字符串类型的索引列与不同类型的参数，数据库会做隐式类型转换。按通用性能规范怎样判断？",
+    "options": [
+      "这是所有索引查询的必要写法",
+      "只要结果正确就推荐使用",
+      "应避免该隐式转换，使用和索引列类型匹配的参数",
+      "给非索引列也加一个函数就合规"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "课件将索引列的隐式转换列为限制项。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 28,
+        "section": "通用规范－性能规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL124",
+    "topic": "SQL开发与性能",
+    "level": "基础",
+    "type": "multiple",
+    "stem": "根据通用性能规范，下列哪些判断不应用在 WHERE 的索引列上？",
+    "options": [
+      "!= 和 <>",
+      "IS NULL",
+      "IS NOT NULL",
+      "与无索引字段组成 OR 条件",
+      "按原类型对索引列使用等值条件"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "explanation": "课件将不等、NULL 判定，以及与无索引字段做 OR 列为索引列写法限制。这个判断针对规范，不等同于对所有数据库优化器的断言。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 28,
+        "section": "通用规范－性能规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL125",
+    "topic": "SQL开发与性能",
+    "level": "基础",
+    "type": "single",
+    "stem": "一个非 OLAP 查询要关联四张表。按通用性能规范，一条查询的 JOIN 最多关联几张表？",
+    "options": [
+      "2 张",
+      "3 张",
+      "4 张",
+      "5 张"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "常规查询单条 JOIN 不超过三张表。材料为 OLAP 场景注明例外。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 28,
+        "section": "通用规范－性能规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL126",
+    "topic": "SQL开发与性能",
+    "level": "基础",
+    "type": "single",
+    "stem": "两张表已使用显式 JOIN。按规范，关联字段还要满足什么条件？",
+    "options": [
+      "字段名称必须相同，类型和索引不限",
+      "字段都没有索引，避免写放大",
+      "字段类型完全一致，且有索引",
+      "至少一侧改为文本类型"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "通用性能规范要求关联字段的数据类型完全一致，并且关联字段需要有索引。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 28,
+        "section": "通用规范－性能规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL127",
+    "topic": "SQL开发与性能",
+    "level": "基础",
+    "type": "single",
+    "stem": "两张表的 JOIN 条件漏写，可能造成什么问题？",
+    "options": [
+      "查询自动变成索引覆盖",
+      "数据库自动创建外键",
+      "当前查询自动提交事务",
+      "结果形成笛卡尔积"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "通用规范要求显式使用 JOIN，写清关联条件，避免无意产生笛卡尔积。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 28,
+        "section": "通用规范－性能规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL128",
+    "topic": "SQL开发与性能",
+    "level": "基础",
+    "type": "single",
+    "stem": "一个占用大量磁盘空间的表已经停用。按规范，DBA 完成 RENAME 后应留多长观察期，再确认是否清理？",
+    "options": [
+      "1 天",
+      "7 天",
+      "10 天",
+      "30 天"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "规范要求等待 10 天并确认无业务影响，再在业务低峰用 DROP TABLE 或 TRUNCATE TABLE 清理。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 28,
+        "section": "通用规范－性能规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL129",
+    "topic": "SQL开发与性能",
+    "level": "基础",
+    "type": "single",
+    "stem": "按通用性能规范，业务 SQL 可否通过 INDEX_HINT 指定索引？",
+    "options": [
+      "不允许使用",
+      "默认必须使用",
+      "只有 SQL 超时后就必须使用",
+      "只要表有索引，便可按推荐方式使用"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "INDEX_HINT 被通用性能要求明确列入禁止项。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 28,
+        "section": "通用规范－性能规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL130",
+    "topic": "SQL开发与性能",
+    "level": "基础",
+    "type": "single",
+    "stem": "大量数据插入或删除后，如何安排统计信息收集？",
+    "options": [
+      "无论变化频率都立即在高峰收集",
+      "根据数据变化频率确定收集频率，在业务低峰收集",
+      "只在删除后收集，插入后忽略",
+      "各应用一律在每天中午收集"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "通用规范建议结合数据变化安排收集，并选择业务低峰。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 28,
+        "section": "通用规范－性能规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL131",
+    "topic": "SQL开发与性能",
+    "level": "基础",
+    "type": "multiple",
+    "stem": "通用性能规范对哪些限制明确注明 OLAP 例外？",
+    "options": [
+      "禁止左模糊或全模糊搜索",
+      "禁止大表删除前做安全检查",
+      "JOIN 不超过三张表",
+      "关联字段类型完全一致"
+    ],
+    "answer": [
+      0,
+      2
+    ],
+    "explanation": "课件只在模糊搜索限制和 JOIN 表数上限处注明 OLAP 例外。关联键执行类型一致与使用索引的要求仍应分别判断。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 28,
+        "section": "通用规范－性能规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL132",
+    "topic": "TDSQL MySQL与SQL分析",
+    "level": "基础",
+    "type": "single",
+    "stem": "TDSQL MySQL 分布式实例中，应用单表超过多少行就需要分片？",
+    "options": [
+      "10 万行",
+      "100 万行",
+      "1000 万行",
+      "2000 万行"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "分布式实例的应用单表超过 10 万行应分片。2000 万是交易表单表或单分片内单表的另一项上限。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 29,
+        "section": "TDSQL MySQL专有规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL133",
+    "topic": "TDSQL MySQL与SQL分析",
+    "level": "基础",
+    "type": "single",
+    "stem": "在 TDSQL MySQL 分布式实例中新建表而不分片，数据默认落在哪里？",
+    "options": [
+      "均匀落在所有 SET",
+      "只落在最后一个 SET",
+      "只落在第一个 SET",
+      "随每次查询在各 SET 迁移"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "非分片表只存放在第一个 SET。数据集中后可能造成倾斜和性能瓶颈。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 29,
+        "section": "TDSQL MySQL专有规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL134",
+    "topic": "TDSQL MySQL与SQL分析",
+    "level": "基础",
+    "type": "single",
+    "stem": "TDSQL MySQL 分布式实例中，哪类表适合设计成单表？",
+    "options": [
+      "数据量大，常与各分片表关联",
+      "所有频繁更新且超过分片阈值的表",
+      "需要自动均匀散布到多个 SET 的表",
+      "数据量小，很少与其他表关联"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "专有规范中，单表主要适用于较小、关联较少的数据表。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 29,
+        "section": "TDSQL MySQL专有规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL135",
+    "topic": "TDSQL MySQL与SQL分析",
+    "level": "基础",
+    "type": "single",
+    "stem": "TDSQL MySQL 中，哪类表适合选择广播表？",
+    "options": [
+      "数据量小、变更少，经常与分片表关联",
+      "数据量大且每天频繁更新",
+      "只在第一个 SET 使用、从不关联的表",
+      "常依赖每个节点用 NOW() 生成写入值的表"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "小型、频繁与分片表关联且不频繁变更的表适合广播。频繁变更的表禁止采用广播表。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 29,
+        "section": "TDSQL MySQL专有规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL136",
+    "topic": "TDSQL MySQL与SQL分析",
+    "level": "基础",
+    "type": "multiple",
+    "stem": "在 TDSQL MySQL 广播表中，以下哪些时间写法应避免？",
+    "options": [
+      "建表时用 DEFAULT CURRENT_TIMESTAMP 生成时间",
+      "在 UPDATE 中调用 NOW() 生成时间",
+      "在应用生成统一时间后作为参数写入",
+      "建表时定义 ON UPDATE CURRENT_TIMESTAMP"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "广播表的建表、插入和更新应避免实时函数，以免各节点记录不同时间。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 29,
+        "section": "TDSQL MySQL专有规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL137",
+    "topic": "TDSQL MySQL与SQL分析",
+    "level": "基础",
+    "type": "single",
+    "stem": "TDSQL MySQL 分片键允许使用哪一组数据类型？",
+    "options": [
+      "INT、BIGINT、DECIMAL、DATE",
+      "INT、DOUBLE、TEXT、VARCHAR",
+      "INT、BIGINT、SMALLINT、CHAR、VARCHAR",
+      "BLOB、ENUM、SET、DATE"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "课件列出五种允许类型。字符型分片键另有 255 字符限制。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 29,
+        "section": "TDSQL MySQL专有规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL138",
+    "topic": "TDSQL MySQL与SQL分析",
+    "level": "基础",
+    "type": "single",
+    "stem": "TDSQL MySQL 用 CHAR 或 VARCHAR 作为分片键时，最大长度是多少？",
+    "options": [
+      "128",
+      "255",
+      "500",
+      "2000"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "规范规定 CHAR 或 VARCHAR 形式的分片键长度不得超过 255。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 29,
+        "section": "TDSQL MySQL专有规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL139",
+    "topic": "TDSQL MySQL与SQL分析",
+    "level": "基础",
+    "type": "single",
+    "stem": "在 TDSQL MySQL 分片表上执行非批量 SELECT，查询条件必须包含什么？",
+    "options": [
+      "所有非索引列",
+      "外键",
+      "分片键字段",
+      "库名和表注释"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "专有规范要求常规 SELECT 条件包含分片键，批量场景除外。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 30,
+        "section": "TDSQL MySQL专有规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL140",
+    "topic": "TDSQL MySQL与SQL分析",
+    "level": "基础",
+    "type": "single",
+    "stem": "在 TDSQL MySQL 分片表上执行 INSERT 或 REPLACE，字段列表必须包含什么？",
+    "options": [
+      "每个可空字段",
+      "分片键字段",
+      "每个索引列",
+      "每个时间字段"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "INSERT 和 REPLACE 都必须包含分片键字段。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 30,
+        "section": "TDSQL MySQL专有规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL141",
+    "topic": "TDSQL MySQL与SQL分析",
+    "level": "基础",
+    "type": "single",
+    "stem": "按 TDSQL MySQL 专有规则，ALTER 分片键时，哪项在符合类型及长度限制的情况下可以做？",
+    "options": [
+      "调大原字段长度",
+      "给分片键改名",
+      "把分片键改为另一种类型",
+      "删除现有分片键"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "ALTER 不允许改分片键名称或类型，可以调大字段长度。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 30,
+        "section": "TDSQL MySQL专有规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL142",
+    "topic": "TDSQL MySQL与SQL分析",
+    "level": "基础",
+    "type": "single",
+    "stem": "按 TDSQL MySQL 专有规范，应用正常访问数据库应连接哪个节点？",
+    "options": [
+      "直接连接存储 DB 节点",
+      "直接连接任意 SET",
+      "连接 Zookeeper",
+      "通过 PROXY"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "正常访问须经过 PROXY，规范禁止直接连接 DB 节点进行数据库操作。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 30,
+        "section": "TDSQL MySQL专有规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL143",
+    "topic": "TDSQL MySQL与SQL分析",
+    "level": "基础",
+    "type": "multiple",
+    "stem": "TDSQL MySQL 不允许用透传绕过 PROXY 直连某个 SET 来执行哪些操作？",
+    "options": [
+      "DDL",
+      "INSERT",
+      "UPDATE 或 DELETE",
+      "通过 PROXY 正常发送查询"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "禁用范围包括绕过 PROXY 到具体 SET 的 DDL、INSERT、UPDATE 和 DELETE。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 30,
+        "section": "TDSQL MySQL专有规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL144",
+    "topic": "TDSQL MySQL与SQL分析",
+    "level": "基础",
+    "type": "single",
+    "stem": "准备在 TDSQL MySQL 上改表，发现目标表还有未提交事务。应该先做什么？",
+    "options": [
+      "立即提交 DDL，由数据库中断现有事务",
+      "先等这些事务完成提交",
+      "改用直连 DB 节点加快 DDL",
+      "先把目标表改成广播表"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "DDL 前必须检查目标表是否有未提交事务，有则先完成事务提交。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 30,
+        "section": "TDSQL MySQL专有规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL145",
+    "topic": "TDSQL MySQL与SQL分析",
+    "level": "基础",
+    "type": "multiple",
+    "stem": "某 AB 类应用拟执行 ALTER TABLE。按 TDSQL MySQL 专有规范，下列哪些条件要同时满足，才强制用赤兔在线 DDL？",
+    "options": [
+      "生产等量、带交易测试中，DDL 执行时间超过 3 秒",
+      "DDL 执行时间恰好 3 秒",
+      "变更期间交易量大于 0.1 TPS",
+      "变更期间交易量等于 0.1 TPS"
+    ],
+    "answer": [
+      0,
+      2
+    ],
+    "explanation": "该条适用于课件列出的 AB 类应用及等保 3 级应用。生产等量的带交易测试中，DDL 超过 3 秒且变更期间交易量大于 0.1 TPS 时，普通 ALTER TABLE 必须使用赤兔在线 DDL。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 30,
+        "section": "TDSQL MySQL专有规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL146",
+    "topic": "TDSQL MySQL与SQL分析",
+    "level": "基础",
+    "type": "multiple",
+    "stem": "下列哪些语句属于课件里“达到条件时必须使用赤兔在线 DDL”规则的例外？",
+    "options": [
+      "ALTER TABLE",
+      "CREATE TABLE",
+      "DROP TABLE",
+      "TRUNCATE TABLE"
+    ],
+    "answer": [
+      1,
+      2,
+      3
+    ],
+    "explanation": "课件明确列出 CREATE TABLE、DROP TABLE、TRUNCATE TABLE 三项例外，其余情况依规则确定是否可用脚本。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 30,
+        "section": "TDSQL MySQL专有规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL147",
+    "topic": "TDSQL MySQL与SQL分析",
+    "level": "基础",
+    "type": "single",
+    "stem": "下面查询连接表 b 和 d，但 WHERE 中只有 b.state = 1，没有给 b 和 d 写关联条件。按性能规范，应用该如何补救？",
+    "options": [
+      "把逗号改为 OR",
+      "只添加 LIMIT 20",
+      "用显式 JOIN，并在 ON 写出业务关联条件",
+      "为 b、d 取同一个表别名"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "显式 JOIN 并补齐关联表达式有助于避免笛卡尔积。课件示例中的外层表就缺少这类关联条件。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 31,
+        "section": "SQL分析"
+      },
+      {
+        "file": "sql",
+        "page": 28,
+        "section": "通用规范－性能规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL148",
+    "topic": "TDSQL MySQL与SQL分析",
+    "level": "基础",
+    "type": "single",
+    "stem": "审核条件 TO_DATE(b.ccy_cdate) > '20250506'。假设 b.ccy_cdate 已有索引，按性能规范这条条件有什么问题？",
+    "options": [
+      "在索引列上调用了函数",
+      "缺少 ORDER BY",
+      "没有对每个查询字段加注释",
+      "没有给列创建外键"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "对索引列使用 TO_DATE 套函数，触及通用性能规范。课件的 SQL 分析例题包含同类写法。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 31,
+        "section": "SQL分析"
+      },
+      {
+        "file": "sql",
+        "page": 28,
+        "section": "通用规范－性能规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL149",
+    "topic": "TDSQL MySQL与SQL分析",
+    "level": "基础",
+    "type": "single",
+    "stem": "假设 b.loan_acct_ste 是索引列。筛选条件 b.loan_acct_ste != 1 在通用性能规范下属于哪类问题？",
+    "options": [
+      "SELECT 未写 WHERE",
+      "同一个表缺少表级 COMMENT",
+      "表别名超过 32 个字符",
+      "索引列使用了不等比较"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "不等比较属于通用规范禁止对 WHERE 索引列使用的判断。课件例题中有类似谓词。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 31,
+        "section": "SQL分析"
+      },
+      {
+        "file": "sql",
+        "page": 28,
+        "section": "通用规范－性能规范"
+      }
+    ]
+  },
+  {
+    "id": "FSQL150",
+    "topic": "TDSQL MySQL与SQL分析",
+    "level": "基础",
+    "type": "single",
+    "stem": "若 loan_acct_ste 为 NULL，条件 loan_acct_ste = 1 的 SQL 逻辑结果是什么？",
+    "options": [
+      "TRUE",
+      "UNKNOWN",
+      "FALSE",
+      "SQL 语法错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "普通比较运算与 NULL 比较得到 UNKNOWN。课件例题同时使用了等于和不等于判断，两者对 NULL 都得到 UNKNOWN。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 31,
+        "section": "SQL分析"
+      }
+    ]
+  },
+  {
+    "id": "FSQL151",
+    "topic": "SQL审核流程",
+    "level": "基础",
+    "type": "single",
+    "stem": "本行哪个 DBA 角色负责本科室所有应用的 SQL 交付质量管理？",
+    "options": [
+      "应用 DBA",
+      "科室 DBA",
+      "中心 DBA",
+      "运维 DBA"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "科室 DBA 对所属科室各应用的 SQL 交付质量进行归口管理。应用 DBA 负责单个应用的质量实施。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 33,
+        "section": "角色介绍"
+      }
+    ]
+  },
+  {
+    "id": "FSQL152",
+    "topic": "SQL审核流程",
+    "level": "基础",
+    "type": "single",
+    "stem": "谁负责调整 SQL 审核规则，并向科室 DBA 解释规则疑问？",
+    "options": [
+      "应用 DBA",
+      "运维 DBA",
+      "中心 DBA",
+      "环境管理员"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "中心 DBA 同时负责重要应用 SQL 质量检核和组织培训。课件指出由架构管理部承担。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 33,
+        "section": "角色介绍"
+      }
+    ]
+  },
+  {
+    "id": "FSQL153",
+    "topic": "SQL审核流程",
+    "level": "基础",
+    "type": "single",
+    "stem": "课件中，中心 DBA 角色由哪个部门承担？",
+    "options": [
+      "架构管理部",
+      "数据中心系统设备部",
+      "业务应用开发小组",
+      "生产环境管理员"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "课件明确由架构管理部承担中心 DBA 角色。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 33,
+        "section": "角色介绍"
+      }
+    ]
+  },
+  {
+    "id": "FSQL154",
+    "topic": "SQL审核流程",
+    "level": "基础",
+    "type": "single",
+    "stem": "谁负责基础数据库的生产环境搭建、指标监控、灾备和故障处理？",
+    "options": [
+      "应用 DBA",
+      "项目组技术经理",
+      "中心 DBA",
+      "数据中心系统设备部的运维 DBA"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "运维 DBA 管理基础数据库软件的生产运行及商务工作，职责包括搭建、监控、灾备和故障处理。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 33,
+        "section": "角色介绍"
+      }
+    ]
+  },
+  {
+    "id": "FSQL155",
+    "topic": "SQL审核流程",
+    "level": "基础",
+    "type": "single",
+    "stem": "项目在哪个阶段发起表结构设计 SQL 审核？",
+    "options": [
+      "详细设计阶段",
+      "正式投产完成后",
+      "生产故障发生后",
+      "上线包投放后"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "详细设计阶段由项目组提交数据库设计说明书、SQL 审核报告和 DDL。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 34,
+        "section": "表结构设计SQL审核流程"
+      }
+    ]
+  },
+  {
+    "id": "FSQL156",
+    "topic": "SQL审核流程",
+    "level": "基础",
+    "type": "single",
+    "stem": "项目组提交表结构设计 SQL 审核后，首先由谁审核？",
+    "options": [
+      "运维 DBA",
+      "数据库账号管理员",
+      "科室 DBA",
+      "中心 DBA"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "科室 DBA 归口初审，初审通过后，AB 类应用再交中心 DBA 二审。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 34,
+        "section": "表结构设计SQL审核流程"
+      }
+    ]
+  },
+  {
+    "id": "FSQL157",
+    "topic": "SQL审核流程",
+    "level": "基础",
+    "type": "single",
+    "stem": "表结构设计 SQL 审核已通过科室 DBA 初审。哪类应用还需要中心 DBA 二审？",
+    "options": [
+      "CD 类",
+      "AB 类",
+      "所有应用一律需要",
+      "只有 C 类"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "AB 类需中心 DBA 二审，CD 类初审通过即可结束该流程。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 34,
+        "section": "表结构设计SQL审核流程"
+      }
+    ]
+  },
+  {
+    "id": "FSQL158",
+    "topic": "SQL审核流程",
+    "level": "基础",
+    "type": "single",
+    "stem": "表结构设计 SQL 审核的科室初审没有通过，项目接下来应怎么做？",
+    "options": [
+      "直接进入中心 DBA 二审",
+      "先封版再补审",
+      "跳过审核开始部署",
+      "将材料退回项目组修改后重新提交"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "审核流程图中，科室初审不通过返回项目组；只有通过后才根据应用类别分流。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 34,
+        "section": "表结构设计SQL审核流程"
+      }
+    ]
+  },
+  {
+    "id": "FSQL159",
+    "topic": "SQL审核流程",
+    "level": "基础",
+    "type": "single",
+    "stem": "表结构设计 SQL 审核进入中心 DBA 二审后未通过，后续流程是什么？",
+    "options": [
+      "由中心 DBA 直接替换项目脚本并通过",
+      "改发给运维 DBA 确认即通过",
+      "返回项目组修改后重新提交",
+      "搁置问题，直接投产"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "课件流程图将二审不通过的分支连回项目组重新处理材料。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 34,
+        "section": "表结构设计SQL审核流程"
+      }
+    ]
+  },
+  {
+    "id": "FSQL160",
+    "topic": "SQL审核流程",
+    "level": "基础",
+    "type": "single",
+    "stem": "开发测试阶段，代码库扫描发现 SQL 违规。邮件会提醒哪些人员？",
+    "options": [
+      "应用负责人和科室 DBA",
+      "中心 DBA 和项目经理",
+      "生产值班人员和运维 DBA",
+      "外部厂商和环境管理员"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "申请测试部署后自动扫描，发现违规时邮件提醒应用负责人和科室 DBA。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 35,
+        "section": "源代码SQL审核流程"
+      }
+    ]
+  },
+  {
+    "id": "FSQL161",
+    "topic": "SQL审核流程",
+    "level": "基础",
+    "type": "single",
+    "stem": "申请封版时，源代码 SQL 违规的审批任务会在哪里生成？",
+    "options": [
+      "赤兔平台",
+      "数据库监控台",
+      "质量中台",
+      "源代码编辑器"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "质量中台生成源代码 SQL 违规项的审批任务。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 35,
+        "section": "源代码SQL审核流程"
+      }
+    ]
+  },
+  {
+    "id": "FSQL162",
+    "topic": "SQL审核流程",
+    "level": "基础",
+    "type": "single",
+    "stem": "B 类应用的源代码 SQL 违规审批应按什么顺序处理？",
+    "options": [
+      "中心 DBA 初审，运维 DBA 二审",
+      "应用 DBA 初审，环境管理员二审",
+      "仅科室 DBA 审核",
+      "科室 DBA 初审，中心 DBA 二审"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "源代码审核先由科室 DBA 初审，AB 类应用还需要中心 DBA 二审。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 35,
+        "section": "源代码SQL审核流程"
+      }
+    ]
+  },
+  {
+    "id": "FSQL163",
+    "topic": "SQL审核流程",
+    "level": "基础",
+    "type": "single",
+    "stem": "申请封版时，源代码 SQL 违规审核仍未完成或未通过，系统如何处理？",
+    "options": [
+      "先封版，再补审批",
+      "阻止提交封版申请",
+      "可以先投放上线包",
+      "自动将违规级别改为通过"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "课件明确审核未完成或不通过时无法提交封版申请。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 35,
+        "section": "源代码SQL审核流程"
+      }
+    ]
+  },
+  {
+    "id": "FSQL164",
+    "topic": "SQL审核流程",
+    "level": "基础",
+    "type": "single",
+    "stem": "C 类应用的源代码 SQL 违规已经通过科室 DBA 初审。按流程图，SQL 审核接下来如何处理？",
+    "options": [
+      "必须由中心 DBA 二审",
+      "必须由运维 DBA 二审",
+      "必须重新触发扫描三次",
+      "可结束此项审核"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "CD 类在科室初审通过后结束此项审核，AB 类才需中心 DBA 二审。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 35,
+        "section": "源代码SQL审核流程"
+      }
+    ]
+  },
+  {
+    "id": "FSQL165",
+    "topic": "SQL审核流程",
+    "level": "基础",
+    "type": "single",
+    "stem": "数据库变更 SQL 审核在哪个阶段发起？",
+    "options": [
+      "开发测试阶段",
+      "上线完成之后",
+      "归档结束之后",
+      "生产数据库出现故障之后"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "项目组在开发测试阶段提交数据库变更相关材料并发起审核。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 36,
+        "section": "数据库变更SQL审核流程"
+      }
+    ]
+  },
+  {
+    "id": "FSQL166",
+    "topic": "SQL审核流程",
+    "level": "基础",
+    "type": "single",
+    "stem": "AB 类应用的数据库变更 SQL 审核流程中，科室 DBA 初审通过后由谁二审？",
+    "options": [
+      "应用 DBA",
+      "中心 DBA",
+      "运维 DBA",
+      "环境管理员"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "AB 类应用数据库变更先由科室 DBA 初审，再由中心 DBA 二审。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 36,
+        "section": "数据库变更SQL审核流程"
+      }
+    ]
+  },
+  {
+    "id": "FSQL167",
+    "topic": "SQL审核流程",
+    "level": "基础",
+    "type": "single",
+    "stem": "提交封版申请时，哪个系统检查数据库变更 SQL 审核是否完成？",
+    "options": [
+      "Zookeeper",
+      "赤兔 Agent",
+      "ADPM",
+      "数据库连接驱动"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "ADPM 在封版申请时检查变更审核任务。未完成或未通过均会阻止封版提交。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 36,
+        "section": "数据库变更SQL审核流程"
+      }
+    ]
+  },
+  {
+    "id": "FSQL168",
+    "topic": "SQL审核流程",
+    "level": "基础",
+    "type": "single",
+    "stem": "C 类应用的数据库变更 SQL 审核已通过科室 DBA 初审。按流程图，下一步是什么？",
+    "options": [
+      "中心 DBA 二审",
+      "结束此项审核",
+      "运维 DBA 二审",
+      "重新提交表结构设计说明"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "数据库变更审核图中，CD 类初审通过后结束流程，AB 类应用则交中心 DBA 二审。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 36,
+        "section": "数据库变更SQL审核流程"
+      }
+    ]
+  },
+  {
+    "id": "FSQL169",
+    "topic": "SQL审核工具",
+    "level": "基础",
+    "type": "single",
+    "stem": "培训材料中，SQL 审核平台主要依据哪份规范判定 SQL 是否合规？",
+    "options": [
+      "MySQL 开源软件协议",
+      "《008 数据库设计开发规范》1.8",
+      "TDSQLPG 的部署说明",
+      "《赤兔执行 DDL 操作手册》"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "审核平台以《008 数据库设计开发规范》1.8 为审核依据，对各类 SQL 进行审核。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 37,
+        "section": "SQL审核工具"
+      }
+    ]
+  },
+  {
+    "id": "FSQL170",
+    "topic": "SQL审核工具",
+    "level": "基础",
+    "type": "single",
+    "stem": "按培训流程，从哪里登录 SQL 审核平台？",
+    "options": [
+      "数据库实例的命令行",
+      "赤兔的慢 SQL 页面",
+      "开发桌面的浏览器",
+      "DB 节点的运维命令行"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "课件指引在开发桌面登录 SQL 审核平台。需要账号时可向科室 DBA 询问。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 37,
+        "section": "SQL审核工具"
+      }
+    ]
+  },
+  {
+    "id": "FSQL171",
+    "topic": "SQL审核工具",
+    "level": "基础",
+    "type": "multiple",
+    "stem": "下列哪些属于 SQL 审核平台面向开发人员介绍的主要功能？",
+    "options": [
+      "在线审核",
+      "代码质量扫描",
+      "IDEA 插件",
+      "实例主备切换"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "主要功能包括在线审核、代码质量扫描和 IDEA 插件。动态扫描暂不作为重点，且需要连接数据库。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 37,
+        "section": "SQL审核工具"
+      }
+    ]
+  },
+  {
+    "id": "FSQL172",
+    "topic": "SQL审核工具",
+    "level": "基础",
+    "type": "single",
+    "stem": "SQL 审核工具的动态扫描功能需要满足什么连接条件？",
+    "options": [
+      "连接数据库",
+      "必须断开数据库",
+      "只连接备份 NAS",
+      "只连接 GitLab，不连接数据库"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "课件注明动态扫描需要连接数据库，目前暂不作为重点功能。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 37,
+        "section": "SQL审核工具"
+      }
+    ]
+  },
+  {
+    "id": "FSQL173",
+    "topic": "SQL审核工具",
+    "level": "基础",
+    "type": "multiple",
+    "stem": "培训材料列出了哪些 SQL 审核平台登录用户类别？",
+    "options": [
+      "开发通用用户",
+      "科室 DBA 用户",
+      "匿名访客",
+      "科室普通用户"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "课件列出开发通用用户、科室 DBA 用户和科室普通用户，并以具体科室账号名称作示例。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 37,
+        "section": "SQL审核工具"
+      }
+    ]
+  },
+  {
+    "id": "FSQL174",
+    "topic": "SQL审核工具",
+    "level": "基础",
+    "type": "single",
+    "stem": "自动发起代码库扫描后的审核在哪个平台处理？",
+    "options": [
+      "GitLab 代码编辑器",
+      "赤兔管理台",
+      "质量中台",
+      "数据库实例的客户端"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "自动扫描依托质量中台，流程图中 ADPM 和 DevOps 均接入质量中台。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 38,
+        "section": "SQL审核工具的使用－代码库的SQL扫描"
+      }
+    ]
+  },
+  {
+    "id": "FSQL175",
+    "topic": "SQL审核工具",
+    "level": "基础",
+    "type": "multiple",
+    "stem": "代码扫描架构图中，与质量中台对接的检查能力有哪些？",
+    "options": [
+      "SQL 审核工具",
+      "Sonar 扫描",
+      "NAS 文件备份",
+      "组件安全和代码规范检查"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "课件图中列出 SQL 审核、Sonar、组件安全和代码规范。SQL 审核工具对接 GitLab 源代码库。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 38,
+        "section": "SQL审核工具的使用－代码库的SQL扫描"
+      }
+    ]
+  },
+  {
+    "id": "FSQL176",
+    "topic": "SQL审核工具",
+    "level": "基础",
+    "type": "single",
+    "stem": "自动发起代码库 SQL 扫描时，哪些系统需要配置代码库地址？",
+    "options": [
+      "ADPM 和 DevOps",
+      "赤兔和 NAS",
+      "OSS 和 DN",
+      "应用浏览器和数据库代理"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "自动发起扫描的流程图明确提示 ADPM、DevOps 都要配置代码库地址。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 39,
+        "section": "SQL审核工具的使用－代码库的SQL扫描"
+      }
+    ]
+  },
+  {
+    "id": "FSQL177",
+    "topic": "SQL审核工具",
+    "level": "基础",
+    "type": "single",
+    "stem": "按课件自动扫描流程，提交封版时要先检查什么？",
+    "options": [
+      "是否执行过数据库主备切换",
+      "是否已为所有表建索引",
+      "是否同步了线上的查询账号",
+      "各代码库的工具检测是否处于通过状态"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "封版流程会检查各代码库的工具检测状态，图中还标出 DBA 审核。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 39,
+        "section": "SQL审核工具的使用－代码库的SQL扫描"
+      }
+    ]
+  },
+  {
+    "id": "FSQL178",
+    "topic": "SQL审核工具",
+    "level": "基础",
+    "type": "single",
+    "stem": "课件的测试部署流程中，启动工具检测之后紧接着进入哪一步？",
+    "options": [
+      "创建代码分支",
+      "部署到测试环境",
+      "投放上线包",
+      "封版构建"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "测试部署流程先做构建，再启动含 SQL 检测的工具检测，随后由环境管理员部署测试环境。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 39,
+        "section": "SQL审核工具的使用－代码库的SQL扫描"
+      }
+    ]
+  },
+  {
+    "id": "FSQL179",
+    "topic": "SQL审核工具",
+    "level": "基础",
+    "type": "single",
+    "stem": "自动发起代码扫描的测试部署流程中，哪一步在启动工具检测之前？",
+    "options": [
+      "正式投放上线包",
+      "中心 DBA 复核所有数据库账号",
+      "配置管理员执行构建",
+      "封版后 PP 环境部署"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "流程图中先由配置管理员构建，再启动包括 SQL 检测在内的工具检测。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 39,
+        "section": "SQL审核工具的使用－代码库的SQL扫描"
+      }
+    ]
+  },
+  {
+    "id": "FSQL180",
+    "topic": "SQL审核工具",
+    "level": "基础",
+    "type": "single",
+    "stem": "按分支申请流程图，实际创建分支的是哪类人员？",
+    "options": [
+      "配置管理员",
+      "项目库只读用户",
+      "中心 DBA",
+      "服务器厂商"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "分支由开发人员发起申请，配置管理员执行分支创建。是否需要应用负责人审批按图中的分支条件决定。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 39,
+        "section": "SQL审核工具的使用－代码库的SQL扫描"
+      }
+    ]
+  },
+  {
+    "id": "FSQL181",
+    "topic": "SQL审核工具",
+    "level": "基础",
+    "type": "single",
+    "stem": "封版流程中的封版构建和 PP 环境部署，分别由哪个角色执行？",
+    "options": [
+      "开发人员、应用负责人",
+      "配置管理员、环境管理员",
+      "两步都由科室 DBA 执行",
+      "两步都由环境管理员执行"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "流程图区分了配置管理员负责封版构建、环境管理员负责 PP 环境部署。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 39,
+        "section": "SQL审核工具的使用－代码库的SQL扫描"
+      }
+    ]
+  },
+  {
+    "id": "FSQL182",
+    "topic": "SQL审核工具",
+    "level": "基础",
+    "type": "single",
+    "stem": "按自动扫描课件的周边流程图，解封版和投放上线包分别由谁执行？",
+    "options": [
+      "都由中心 DBA 执行",
+      "都由配置管理员执行",
+      "分别由科室 DBA 和中心 DBA 执行",
+      "解封版由配置管理员执行，投放上线包由环境管理员执行"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "图中解封版操作属于配置管理员，放上线包由环境管理员执行。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 39,
+        "section": "SQL审核工具的使用－代码库的SQL扫描"
+      }
+    ]
+  },
+  {
+    "id": "FSQL183",
+    "topic": "SQL审核工具",
+    "level": "基础",
+    "type": "single",
+    "stem": "在质量中台手动发起代码库 SQL 扫描，应从哪个菜单开始？",
+    "options": [
+      "质量门禁／应用质量扫描",
+      "账号管理／新增用户",
+      "赤兔／参数调整",
+      "数据库运维／容灾切换"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "课件要求进入“质量门禁／应用质量扫描”，点击“发起分析”。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 40,
+        "section": "SQL审核工具的使用－代码库的SQL扫描"
+      }
+    ]
+  },
+  {
+    "id": "FSQL184",
+    "topic": "SQL审核工具",
+    "level": "基础",
+    "type": "single",
+    "stem": "手动发起代码库 SQL 扫描时，在“发起分析”中应勾选哪类扫描？",
+    "options": [
+      "备份恢复",
+      "主备复制",
+      "sql",
+      "实例扩容"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "扫描类型需要勾选 sql，并按系统使用的数据库选择数据库类型。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 40,
+        "section": "SQL审核工具的使用－代码库的SQL扫描"
+      }
+    ]
+  },
+  {
+    "id": "FSQL185",
+    "topic": "SQL审核工具",
+    "level": "基础",
+    "type": "single",
+    "stem": "某项目代码库同时使用 Oracle 和 TDSQL。手动发起 SQL 扫描时，材料要求优先选哪种数据库类型？",
+    "options": [
+      "Oracle",
+      "TDSQL",
+      "Redis",
+      "无须选择数据库类型"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "课件步骤注明，多种数据库类型同时存在时优先选择 TDSQL。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 40,
+        "section": "SQL审核工具的使用－代码库的SQL扫描"
+      }
+    ]
+  },
+  {
+    "id": "FSQL186",
+    "topic": "SQL审核工具",
+    "level": "基础",
+    "type": "single",
+    "stem": "一项代码库扫描的状态为“检测中”。何时可以看到它是否通过？",
+    "options": [
+      "刚打开扫描页面时",
+      "点击“发起分析”前",
+      "只有申请封版后",
+      "状态变为“检测完成”时"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "检测完成后可查看是否通过。未通过表示存在严重风险 SQL，应查看审核报告。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 40,
+        "section": "SQL审核工具的使用－代码库的SQL扫描"
+      }
+    ]
+  },
+  {
+    "id": "FSQL187",
+    "topic": "SQL审核工具",
+    "level": "基础",
+    "type": "single",
+    "stem": "检测结果为“不通过”。在哪里打开对应扫描任务，并导出审核报告？",
+    "options": [
+      "质量中台的账号管理页面",
+      "数据库代理监控页面",
+      "SQL 审核平台的“代码质量扫描”页面",
+      "赤兔在线 DDL 页面"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "在 SQL 审核平台选择“代码质量扫描”，打开对应任务可查看多次结果，并点击“导出”。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 40,
+        "section": "SQL审核工具的使用－代码库的SQL扫描"
+      }
+    ]
+  },
+  {
+    "id": "FSQL188",
+    "topic": "SQL审核工具",
+    "level": "基础",
+    "type": "single",
+    "stem": "项目组评估代码扫描报告后，决定暂不整改其中一条问题。按流程还需做什么？",
+    "options": [
+      "直接删除扫描记录",
+      "修改服务器时钟后重新扫描",
+      "在脚本中删除原 SQL 的注释",
+      "说明不整改的原因"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "材料要求根据审核报告评估整改必要性，不整改需要说明原因。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 40,
+        "section": "SQL审核工具的使用－代码库的SQL扫描"
+      }
+    ]
+  },
+  {
+    "id": "FSQL189",
+    "topic": "SQL审核工具",
+    "level": "基础",
+    "type": "single",
+    "stem": "要审核未提交到代码库的数据库变更脚本，应使用哪项功能？",
+    "options": [
+      "数据库主备管理",
+      "非代码库的“在线审核”",
+      "赤兔的实例监控",
+      "只在生产投产后进行动态扫描"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "非代码库扫描适合 DDL、变更脚本和含 SQL 的代码文件，可粘贴文本或导入支持的文件。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 41,
+        "section": "SQL审核工具的使用－非代码库的SQL扫描"
+      }
+    ]
+  },
+  {
+    "id": "FSQL190",
+    "topic": "SQL审核工具",
+    "level": "基础",
+    "type": "single",
+    "stem": "非代码库 SQL 在线审核，默认的数据库类型是什么？",
+    "options": [
+      "TDSQL-MySQL",
+      "TDSQLPG",
+      "Oracle Database",
+      "DB2"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "课件指定缺省数据库类型是 TDSQL-MySQL，按实际项目情况也可选合适类型。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 41,
+        "section": "SQL审核工具的使用－非代码库的SQL扫描"
+      }
+    ]
+  },
+  {
+    "id": "FSQL191",
+    "topic": "SQL审核工具",
+    "level": "基础",
+    "type": "single",
+    "stem": "第一次审核独立脚本，没有项目特有审核规则。规则模板应该怎样选？",
+    "options": [
+      "每次必须新建自定义模板",
+      "不选模板才有结果",
+      "使用缺省模板，项目如有需要可以定制",
+      "使用数据库备份模板替代"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "审核规则一般使用缺省模板，课件说明可以为项目定制。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 41,
+        "section": "SQL审核工具的使用－非代码库的SQL扫描"
+      }
+    ]
+  },
+  {
+    "id": "FSQL192",
+    "topic": "SQL审核工具",
+    "level": "基础",
+    "type": "single",
+    "stem": "审核独立 SQL 时，是否必须指定并连接数据库？",
+    "options": [
+      "必须指定并连接，每次都一样",
+      "通常可不指定。平台能够连接时指定数据库有助于提高准确性",
+      "任何场景都不允许指定数据库",
+      "不指定时需要改用赤兔"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "指定数据库是可选项。前提是 SQL 审核平台能连接数据库，连接后结果可能更准确。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 41,
+        "section": "SQL审核工具的使用－非代码库的SQL扫描"
+      }
+    ]
+  },
+  {
+    "id": "FSQL193",
+    "topic": "SQL审核工具",
+    "level": "基础",
+    "type": "single",
+    "stem": "非代码库 SQL 审核的文件建议不超过多大？",
+    "options": [
+      "512 KB",
+      "1 MB",
+      "5 MB",
+      "2 MB"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "建议控制在 2 MB 以内，文件过大影响审核效率。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 41,
+        "section": "SQL审核工具的使用－非代码库的SQL扫描"
+      }
+    ]
+  },
+  {
+    "id": "FSQL194",
+    "topic": "SQL审核工具",
+    "level": "基础",
+    "type": "single",
+    "stem": "独立 SQL 在线审核完成后，可通过哪项功能获取下载版报告？",
+    "options": [
+      "导出 Excel 报告",
+      "导出数据库主从拓扑",
+      "导出 GitLab 分支",
+      "导出 NAS 备份"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "课件给出“导出 Excel 报告”的操作，用于下载 SQL 审核结果。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 41,
+        "section": "SQL审核工具的使用－非代码库的SQL扫描"
+      }
+    ]
+  },
+  {
+    "id": "FSQL195",
+    "topic": "SQL审核工具",
+    "level": "基础",
+    "type": "single",
+    "stem": "独立 SQL 的审核报告标出严重风险。按流程应该如何处理？",
+    "options": [
+      "直接忽略，因为报告只供参考",
+      "项目组自行修改报告的风险级别",
+      "整改 SQL。确实无法修改时说明原因并申请例外",
+      "把脚本改成 ZIP 格式后自动放行"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "严重风险的 SQL 应修改。不能修改时须说明原因并走例外申请。",
+    "sources": [
+      {
+        "file": "sql",
+        "page": 41,
+        "section": "SQL审核工具的使用－非代码库的SQL扫描"
+      }
+    ]
   }
 ]

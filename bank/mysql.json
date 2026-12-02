@@ -305,5 +305,569 @@
         "section": "3 统计更新规范（文末）"
       }
     ]
+  },
+  {
+    "id": "FDB160",
+    "topic": "引擎与事务",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "MySQL 开发规范允许选择 MyISAM 作为普通业务库的默认引擎。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "材料要求使用 InnoDB，并明确禁止 MyISAM。",
+    "sources": [
+      {
+        "file": "mysql",
+        "section": "1 库设计规范",
+        "page": 1
+      }
+    ]
+  },
+  {
+    "id": "FDB161",
+    "topic": "引擎与事务",
+    "level": "基础",
+    "type": "single",
+    "stem": "按 MySQL 开发规范，应用事务应使用哪个隔离级别？",
+    "options": [
+      "Read Uncommitted",
+      "Repeatable Read",
+      "Read Committed",
+      "Serializable"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "规范指定 Read Committed，考查的是该材料的要求。",
+    "sources": [
+      {
+        "file": "mysql",
+        "section": "1 库设计规范",
+        "page": 1
+      }
+    ]
+  },
+  {
+    "id": "FDB162",
+    "topic": "字符集与排序规则",
+    "level": "基础",
+    "type": "single",
+    "stem": "哪种排序规则是 MySQL 开发规范对 InnoDB 数据库的要求？",
+    "options": [
+      "utf8mb4_general_ci",
+      "utf8mb4_bin",
+      "utf8mb4_0900_ai_ci",
+      "latin1_swedish_ci"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "要求使用区分大小写的 utf8mb4_bin，禁止使用 utf8mb4_general_ci。",
+    "sources": [
+      {
+        "file": "mysql",
+        "section": "1 库设计规范",
+        "page": 1
+      }
+    ]
+  },
+  {
+    "id": "FDB163",
+    "topic": "字符集与排序规则",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "MySQL 开发规范建议在建库时显式指定 utf8 字符集。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "这个规定写在 MySQL 库设计的推荐条款中，和同页排序规则条款分别阅读。",
+    "sources": [
+      {
+        "file": "mysql",
+        "section": "1 库设计规范",
+        "page": 1
+      }
+    ]
+  },
+  {
+    "id": "FDB164",
+    "topic": "表设计",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "兼容 MySQL 的分布式数据库已默认使用 InnoDB，所以 CREATE TABLE 时规范允许省略 ENGINE。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "MySQL 表设计的分布式条款要求建表语句显式指定 ENGINE=InnoDB。",
+    "sources": [
+      {
+        "file": "mysql",
+        "section": "2 表设计规范",
+        "page": 1
+      }
+    ]
+  },
+  {
+    "id": "FDB165",
+    "topic": "索引设计",
+    "level": "基础",
+    "type": "single",
+    "stem": "MySQL 开发规范建议单个索引中的每条索引记录最多有多长？",
+    "options": [
+      "512 B",
+      "1 KB",
+      "2 KB",
+      "8 KB"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "2 KB 是每条索引记录的长度建议，不是整个索引的大小。",
+    "sources": [
+      {
+        "file": "mysql",
+        "section": "3 索引设计规范",
+        "page": 1
+      }
+    ]
+  },
+  {
+    "id": "FDB166",
+    "topic": "索引设计",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "MySQL 业务表的长字符串列建索引时，可以评估只索引开头一部分。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "对较长列使用前缀索引，是材料提供的做法。",
+    "sources": [
+      {
+        "file": "mysql",
+        "section": "3 索引设计规范",
+        "page": 1
+      }
+    ]
+  },
+  {
+    "id": "FDB167",
+    "topic": "语句限制",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "应用 SQL 可以用 SELECT ... INTO OUTFILE 把查询结果直接写入文件。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "MySQL 开发规范将该用法列为强制禁用。",
+    "sources": [
+      {
+        "file": "mysql",
+        "section": "4 开发规范",
+        "page": 1
+      }
+    ]
+  },
+  {
+    "id": "FDB168",
+    "topic": "语句限制",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "应用可以用 SELECT ... INTO DUMPFILE 将 SELECT 结果输出成转储文件。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "材料禁用 SELECT INTO DUMPFILE，也禁用 SELECT INTO OUTFILE。",
+    "sources": [
+      {
+        "file": "mysql",
+        "section": "4 开发规范",
+        "page": 1
+      }
+    ]
+  },
+  {
+    "id": "FDB169",
+    "topic": "语句限制",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "按 MySQL 开发规范，可以在应用 SQL 中用 SELECT ... INTO var_name 把结果赋给变量。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "SELECT INTO var_name 是材料明确禁止的三种 SELECT INTO 用法之一。",
+    "sources": [
+      {
+        "file": "mysql",
+        "section": "4 开发规范",
+        "page": 1
+      }
+    ]
+  },
+  {
+    "id": "FDB170",
+    "topic": "语句限制",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "报表上线后，普通应用可以在每次查询前运行 FLUSH TABLES。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "开发规范把 FLUSH TABLES 列为禁用语句。",
+    "sources": [
+      {
+        "file": "mysql",
+        "section": "4 开发规范",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "id": "FDB171",
+    "topic": "语句限制",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "MySQL 开发规范禁止 FLUSH TABLE t WITH READ LOCK 这类带读锁的刷新操作。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "带读锁的 FLUSH TABLE 与普通 FLUSH TABLES、显式表锁同列在禁用条款中。",
+    "sources": [
+      {
+        "file": "mysql",
+        "section": "4 开发规范",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "id": "FDB172",
+    "topic": "语句限制",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "按 MySQL 开发规范，只要是读操作，应用就可以使用 LOCK TABLES t READ 显式给表加读锁。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "MySQL 开发规范禁止应用执行显式表锁类 SQL。",
+    "sources": [
+      {
+        "file": "mysql",
+        "section": "4 开发规范",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "id": "FDB173",
+    "topic": "语句限制",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "MySQL 开发规范把 DELAYED 和 LOW_PRIORITY 列为应用 SQL 的禁用选项。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "开发规范明确规定应用 SQL 禁止使用这两项。",
+    "sources": [
+      {
+        "file": "mysql",
+        "section": "4 开发规范",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "id": "FDB174",
+    "topic": "语句限制",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "MySQL 应用不用 SELECT INTO 时，可以用 HANDLER 或 DO 语句完成同类数据库操作。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "材料还明确禁用 HANDLER 和 DO。",
+    "sources": [
+      {
+        "file": "mysql",
+        "section": "4 开发规范",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "id": "FDB175",
+    "topic": "语句限制",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "MySQL 应用只要写全关联条件，就可以用一条 UPDATE 同时更新联接后的表。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "MySQL 开发规范明确禁止联表更新。",
+    "sources": [
+      {
+        "file": "mysql",
+        "section": "4 开发规范",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "id": "FDB176",
+    "topic": "深分页",
+    "level": "基础",
+    "type": "single",
+    "stem": "按材料，大偏移量分页可通过哪种方法减少读取整行数据？",
+    "options": [
+      "先 SELECT *，在应用中分页",
+      "调大 OFFSET，让页码更准确",
+      "先分页查键值，再按键回表获取展示列",
+      "在查询前刷新所有表"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "延迟关联或子查询可先找出本页所需的键，再读取展示列。",
+    "sources": [
+      {
+        "file": "mysql",
+        "section": "4 开发规范",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "id": "FDB177",
+    "topic": "深分页",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "普通 LIMIT offset,n 分页通常要处理 offset+n 条记录，并丢弃 offset 条。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "开发规范用这个规律解释深分页的开销。",
+    "sources": [
+      {
+        "file": "mysql",
+        "section": "4 开发规范",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "id": "FDB178",
+    "topic": "统计信息",
+    "level": "基础",
+    "type": "single",
+    "stem": "按 MySQL 开发规范，表的修改超过多大比例，会触发自动统计信息收集？",
+    "options": [
+      "1%",
+      "5%",
+      "10%",
+      "50%"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "材料给出的自动触发条件是表的修改超过 10%。",
+    "sources": [
+      {
+        "file": "mysql",
+        "section": "3 统计更新规范（文末）",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "id": "FDB179",
+    "topic": "统计信息",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "MySQL 的自动统计信息收集是同步的，写入提交时查询必然读到最新统计。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "材料明确说明统计信息在后台异步收集。",
+    "sources": [
+      {
+        "file": "mysql",
+        "section": "3 统计更新规范（文末）",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "id": "FDB180",
+    "topic": "统计信息",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "MySQL 表短时间内有大量数据变化时，按开发规范需要手工收集统计信息。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "自动收集是异步的，可能赶不上下一次查询。",
+    "sources": [
+      {
+        "file": "mysql",
+        "section": "3 统计更新规范（文末）",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "id": "FDB901",
+    "topic": "索引设计",
+    "level": "基础",
+    "type": "single",
+    "stem": "MySQL 开发规范说索引记录推荐不超过 2 KB。这里的 2 KB 限制的是什么？",
+    "options": [
+      "整张表的数据量",
+      "整个索引文件的大小",
+      "每一条索引记录的长度"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "材料按单条索引记录提出 2 KB 的推荐值。一个索引可以包含很多条索引记录。",
+    "sources": [
+      {
+        "file": "mysql",
+        "page": 1,
+        "section": "3 索引设计规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB902",
+    "topic": "语句限制",
+    "level": "基础",
+    "type": "single",
+    "stem": "MySQL 执行 SELECT ... INTO OUTFILE 时，查询结果会写到哪里？",
+    "options": [
+      "执行 SQL 的应用程序变量中",
+      "数据库服务器上的文件中",
+      "查询客户端电脑的默认下载目录"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "OUTFILE 在数据库服务器上创建文件。材料把这种直接由 SQL 写文件的方式列为应用 SQL 的禁用项。",
+    "sources": [
+      {
+        "file": "mysql",
+        "page": 1,
+        "section": "4 开发规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB903",
+    "topic": "语句限制",
+    "level": "基础",
+    "type": "single",
+    "stem": "按 MySQL 的语法，SELECT ... INTO var_name 会把查到的值交给谁？",
+    "options": [
+      "交给变量 var_name",
+      "写到同名文件 var_name",
+      "写进同名表 var_name"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "这里的目标是变量。材料同时禁止用 SELECT 把结果放进变量或写到文件。",
+    "sources": [
+      {
+        "file": "mysql",
+        "page": 1,
+        "section": "4 开发规范"
+      }
+    ]
+  },
+  {
+    "id": "FDB904",
+    "topic": "语句限制",
+    "level": "基础",
+    "type": "single",
+    "stem": "会话 A 已经给订单表取得读锁。此时，会话 B 想往同一张表插入一条订单，会怎样？",
+    "options": [
+      "照常写入",
+      "需要等待读锁释放",
+      "只能改成删除订单才可以执行"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "表的读锁允许其他连接读取，但会阻止写入。材料禁止应用 SQL 使用显式表锁，就是为了避免这种请求等待。",
+    "sources": [
+      {
+        "file": "mysql",
+        "page": 2,
+        "section": "4 开发规范"
+      }
+    ]
   }
 ]

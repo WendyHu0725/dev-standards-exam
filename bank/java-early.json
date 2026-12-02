@@ -4,12 +4,12 @@
     "topic": "Java · 规范说明",
     "level": "基础",
     "type": "multiple",
-    "stem": "关于这份 Java 规范，以下表述哪些正确？",
+    "stem": "团队打算用 Java 规范和代码检查插件做提交前检查。关于规则的级别和页面上的勾号，哪些说法符合材料？",
     "options": [
-      "强制级别排在推荐级别之前",
-      "没有带勾的规则可以一律忽略",
-      "带勾表示已在代码规则检查插件中实现",
-      "正例表示需要避免的写法"
+      "强制、推荐和参考的约束力依次降低",
+      "没有勾号的强制规则可以不用遵守",
+      "带勾的规则已经在代码检查插件中实现",
+      "材料按插件能否检查来确定规则级别"
     ],
     "answer": [
       0,
@@ -29,12 +29,12 @@
     "topic": "Java · 规范说明",
     "level": "基础",
     "type": "single",
-    "stem": "规范把统一编码约定用于实现什么目标？",
+    "stem": "团队评审时发现，同一种业务代码在几个模块里写法差别很大，接手的人经常读错。按材料，推行统一编码规范的主要目标是什么？",
     "options": [
-      "让每个成员采用不同风格",
-      "提高可读性和协作效率，并减少代码缺陷",
-      "用风格检查代替功能测试",
-      "只限制文件命名"
+      "为每个模块保留一套独立的编码约定",
+      "提高代码可读性和协作效率，并减少代码缺陷",
+      "让自动格式化取代功能测试",
+      "统一类名和包名即可，其他约定由个人决定"
     ],
     "answer": [
       1
@@ -77,7 +77,7 @@
     "topic": "Java · 命名规范",
     "level": "综合",
     "type": "single",
-    "stem": "代码审查要同时修正名为 _order_service 的公开订单 Service、实现类和超时常量。哪组名字都符合规范？",
+    "stem": "订单模块要给三个元素命名。第一个是对外提供服务的接口，第二个是它的实现类，第三个是以毫秒为单位的请求超时常量。哪组名称都符合规范？",
     "options": [
       "_OrderService、OrderServiceImpl、REQUEST_TIMEOUT_MS",
       "OrderService、orderServiceImpl、RequestTimeoutMs",
@@ -116,7 +116,7 @@
     "topic": "Java · 命名规范",
     "level": "进阶",
     "type": "multiple",
-    "stem": "代码评审时，哪些名字可保留？",
+    "stem": "团队正在给评分方法、促销类和杭州城市标识做命名审查。下面哪些名称符合课件关于英文、拼音和通用地名的约定？",
     "options": [
       "getPingfenByName",
       "getScoreByName",
@@ -239,12 +239,12 @@
     "topic": "Java · 命名规范",
     "level": "综合",
     "type": "single",
-    "stem": "数据库列为 is_deleted，映射到 Java POJO 时，哪种做法符合课件规范并降低序列化歧义？",
+    "stem": "数据库订单表有一列 is_deleted，用来表示订单是否已删除。Java 用一个数据类承接查询结果。按课件，为了让框架正确识别这个布尔属性，数据库列名保持 is_deleted，应该怎么命名 Java 字段、怎么配置列映射？",
     "options": [
-      "用 isDeleted 作为 Java 字段并省略映射",
-      "Java 字段用 deleted，显式映射 is_deleted",
-      "将字段定义成 String 规避布尔命名",
-      "把全部布尔列统一映射成 id"
+      "Java 字段用 isDeleted，沿用默认映射",
+      "Java 字段用 deleted，显式映射到 is_deleted",
+      "Java 字段用 deleted，把数据库列改为 deleted 后再映射",
+      "Java 字段用 isDeleted，增加同名的读取方法"
     ],
     "answer": [
       1
@@ -263,7 +263,7 @@
     "topic": "Java · 命名规范",
     "level": "综合",
     "type": "single",
-    "stem": "从数据库读取 is_locked 字段，未查询该列时要保留缺失状态。哪种 POJO 写法符合多项规约？",
+    "stem": "订单表的 is_locked 列表示订单是否锁定。查询有时不取这一列，Java 对象必须能区分「没查到值」和「明确未锁定」。哪种字段和读取方法的设计符合课件？",
     "options": [
       "Boolean locked，不初始化，映射 is_locked，提供 getLocked()",
       "boolean isLocked = false，映射 is_locked，同时提供 getLocked() 和 isLocked()",
@@ -326,7 +326,7 @@
     "topic": "Java · 命名规范",
     "level": "综合",
     "type": "multiple",
-    "stem": "哪些情况虽然可能通过编译，仍应按命名规范在评审中改掉？",
+    "stem": "订单模块在代码评审中发现以下同名写法。哪些即使可以编译，也应按命名规范改掉？",
     "options": [
       "子类和父类各声明一个 stock 字段",
       "在两个彼此独立的块里都声明局部 money",
@@ -357,11 +357,11 @@
     "topic": "Java · 命名规范",
     "level": "进阶",
     "type": "single",
-    "stem": "一个字段记录剩余的可用库存数量，哪一个名字更符合自解释要求？",
+    "stem": "库存服务有一个字段，记录当前还能卖多少件商品。哪个名字能让接手代码的人看懂字段含义？",
     "options": [
-      "a",
-      "remAvlStkQty",
-      "rA",
+      "stock",
+      "availStkQty",
+      "availableCount",
       "remainingAvailableStockCount"
     ],
     "answer": [
@@ -406,18 +406,18 @@
     "topic": "Java · 命名规范",
     "level": "进阶",
     "type": "multiple",
-    "stem": "关于接口声明，哪些做法符合课件建议？",
+    "stem": "团队准备发布一个 Java 接口，其中有 commit() 方法，还在讨论要不要提供 default 方法和常量。哪些做法符合接口设计规约？",
     "options": [
-      "对 void commit() 写明契约",
-      "用接口堆放所有模块私有常量",
-      "默认方法应对实现类有默认实现价值",
-      "常规方法显式重复 public abstract 才算合规"
+      "为 void commit() 编写 Javadoc，说明调用要求和结果",
+      "把实现类内部的常量集中放到接口里，方便共享",
+      "仅在默认行为对实现类有共同价值时使用 default 方法",
+      "在默认方法中绑定某个实现类的业务逻辑"
     ],
     "answer": [
       0,
       2
     ],
-    "explanation": "接口中的成员偏向省略冗余修饰并加有效 Javadoc。必要的接口常量应与方法相关，又是整个应用的基础常量。",
+    "explanation": "接口方法应写清用途和调用要求。default 方法适合各实现类共享的默认行为。材料建议避免在接口中定义变量，确有需要时应限于与接口方法相关的应用基础常量。",
     "sources": [
       {
         "file": "java",
@@ -431,7 +431,7 @@
     "topic": "Java · 命名规范",
     "level": "进阶",
     "type": "multiple",
-    "stem": "哪两组接口设计符合规约？",
+    "stem": "项目中有一套对外提供缓存服务的接口和实现，也有一个表示「可翻译」能力的接口。评审时，哪些名称和暴露方式符合课件？",
     "options": [
       "对外暴露 CacheServiceImpl 并去掉接口",
       "声明 CacheService，由 CacheServiceImpl 实现",
@@ -456,7 +456,7 @@
     "topic": "Java · 命名规范",
     "level": "基础",
     "type": "single",
-    "stem": "哪个枚举命名符合课件的参考示例？",
+    "stem": "流程状态用一个枚举表示，其中一个成员表示「原因未知」。哪组名称符合材料对枚举类和枚举成员的约定？",
     "options": [
       "Processstatus / unknownReason",
       "ProcessStatusEnum / UNKNOWN_REASON",
@@ -480,7 +480,7 @@
     "topic": "Java · 命名规范",
     "level": "进阶",
     "type": "multiple",
-    "stem": "某 DAO 包含获取单条、列出多条、统计、插入、删除、修改六类操作。哪些命名符合规范？",
+    "stem": "订单数据访问层（DAO）要实现查单条、查多条、计数、新增、删除和更新。哪些方法名与其用途符合材料约定？",
     "options": [
       "getOrder、listOrders",
       "listOrder 用于查询多个订单",
@@ -506,7 +506,7 @@
     "topic": "Java · 命名规范",
     "level": "综合",
     "type": "single",
-    "stem": "同一个订单对象分别用于表映射、服务层业务对象、远程传输和展示，哪组后缀符合课程的领域模型命名分工？",
+    "stem": "一个系统定义四个订单类，分别用来映射数据库表、承载服务层业务数据、在服务间传输、向页面展示。按这个顺序，哪组类名后缀符合材料？",
     "options": [
       "VO、DTO、BO、DO",
       "DO、BO、DTO、VO",
@@ -530,17 +530,17 @@
     "topic": "Java · 常量定义",
     "level": "进阶",
     "type": "single",
-    "stem": "两个模块分别拼接缓存键，一个写 \"Id#bosc_\"，另一个漏了下划线。哪种改法最直接？",
+    "stem": "同一应用的写缓存模块用 \"Id#bosc_\" 加业务 ID 生成缓存键，读缓存模块用 \"Id#bosc\" 加同一个 ID，结果读不到。怎样改能避免两处前缀以后再次写成不同的值？",
     "options": [
-      "两个模块分别抄一份字符串",
-      "为漏下划线的代码增加注释",
-      "共享缓存键前缀常量",
-      "先把缓存键转成小写"
+      "补上漏掉的下划线，两处仍分别维护字面量",
+      "在读缓存模块写注释，提醒前缀必须与写入一致",
+      "抽成一个共享常量，读写模块都引用它",
+      "让读缓存模块依次尝试带下划线和不带下划线的键"
     ],
     "answer": [
       2
     ],
-    "explanation": "这是魔法值在多个位置重复出现引起的不一致。应先定义共享常量，再用同一个常量拼接。",
+    "explanation": "缓存的读写代码必须生成同一个键。两处引用同一个前缀常量，能避免漏写下划线或以后只改其中一处。",
     "sources": [
       {
         "file": "java",
@@ -554,7 +554,7 @@
     "topic": "Java · 常量定义",
     "level": "综合",
     "type": "multiple",
-    "stem": "两个子工程共享缓存键前缀，还有一个常量仅在本类使用。哪些做法同时符合规约？",
+    "stem": "同一个应用有两个子模块，都要用同一段文字作为缓存键的开头。另有一个数值常量只在某个类内使用。哪些安排符合课件关于常量共享范围的建议？",
     "options": [
       "两个子工程分别硬编码前缀",
       "所有局部常量一起提升到跨应用共享",
@@ -589,7 +589,7 @@
     "topic": "Java · 常量定义",
     "level": "基础",
     "type": "single",
-    "stem": "哪行 long 赋值符合规范对字面量后缀的约定？",
+    "stem": "要把数值 2 写成带后缀的 long 字面量，按 Java 课件应使用哪行代码？",
     "options": [
       "long id = 2l;",
       "long id = 2L;",
@@ -637,12 +637,12 @@
     "topic": "Java · 常量定义",
     "level": "综合",
     "type": "multiple",
-    "stem": "下列关于常量共享位置的安排，哪些符合课件？",
+    "stem": "系统里有三类常量，分别供多个应用、同一个子工程、单个类使用。根据使用范围，哪些存放方式符合课件建议？",
     "options": [
-      "跨应用共享常量放在二方库",
-      "子工程内部共享常量放在本子工程内",
-      "只在一个类使用的常量一律公开给所有应用",
-      "类内常量可直接定义为 private static final"
+      "跨多个应用的共享常量放入各应用都能依赖的共享库",
+      "只在某个子工程内共享的常量放在该子工程中",
+      "只在一个类使用的常量应定义为 public，方便以后复用",
+      "类内使用的常量可以声明为 private static final"
     ],
     "answer": [
       0,
@@ -663,7 +663,7 @@
     "topic": "Java · 常量定义",
     "level": "进阶",
     "type": "single",
-    "stem": "状态只有四种，且每种状态有固定的外部编码。怎样定义能把状态和编码一并表达？",
+    "stem": "订单状态只有四种，每种状态都要用固定编码传给外部系统。希望在同一个定义里维护状态和对应编码，该怎么做？",
     "options": [
       "允许任意 String 并在各处拼接编码",
       "用相互独立的字符串数组和整数数组",
@@ -687,7 +687,7 @@
     "topic": "Java · 代码格式",
     "level": "综合",
     "type": "single",
-    "stem": "同一段 if/else 代码中，哪一组格式符合规范？",
+    "stem": "代码评审时，开发者在争论 if/else 的空格、大括号位置和缩进。哪套排版同时符合这三项要求？",
     "options": [
       "if(a==b){，else 单独换行，Tab 缩进",
       "if (a == b) {，以 } else { 连接，使用 4 个空格缩进",
@@ -736,7 +736,7 @@
     "topic": "Java · 代码格式",
     "level": "基础",
     "type": "single",
-    "stem": "仅就空代码块的大括号本身，怎样写符合规范？",
+    "stem": "只比较一个空代码块的两个大括号，哪种写法符合材料约定？",
     "options": [
       "{}",
       "{ }",
@@ -760,7 +760,7 @@
     "topic": "Java · 代码格式",
     "level": "进阶",
     "type": "single",
-    "stem": "下面哪个循环头的空格符合规范？",
+    "stem": "下面四行都是 while 循环的开头，哪一行的空格符合 Java 格式规范？",
     "options": [
       "while(ready) {",
       "while ( ready ) {",
@@ -813,7 +813,7 @@
     "topic": "Java · 代码格式",
     "level": "基础",
     "type": "single",
-    "stem": "配置 IDE 缩进时应写入什么字符？",
+    "stem": "团队要统一 Java 源文件的缩进。每缩进一级，编辑器应在文件里写入什么？",
     "options": [
       "一个真实 Tab",
       "四个空格",
@@ -872,7 +872,7 @@
     "topic": "Java · 代码格式",
     "level": "综合",
     "type": "multiple",
-    "stem": "链式调用和长实参列表超过 120 字符时，以下怎么处理？",
+    "stem": "一行 Java 代码超过 120 个字符。需要换行的位置可能在链式调用、方法参数或运算表达式中。哪些换行方式符合课件？",
     "options": [
       "链式调用把点号移到下一行",
       "多个参数在逗号后换行",
@@ -903,7 +903,7 @@
     "topic": "Java · 代码格式",
     "level": "进阶",
     "type": "single",
-    "stem": "单行到 121 个字符时，哪种换行不符合课件规则？",
+    "stem": "评审一行超过 120 个字符的 Java 代码时，下面哪种换行方式需要改掉？",
     "options": [
       "在长参数列表的逗号后断行",
       "把方法名留在上一行，紧接的左括号放到下一行",
@@ -932,7 +932,7 @@
     "topic": "Java · 代码格式",
     "level": "进阶",
     "type": "multiple",
-    "stem": "合并请求包含 Java 方法定义、方法调用和 IDE 文件设置。哪些改动符合规范？",
+    "stem": "团队提交了一批 Java 代码，评审要同时检查方法参数之间的空格、源文件编码和换行格式。哪些修改符合规范？",
     "options": [
       "把 method(a,b) 改为 method(a, b)",
       "参数定义可以省掉逗号后的空格",
@@ -962,12 +962,12 @@
     "topic": "Java · 代码格式",
     "level": "进阶",
     "type": "single",
-    "stem": "一个方法含签名、大括号、空行和执行语句合计 85 行，另含若干注释。按课件推荐应如何处理？",
+    "stem": "评审时统计一个 Java 方法的行数。方法声明、大括号、空行和实际代码合计 85 行，此外还有注释。应该采纳哪条修改建议？",
     "options": [
-      "删除注释即可满足建议",
-      "抽取部分次要或共性逻辑",
-      "不处理，因为 85 行包括空行",
-      "将每两条语句强行写到同一行"
+      "删掉注释，再按新行数判断",
+      "把次要逻辑或可复用的逻辑提取成其他方法",
+      "去掉空行后就能达标，评审时可以把空行排除在外",
+      "保留原有结构，把部分语句合并到同一行"
     ],
     "answer": [
       1
@@ -986,7 +986,7 @@
     "topic": "Java · 代码格式",
     "level": "进阶",
     "type": "single",
-    "stem": "三组赋值分别负责读配置、计算和落库，哪种排版符合课件建议？",
+    "stem": "一个方法先读配置，再计算结果，最后写入数据库。三段逻辑都有赋值语句。按课件，怎么安排等号两侧的空格和各段之间的空行？",
     "options": [
       "为所有等号补空格对齐，用多个空行隔开",
       "等号两侧按基本规则留空格，不跨行对齐，逻辑块之间留一个空行",
@@ -1015,7 +1015,7 @@
     "topic": "Java · OOP 规约",
     "level": "进阶",
     "type": "single",
-    "stem": "类 OrderRules 声明了静态常量 LIMIT 和静态方法 check()。业务类怎样访问更符合规范？",
+    "stem": "OrderRules 类中有静态常量 LIMIT 和静态方法 check()。另一个业务类要使用这两个静态成员。规范推荐哪种调用方式？",
     "options": [
       "new OrderRules().LIMIT 和 rules.check()",
       "this.LIMIT 和 this.check()",
@@ -1039,7 +1039,7 @@
     "topic": "Java · OOP 规约",
     "level": "进阶",
     "type": "single",
-    "stem": "实现类把接口方法中的字母 O 写成数字 0。哪个写法能在编译时暴露这类误写？",
+    "stem": "接口要求实现的方法叫 loadOrder()，开发者在实现类中不小心写成了 load0rder()，把字母 O 写成了数字 0。哪种做法能让编译器直接检查这个方法是否真的覆写了接口方法？",
     "options": [
       "在预期覆写的方法上加 @Override",
       "只增加说明注释",
@@ -1063,7 +1063,7 @@
     "topic": "Java · OOP 规约",
     "level": "进阶",
     "type": "single",
-    "stem": "批量查询的输入包括一个订单类型和若干同义订单 ID。哪种可变参数声明符合条件？",
+    "stem": "查询订单的方法要接收一个订单类型，以及数量不固定的一组 Long 类型订单 ID。若采用可变参数，哪个方法声明符合课件？",
     "options": [
       "query(Object... args)",
       "query(Long... ids, String type)",
@@ -1087,7 +1087,7 @@
     "topic": "Java · OOP 规约",
     "level": "综合",
     "type": "single",
-    "stem": "一个二方库接口被多个服务在用，新版本想换掉方法签名。怎么迁移？",
+    "stem": "多个服务正在调用共享库里的一个方法。新版本要调整参数，但旧服务还需要继续运行。按材料，应怎样发布这次接口变更？",
     "options": [
       "直接改旧方法签名，让调用方逐个排错",
       "保留旧签名，增加新接口，标记旧方法废弃并说明替代方案",
@@ -1111,17 +1111,17 @@
     "topic": "Java · OOP 规约",
     "level": "进阶",
     "type": "single",
-    "stem": "团队保留仍被旧调用方依赖的签名，同时让新代码调用替代接口，符合规范。",
+    "stem": "一个 API 已有多个调用方。团队保留旧签名并标注废弃，写明替代接口，新代码改用替代接口。按课件，这样迁移是否符合规范？",
     "options": [
-      "错误",
-      "无法判断",
-      "仅 Java 8 正确",
-      "正确"
+      "不符合，发新接口时应立即删除旧签名",
+      "无法判断，只有等旧调用方全部升级才能发布新接口",
+      "只符合一部分，旧接口可以保留，但不应标记废弃",
+      "符合，旧调用继续兼容，新调用有明确的替代入口"
     ],
     "answer": [
       3
     ],
-    "explanation": "旧签名继续兼容并标记 @Deprecated，说明替代方式。调用方升级到新接口，并避免新代码继续依赖旧方法。",
+    "explanation": "旧调用方仍依赖旧签名，应保留兼容入口。加上 @Deprecated 并说明替代方案，让新开发可以直接使用新接口。",
     "sources": [
       {
         "file": "java",
@@ -1140,12 +1140,12 @@
     "topic": "Java · OOP 规约",
     "level": "进阶",
     "type": "single",
-    "stem": "看到 URLDecoder.decode(String) 的弃用提示，调用方按规范应怎样处理？",
+    "stem": "维护老项目时，IDE 提示 URLDecoder.decode(String) 已废弃。按课件，调用方应怎样处理？",
     "options": [
-      "查证后改用可显式指定字符编码的重载",
-      "压掉警告并继续调用旧接口",
-      "所有弃用 API 只要能编译就可继续用",
-      "复制旧类后继续调用原签名"
+      "查明替代方式，改用可显式指定字符编码的重载",
+      "用注解抑制弃用警告，继续调用原方法",
+      "封装为内部工具方法，工具方法里继续调用已废弃的方法",
+      "将已废弃方法的实现复制到项目里，保留隐式字符编码"
     ],
     "answer": [
       0
@@ -1211,7 +1211,7 @@
     "topic": "Java · OOP 规约",
     "level": "综合",
     "type": "single",
-    "stem": "Integer a = 127, b = 127, c = 128, d = 128; 要比较数值，哪套表达式可靠？",
+    "stem": "四个变量都是 Integer 对象：a 和 b 的值是 127，c 和 d 的值是 128。业务需要按数值判断每对对象是否相等，应选哪种比较方式？",
     "options": [
       "只对缓存范围内使用 equals，其他使用 ==",
       "a == b 和 c == d 都能可靠比较数值",
@@ -1235,7 +1235,7 @@
     "topic": "Java · OOP 规约",
     "level": "进阶",
     "type": "single",
-    "stem": "业务只支持人民币到分，且金额字段容量已核对。按课件，123.45 元应怎样存？",
+    "stem": "订单系统需要保存 123.45 元，业务允许的最小货币单位是「分」，整数金额字段的容量足够。按课件，应该怎样存储这笔金额？",
     "options": [
       "存整型 12345，字段单位为分",
       "存 float 123.45",
@@ -1259,7 +1259,7 @@
     "topic": "Java · OOP 规约",
     "level": "综合",
     "type": "multiple",
-    "stem": "金额以 BigDecimal 参与报表，值 \"2.0\" 与 \"2.00\" 在去重时应视为同一金额。哪些设计能保持十进制输入精度并按数值去重？",
+    "stem": "报表接收金额文本 \"2.0\" 和 \"2.00\"。它们表示同一个金额，应在去重后只保留一条。哪些写法保留十进制输入的精度，并且能按数值去重？",
     "options": [
       "用字符串构造 BigDecimal，并用 TreeSet 去重",
       "先转 float，BigDecimal(double) 构造，再用 HashSet",
@@ -1299,7 +1299,7 @@
     "topic": "Java · OOP 规约",
     "level": "综合",
     "type": "multiple",
-    "stem": "float a = 1.0F - 0.9F; float b = 0.9F - 0.8F; 哪些写法符合课件给出的等值判断方法？",
+    "stem": "两段 Java 计算分别写成 float a = 1.0F - 0.9F 和 float b = 0.9F - 0.8F。按十进制计算，两边都应得到 0.1。哪些方法能处理这种数值比较？",
     "options": [
       "Math.abs(a - b) < 1e-6F",
       "a == b",
@@ -1358,12 +1358,12 @@
     "topic": "Java · OOP 规约",
     "level": "进阶",
     "type": "single",
-    "stem": "表的有符号 BIGINT 主键映射为 Integer，ID 增长到超过 2147483647 时，按课件示例应怎样修正？",
+    "stem": "数据库用有符号 BIGINT 存订单 ID，Java 对象却用 Integer 接收。订单 ID 逐渐增长，已经超过 2147483647。哪种改法符合材料对字段类型的要求？",
     "options": [
-      "保留 Integer，显示时转成字符串",
-      "改用 Short",
-      "改用 Long 并核对映射配置",
-      "修改查询排序"
+      "继续用 Integer，返回给前端时再转成字符串",
+      "所有 ID 改用数据库的自增顺序值在前端重新编号",
+      "用 Long 接收，并核对数据库到 Java 的映射",
+      "继续用 Integer，在查询结果中对 ID 排序"
     ],
     "answer": [
       2
@@ -1382,7 +1382,7 @@
     "topic": "Java · OOP 规约",
     "level": "综合",
     "type": "multiple",
-    "stem": "输入是用户键入的十进制文本，另一段代码只拿到了字面值 double。课件允许哪些构造写法为 0.1 建立 BigDecimal？",
+    "stem": "系统要用 BigDecimal 表示十进制的 0.1。一个调用方拿到字符串 \"0.1\"，另一个只有 double 值 0.1d。按课件，哪些构造写法可以采用？",
     "options": [
       "new BigDecimal(\"0.1\")",
       "BigDecimal.valueOf(0.1d)",
@@ -1407,7 +1407,7 @@
     "topic": "Java · OOP 规约",
     "level": "综合",
     "type": "single",
-    "stem": "RPC 返回整数比例，0 有业务含义，失败或取不到值需要单独表达。该怎样设返回类型？",
+    "stem": "一个 Java 方法通过远程调用（RPC）返回整数百分比。0 表示确实是百分之零，调用失败或缺少数据需要与 0 区分。按课件应怎么定义返回类型、怎么处理缺失值？",
     "options": [
       "int，并把失败一律映射为 0",
       "Integer，并在调用方显式处理 null",
@@ -1431,17 +1431,17 @@
     "topic": "Java · OOP 规约",
     "level": "综合",
     "type": "single",
-    "stem": "DO 的 createTime 字段初始化为 new Date()，查询未取出该列随后做部分更新。哪种风险与修正最准确？",
+    "stem": "订单映射到 Java 对象时，createTime 字段默认是 new Date()。某次查询只取了订单 ID 和状态，随后把这个对象交给更新方法，它会把所有非空字段写回数据库。为了保留原来的创建时间，按课件应改哪里？",
     "options": [
-      "字段会永远保持数据库原值，因此无需变更",
-      "将默认值改为应用启动时的时间",
-      "迁移到 setter 中无条件填当前时间",
-      "去掉字段默认值，由需要设置该字段的业务显式赋值"
+      "保留默认值，由查询方法把没取到的创建时间写成当前时间",
+      "把默认值固定为应用启动时的时间",
+      "在 setter 中用当前时间替代缺失值",
+      "去掉 Java 字段默认值，只在确实需要设置创建时间时显式赋值"
     ],
     "answer": [
       3
     ],
-    "explanation": "POJO 属性默认值会把未加载的 createTime 变成当前时间，更新时有可能覆盖原值。规范要求 POJO 属性不设默认值。",
+    "explanation": "查询没选出 createTime，但 Java 对象的默认值会让该字段变成非空。更新方法会误把当前时间写回数据库。去掉默认值后，没查到的字段可以保持 null；创建订单等确实需要设置时间的场景再赋值。",
     "sources": [
       {
         "file": "java",
@@ -1455,12 +1455,12 @@
     "topic": "Java · OOP 规约",
     "level": "综合",
     "type": "single",
-    "stem": "创建对象要发起业务校验，同时 getter 还会计算一个业务调整值。怎样调整？",
+    "stem": "一个订单类把业务校验放在构造方法里，并在读取某个字段的 getter 中临时计算优惠金额。按课件，应怎样安排初始化和计算逻辑？",
     "options": [
-      "把业务校验和计算都移进构造器",
-      "把全部逻辑藏入 getter",
-      "业务初始化用 init，getter 只返回字段，计算放业务方法",
-      "把计算放 setter，读写时隐式执行"
+      "创建对象时执行所有业务校验，在 getter 中继续计算优惠",
+      "先在构造器记录校验参数，等 getter 被调用时再校验和计算",
+      "业务初始化放到 init 方法，getter 只返回字段，优惠计算放到业务方法",
+      "把计算和业务校验都移到字段的 setter"
     ],
     "answer": [
       2
@@ -1484,7 +1484,7 @@
     "topic": "Java · OOP 规约",
     "level": "进阶",
     "type": "single",
-    "stem": "子类也属于 POJO，生成 toString 后怎样兼顾父类属性？",
+    "stem": "子类继承了一个 Java 数据类。希望打印子类对象时，输出同时包含父类和子类的字段。按课件，生成子类的 toString() 时怎样处理？",
     "options": [
       "在子类 toString 里加入 super.toString()",
       "子类只打印对象地址",
@@ -1508,7 +1508,7 @@
     "topic": "Java · OOP 规约",
     "level": "综合",
     "type": "single",
-    "stem": "一个 POJO 的 getScore() 内部写了业务加分逻辑，且只供类内部调用的辅助方法声明为 public。怎么改更贴合规范？",
+    "stem": "成绩类的 getScore() 一读就计算加分，且只在本类使用的辅助方法也声明为 public。按材料，怎样改更合适？",
     "options": [
       "保留公有辅助方法，改在 toString 里加分",
       "getter 只返回实际字段，将业务计算放在业务方法，内部辅助方法设 private",
@@ -1542,7 +1542,7 @@
     "topic": "Java · OOP 规约",
     "level": "进阶",
     "type": "single",
-    "stem": "同一个 settled 属性同时提供 isSettled() 和 getSettled()，有什么风险？",
+    "stem": "Java 数据类用 settled 表示订单是否已结算，同时定义了 isSettled() 和 getSettled()。框架需要自动读取这个属性。按课件，评审应指出什么问题？",
     "options": [
       "一定始终以 isSettled() 的结果为准",
       "Java 编译一定失败",
@@ -1590,7 +1590,7 @@
     "topic": "Java · OOP 规约",
     "level": "综合",
     "type": "single",
-    "stem": "类中有两种可见性的同名重载，也有独立的 getter/setter。两条排序建议同时出现时怎么做？",
+    "stem": "同一个类里有两个同名方法，参数列表不同，一个是 public，一个是 private。此外还有 getter 和 setter。按课件，先遵循哪条排列规则？",
     "options": [
       "先按参数个数全局排序",
       "任何同名重载都必须先按可见性拆开",
@@ -1619,7 +1619,7 @@
     "topic": "Java · OOP 规约",
     "level": "基础",
     "type": "single",
-    "stem": "setAmount 的形参是 amount，成员也叫 amount。规范推荐哪个方法体？",
+    "stem": "订单类有一个 amount 字段，setAmount 方法的参数也叫 amount。按课件，方法里怎样把传入的值保存到字段？",
     "options": [
       "this.amount = amount;",
       "amount = amount;",
@@ -1643,7 +1643,7 @@
     "topic": "Java · OOP 规约",
     "level": "进阶",
     "type": "single",
-    "stem": "循环逐项拼接同一个长字符串，哪种写法适合这段代码？",
+    "stem": "导出程序要把每一条订单记录追加到同一段文本中，循环结束后得到完整字符串。按课件，哪种写法能减少循环中的临时对象？",
     "options": [
       "循环内每次把字符串用 + 赋回原变量",
       "循环内每次重新初始化 StringBuilder",
@@ -1667,7 +1667,7 @@
     "topic": "Java · OOP 规约",
     "level": "综合",
     "type": "multiple",
-    "stem": "final 能在以下哪些场景提供对应约束？",
+    "stem": "评审 Java 代码时看到 final 分别用在类、方法和变量上。它能提供哪些约束？",
     "options": [
       "禁止类被继承",
       "保证 final List 的内容不可加入元素",
@@ -1717,7 +1717,7 @@
     "topic": "Java · OOP 规约",
     "level": "综合",
     "type": "multiple",
-    "stem": "下面哪些访问范围安排符合课件的从严原则？",
+    "stem": "开发者发现一个工具类和几个业务类把过多成员设成了 public。按课件，哪些调整符合「按实际需要开放访问权限」的原则？",
     "options": [
       "仅本类调用的方法设 private",
       "与子类共享的非静态成员按课件设 protected",
@@ -1743,7 +1743,7 @@
     "topic": "Java · OOP 规约",
     "level": "综合",
     "type": "multiple",
-    "stem": "金额 BigDecimal(\"0.10\") 与 BigDecimal(\"0.1\") 按业务视为同一个值。哪些做法可以按数值去重？",
+    "stem": "订单系统收到的金额有 \"0.10\" 和 \"0.1\"，都已用 BigDecimal 表示。业务要求它们只算一笔。哪些做法能按数值去重？",
     "options": [
       "使用自然排序的 TreeSet 保存金额",
       "直接用原值作为 HashMap 键",
@@ -1773,7 +1773,7 @@
     "topic": "Java · 日期时间",
     "level": "综合",
     "type": "single",
-    "stem": "对账文件在跨年周生成，名字使用 YYYY-MM-dd 后可能提前显示下一年。改成哪个模式？",
+    "stem": "对账文件用日期命名。系统用 YYYY-MM-dd 格式化日期时，年底某天生成的文件名却出现了下一年。哪个格式能按当天实际所在的年份生成文件名？",
     "options": [
       "YYYY-mm-DD",
       "YYYY-MM-dd",
@@ -1797,7 +1797,7 @@
     "topic": "Java · 日期时间",
     "level": "综合",
     "type": "multiple",
-    "stem": "年度对账任务涉及跨年周、闰年和旧 Calendar 接口。哪些措施能规避相应边界问题？",
+    "stem": "年度对账任务要处理月底和跨年日期，按实际天数汇总整年数据，还要给旧 Calendar 接口传入一月。哪些做法符合规范？",
     "options": [
       "使用 yyyy-MM-dd HH:mm:ss 输出日历年和 24 小时制",
       "用 YYYY-MM-dd 作为唯一自然年日期键",
@@ -1862,7 +1862,7 @@
     "topic": "Java · 日期时间",
     "level": "综合",
     "type": "multiple",
-    "stem": "分别取当前毫秒时间戳和测量代码经过的高精度时间，哪些 API 用法合适？",
+    "stem": "日志要记录程序当前的毫秒时间戳，还要测一段代码运行了多久。哪些 API 用法适合这两个需求？",
     "options": [
       "用 System.currentTimeMillis() 取当前毫秒数",
       "用单次 System.nanoTime() 取 Unix 纳秒时间戳",
@@ -1892,7 +1892,7 @@
     "topic": "Java · 日期时间",
     "level": "综合",
     "type": "single",
-    "stem": "代码试图对 java.sql.Date 调用 getHours()，对 java.sql.Time 调用 getYear()。按教材，这两个调用各有什么问题？",
+    "stem": "程序对 java.sql.Date 对象调用 getHours() 取小时，又对 java.sql.Time 对象调用 getYear() 取年份。这两个调用会怎样？",
     "options": [
       "都正常返回 0",
       "都尝试访问类本身不保存的部分，会抛异常",
@@ -1921,7 +1921,7 @@
     "topic": "Java · 日期时间",
     "level": "综合",
     "type": "multiple",
-    "stem": "处理年报容量和会员一年有效期，哪些做法符合课件？",
+    "stem": "系统要按实际年份分配年报的每日记录空间，还要为会员计算注册一年后的到期日。哪些措施能处理闰年，包括 2 月 29 日注册的情况？",
     "options": [
       "一年永远按 365 天做偏移",
       "按指定年的 lengthOfYear() 分配按日数组",
@@ -1952,7 +1952,7 @@
     "topic": "Java · 日期时间",
     "level": "进阶",
     "type": "single",
-    "stem": "Calendar.set 的月份实参传入整数 1，本意为一月。如何改写？",
+    "stem": "程序用 Calendar.set 设置日期，开发者在月份参数中写了 1，以为表示一月。按课件，怎样写才能明确表示一月？",
     "options": [
       "改成数字 12",
       "改成 Calendar.FEBRUARY",
@@ -1976,7 +1976,7 @@
     "topic": "Java · 集合处理",
     "level": "综合",
     "type": "multiple",
-    "stem": "将自定义 OrderKey 放入 HashSet 或作为 HashMap 的键。两实例的订单号相同并且 equals 返回 true。还要满足什么？",
+    "stem": "订单号相同的两个 OrderKey 对象调用 equals() 会得到 true。程序要用这种对象做 HashMap 的键。以下哪些做法能让按订单号比较的规则在哈希集合中正常工作？",
     "options": [
       "只覆写 equals，保留 Object 的 hashCode",
       "用同一组判等字段计算 hashCode",
@@ -1987,7 +1987,7 @@
       1,
       2
     ],
-    "explanation": "覆写 equals 也必须覆写 hashCode。相等对象的哈希码必须相同，哈希集合才可按业务相等处理。",
+    "explanation": "按订单号判断两个对象相等时，用同一份订单号信息计算 hashCode，能够使它们得到相同哈希码。不同订单号仍可能有相同哈希码，最终由 equals 区分。",
     "sources": [
       {
         "file": "java",
@@ -2025,7 +2025,7 @@
     "topic": "Java · 集合处理",
     "level": "综合",
     "type": "single",
-    "stem": "顺序流有三个相同的 key，映射值依次是 12.10、12.19、6.28。toMap 采用 (oldValue, newValue) -> newValue，最终该 key 的值是什么？",
+    "stem": "程序按输入顺序把三条记录放进同一个 Map。三条记录的键相同，值依次是 12.10、12.19 和 6.28。Collectors.toMap 遇到重复键时用 (oldValue, newValue) -> newValue 选保留值。最终 Map 中这个键对应什么值？",
     "options": [
       "12.10",
       "12.19",
@@ -2059,7 +2059,7 @@
     "topic": "Java · 集合处理",
     "level": "进阶",
     "type": "single",
-    "stem": "未提供合并函数的 Collectors.toMap 处理重复键时，课件提示会抛什么异常？",
+    "stem": "程序用 Collectors.toMap 把员工列表转成 Map，按部门编号作键。两名员工属于同一个部门，代码没有指定重复键如何合并。运行时会抛什么异常？",
     "options": [
       "ClassCastException",
       "IllegalStateException",
@@ -2088,7 +2088,7 @@
     "topic": "Java · 集合处理",
     "level": "综合",
     "type": "single",
-    "stem": "两条记录的 key 不重复，但一条 value 是 null；Collectors.toMap 已传入 (old, next) -> next。会怎样？",
+    "stem": "程序要用 Collectors.toMap 建立「订单号 → 运费」的 Map。两个订单号不同，但其中一笔运费为 null。代码已指定重复键时保留新值。收集结果时会怎样？",
     "options": [
       "总会保留该键以及 null 值",
       "重复键时才可能抛异常，因此这里正常",
@@ -2122,12 +2122,12 @@
     "topic": "Java · 集合处理",
     "level": "综合",
     "type": "multiple",
-    "stem": "ArrayList 调用 subList 得到片段，要独立编辑并避免影响原列表，哪些做法有效？",
+    "stem": "程序从 ArrayList 中取第 2、3 个元素形成新列表。之后要在新列表里增删元素，并让原列表保留原来的元素和顺序。哪些办法能做到？",
     "options": [
       "new ArrayList<>(source.subList(1, 3))",
       "(ArrayList<Integer>) source.subList(1, 3)",
-      "按范围筛出元素后 collect 到新列表",
-      "把变量声明成 List 就能自动解除底层共享"
+      "按范围筛出元素，再收集到新的 ArrayList",
+      "把 source.subList(1, 3) 直接赋给 List<Integer> 变量"
     ],
     "answer": [
       0,
@@ -2152,7 +2152,7 @@
     "topic": "Java · 集合处理",
     "level": "综合",
     "type": "single",
-    "stem": "传入 List 可能由 subList、emptyList 或 Arrays.asList 产生。函数必须能执行 add，且不能改到调用方列表结构。哪种实现符合要求？",
+    "stem": "一个方法从调用方收到 List，可能来自 subList、Collections.emptyList() 或 Arrays.asList()。方法要追加一条记录，且调用方持有的列表结构不能被改动。该怎么做？",
     "options": [
       "直接对输入调用 add",
       "把输入强转 ArrayList 后 add",
@@ -2191,7 +2191,7 @@
     "topic": "Java · 集合处理",
     "level": "进阶",
     "type": "single",
-    "stem": "希望给已有 Map 添加一个新键值对，应该用哪个入口？",
+    "stem": "有一个可修改的 Map，已知新记录的键 key 和值 value。哪行代码可以添加这条键值对？",
     "options": [
       "map.keySet().add(key)",
       "map.put(key, value)",
@@ -2266,7 +2266,7 @@
     "topic": "Java · 集合处理",
     "level": "综合",
     "type": "single",
-    "stem": "List<Integer> part = source.subList(1, 3); 随后 source.add(42)，接着对 part 进行遍历。哪种风险与课件一致？",
+    "stem": "source 是一个 ArrayList。程序先用 source.subList(1, 3) 得到片段 part，再往原列表 source 添加 42，最后遍历 part。遍历时可能出现什么问题？",
     "options": [
       "子列表一定自动扩展到包含 42",
       "继续遍历子列表可能抛 ConcurrentModificationException",
@@ -2319,12 +2319,12 @@
     "topic": "Java · 集合处理",
     "level": "基础",
     "type": "single",
-    "stem": "调用 target.addAll(incoming) 前，若 incoming 有可能为空引用，应怎样处理？",
+    "stem": "程序要把查询结果 incoming 追加到现有列表，代码准备调用 target.addAll(incoming)。接口约定「无结果」有时用 null 表示。调用前应该做什么检查？",
     "options": [
-      "判定 incoming 是否为 null",
-      "只判定 incoming.size() 是否为 0",
-      "把 incoming 强转为 List 即可",
-      "对 target 调用 toArray 可解决"
+      "先检查 incoming 是否为 null",
+      "只检查 incoming.size() 是否为 0",
+      "先检查 target 是否为空列表，再直接追加 incoming",
+      "把 incoming 转成 ArrayList，再直接传给 addAll"
     ],
     "answer": [
       0
@@ -2379,12 +2379,12 @@
     "topic": "Java · 集合处理",
     "level": "综合",
     "type": "multiple",
-    "stem": "复制一批 Integer 并允许目标是 List<Number>。哪些通配符放法符合 PECS？",
+    "stem": "你要写一个方法，把源列表里的 Integer 逐个读出来，加入目标列表。目标可能是 List<Integer> 或 List<Number>。源和目标分别可用哪种泛型写法？",
     "options": [
-      "源使用 List<? super Integer> 才能按 Integer 取值",
-      "源使用 List<? extends Integer>",
-      "目标使用 List<? extends Integer> 才能加入 Integer",
-      "目标使用 List<? super Integer>"
+      "源用 List<? super Integer>，按 Integer 取值",
+      "源用 List<? extends Integer>，按 Integer 取值",
+      "目标用 List<? extends Integer>，写入 Integer",
+      "目标用 List<? super Integer>，写入 Integer"
     ],
     "answer": [
       1,
@@ -2404,17 +2404,17 @@
     "topic": "Java · 集合处理",
     "level": "综合",
     "type": "single",
-    "stem": "老接口返回原始类型 List，历史数据可能混有 Object 和 String。哪种迁移方式能避免盲目取元素导致转换异常？",
+    "stem": "旧接口只声明返回 List，没有注明元素类型。实际返回的数据可能是 [\"上海\", new Object(), \"北京\"]。新代码需要得到一个只装字符串的 List<String>。应该怎么处理，才不会把普通对象当成字符串时抛异常？",
     "options": [
-      "直接赋给 List<String>，编译器会检查所有运行时元素",
-      "把列表转成 ArrayList<String>，元素类型便会随之改变",
-      "按 Object 遍历并检查类型，再收集符合约定的值",
-      "只检查列表非空，随后按 String 读取"
+      "把旧列表直接赋给 List<String>，然后逐项读取",
+      "把列表整体强转成 ArrayList<String>，然后逐项读取",
+      "把每项先当 Object 读取，确认它是 String 后再加入新列表",
+      "先检查旧列表有元素，再把每项当 String 读取"
     ],
     "answer": [
       2
     ],
-    "explanation": "原始集合赋给带泛型的引用不会自动检查已存元素。先按 Object 遍历，用 instanceof 识别所需类型，再构造目标泛型列表。",
+    "explanation": "List<String> 的写法不会回头改变或检查旧列表里已有的元素。逐项按 Object 读，再用 instanceof String 检查，只有确认是字符串才加入新列表。",
     "sources": [
       {
         "file": "java",
@@ -2428,17 +2428,17 @@
     "topic": "Java · 集合处理",
     "level": "综合",
     "type": "single",
-    "stem": "单线程遍历 ArrayList 并删除所有匹配项，哪种方法符合课件并使用正确删除入口？",
+    "stem": "一个线程要遍历 ArrayList，删除所有状态为「已取消」的订单。希望一边遍历、一边安全地删掉当前元素。按课件应该怎么写？",
     "options": [
-      "增强 for 中调用原列表 remove",
-      "显式使用 Iterator，在 next 后按条件调用 iterator.remove()",
-      "在增强 for 中调用 list.add 保存删除标记",
-      "先把列表改为 final，再在增强 for 中直接删除"
+      "在增强 for 循环里，对原列表调用 remove",
+      "使用 Iterator，在 next() 取到当前元素后，符合条件就调用同一个迭代器的 remove()",
+      "改用 List.forEach，在回调里对原列表调用 remove",
+      "用下标从头遍历，删除时仍照常向后移动下标"
     ],
     "answer": [
       1
     ],
-    "explanation": "增强 for 通常通过迭代器遍历，直接在循环里增删可能破坏迭代状态。获得 Iterator 后，用 next 读取并用同一迭代器的 remove 删除当前元素。",
+    "explanation": "Iterator.remove() 删除的是这个迭代器刚刚通过 next() 返回的元素。在遍历回调里直接改原列表，可能使迭代失效；按下标递增时删除元素也可能跳过紧邻的下一项。",
     "sources": [
       {
         "file": "java",
@@ -2452,7 +2452,7 @@
     "topic": "Java · 集合处理",
     "level": "综合",
     "type": "multiple",
-    "stem": "比较器将所有同分元素任意判为 -1，且存在循环胜负。依据课件，正确比较器应满足哪些契约？",
+    "stem": "一个排序器用来比较学生成绩。有些学生同分。为了让排序结果可靠，以下哪些是课件要求比较器满足的规则？",
     "options": [
       "compare(x,y) 与 compare(y,x) 的符号相反",
       "所有等值输入都固定返回 -1",
@@ -2478,7 +2478,7 @@
     "topic": "Java · 集合处理",
     "level": "综合",
     "type": "single",
-    "stem": "Comparator 的实现是 return a.id > b.id ? 1 : -1;。如果两个 id 相同，哪个修改直接解决契约漏洞？",
+    "stem": "订单按 int 类型的 id 从小到大排序，比较方法写成 return a.id > b.id ? 1 : -1;。它遇到相同 ID 时也返回 -1。哪种改法能正确处理相等，并安全比较整个 int 范围？",
     "options": [
       "把 -1 改成 1",
       "return a.id - b.id;，无需考虑 int 溢出",
@@ -2502,7 +2502,7 @@
     "topic": "Java · 集合处理",
     "level": "基础",
     "type": "single",
-    "stem": "哪条集合声明正确使用 JDK 7 菱形语法，由编译器推断构造器的泛型参数？",
+    "stem": "在 JDK 7 中，新建一个键和值都为 String 的 HashMap。哪一行使用了课件推荐的菱形语法 <>，由编译器推断右侧的泛型类型？",
     "options": [
       "Map<String, String> m = new HashMap();",
       "Map<String, String> m = new HashMap<String, String>();",
@@ -2526,7 +2526,7 @@
     "topic": "Java · 集合处理",
     "level": "进阶",
     "type": "single",
-    "stem": "按课件的估算式，预计放 600 个不同键，使用默认负载因子，HashMap 构造器容量参数估多少？",
+    "stem": "程序预计用 HashMap 保存 600 个不同的订单号。负载因子使用默认值 0.75。按课件的估算式，创建 HashMap 时传入的初始容量参数应为多少？",
     "options": [
       "450",
       "600",
@@ -2550,7 +2550,7 @@
     "topic": "Java · 集合处理",
     "level": "基础",
     "type": "single",
-    "stem": "暂时不知道 HashMap 的预计元素个数，课件给出的默认容量值是多少？",
+    "stem": "要创建一个 HashMap，目前还无法估计会放多少条数据。按课件建议，可明确传入的默认初始容量是多少？",
     "options": [
       "8",
       "16",

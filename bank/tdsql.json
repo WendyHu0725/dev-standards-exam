@@ -1,0 +1,1676 @@
+[
+  {
+    "id": "TDSQL001",
+    "topic": "库设计",
+    "level": "基础",
+    "type": "multiple",
+    "stem": "TDSQL 按库设计规范应采用哪组基础设置？",
+    "options": [
+      "默认引擎 MyISAM",
+      "默认引擎 InnoDB",
+      "InnoDB 按规范使用 Read Uncommitted",
+      "InnoDB 按规范使用 Read Committed"
+    ],
+    "answer": [
+      1,
+      3
+    ],
+    "explanation": "默认存储引擎使用 InnoDB，禁止 MyISAM。事务隔离级别使用 Read Committed。",
+    "sources": [
+      {
+        "file": "tdsql",
+        "section": "1.1 库设计规范"
+      }
+    ]
+  },
+  {
+    "id": "TDSQL002",
+    "topic": "字符集与排序规则",
+    "level": "进阶",
+    "type": "multiple",
+    "stem": "新建 TDSQL 数据库时哪些字符集和校对设置符合规范？",
+    "options": [
+      "建库显式指定字符集，建议统一为 utf8mb4",
+      "允许用 utf8mb4_general_ci 以自动忽略字母大小写",
+      "采用 utf8mb4_bin",
+      "仅建库时省略字符集，精确到列级才配置"
+    ],
+    "answer": [
+      0,
+      2
+    ],
+    "explanation": "库设计要求显式指定字符集，建议 utf8mb4。校对规则应使用区分大小写的 utf8mb4_bin。",
+    "sources": [
+      {
+        "file": "tdsql",
+        "section": "1.1 库设计规范"
+      }
+    ]
+  },
+  {
+    "id": "TDSQL003",
+    "topic": "容量规划",
+    "level": "综合",
+    "type": "multiple",
+    "stem": "考察一张交易用表和新区的容量上限，哪些描述符合 TDSQL 规范？",
+    "options": [
+      "集中式的单张交易表及分布式单分片内的单张交易表，都不能超过 2000 万行",
+      "分布式整个实例的交易总行数不能超过 2000 万",
+      "在线单分片建议不超过 2 T，历史单分片建议不超过 1 T",
+      "在线单库或单分片建议上限 1 T，历史单分片建议上限 2 T"
+    ],
+    "answer": [
+      0,
+      3
+    ],
+    "explanation": "2000 万行限制的单位是单表或单分片内单表，容量规划另以单库或单分片为口径。",
+    "sources": [
+      {
+        "file": "tdsql",
+        "section": "1.1 库设计规范"
+      }
+    ]
+  },
+  {
+    "id": "TDSQL004",
+    "topic": "主从与事务",
+    "level": "进阶",
+    "type": "multiple",
+    "stem": "一个 TDSQL 分布式实例做跨 IDC 部署。哪些策略符合库规范？",
+    "options": [
+      "跨 IDC 强同步",
+      "同 IDC 异步",
+      "默认打开一致性读 MC，即使没有业务需要",
+      "建议开启分布式事务"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "材料要求跨 IDC 强同步、同 IDC 异步，建议分布式实例开分布式事务。MC 组件非必要不开启。",
+    "sources": [
+      {
+        "file": "tdsql",
+        "section": "1.1 库设计规范"
+      }
+    ]
+  },
+  {
+    "id": "TDSQL005",
+    "topic": "库设计",
+    "level": "基础",
+    "type": "single",
+    "stem": "TDSQL 库规范中，innodb_page_size 的推荐值是哪一项？",
+    "options": [
+      "8192",
+      "32768",
+      "16384",
+      "65536"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "库设计给出的 innodb_page_size 推荐值是 16384。",
+    "sources": [
+      {
+        "file": "tdsql",
+        "section": "1.1 库设计规范"
+      }
+    ]
+  },
+  {
+    "id": "TDSQL006",
+    "topic": "跨分片设计",
+    "level": "综合",
+    "type": "multiple",
+    "stem": "交易订单与业务模型放在不同数据库实例，订单号还要保证全局唯一。哪些措施符合规范的设计思路？",
+    "options": [
+      "直接跨库 JOIN 并假设数据会落在同一实例",
+      "让需关联的数据落在同一实例，当前无法满足时由应用多次查询",
+      "在应用层设计全局唯一机制",
+      "依赖任意本地普通索引保证全局唯一"
+    ],
+    "answer": [
+      1,
+      2
+    ],
+    "explanation": "跨实例关联按材料需由应用分次查询。分布式全局唯一性需要业务设计保证，例如不能让带分片键的局部联合唯一约束替代业务全局唯一。",
+    "sources": [
+      {
+        "file": "tdsql",
+        "section": "1.1 库设计规范"
+      },
+      {
+        "file": "tdsql",
+        "section": "1.3 分片设计规范"
+      }
+    ]
+  },
+  {
+    "id": "TDSQL007",
+    "topic": "表类型选择",
+    "level": "综合",
+    "type": "single",
+    "stem": "分布式实例中，一张会增长到 12 万行的应用表拟按普通单表创建。主要问题是什么？",
+    "options": [
+      "超过 10 万行应建广播表",
+      "超过 10 万行应分片，普通单表只在第一个 set，易产生倾斜",
+      "表永远均匀分布在所有 set，没问题",
+      "单表数据越多越适合放第一个 set"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "分布式实例应用单表超过 10 万行必须分片。普通单表未分片时在第一个 set，容易造成性能瓶颈。",
+    "sources": [
+      {
+        "file": "tdsql",
+        "section": "1.2 表设计规范"
+      }
+    ]
+  },
+  {
+    "id": "TDSQL008",
+    "topic": "表类型选择",
+    "level": "综合",
+    "type": "multiple",
+    "stem": "需要分别存放经常参与分片表关联的低频变更小字典、频繁改动的小表，以及高写入流水。哪些说法成立？",
+    "options": [
+      "小字典可以评估广播表",
+      "所有小表都应该广播，包括频繁改动的小表",
+      "高写入流水推荐广播表且不分片",
+      "业务流水和日志可评估分片及二级分区"
+    ],
+    "answer": [
+      0,
+      3
+    ],
+    "explanation": "广播表适合数据少、常被分片表关联且不频繁变更的对象。普通单表则用于较小且关联少的对象，流水和日志通常按分片表设计。",
+    "sources": [
+      {
+        "file": "tdsql",
+        "section": "1.2 表设计规范"
+      }
+    ]
+  },
+  {
+    "id": "TDSQL009",
+    "topic": "广播表",
+    "level": "综合",
+    "type": "multiple",
+    "stem": "一张广播表使用默认 CURRENT_TIMESTAMP，并用 NOW() 写入更新时间。按规范哪些判断成立？",
+    "options": [
+      "建表不应定义依赖实时函数的默认值",
+      "不同节点获得的时间必然完全一致",
+      "插入或更新时也应避免实时函数",
+      "可由应用统一生成时间值再写入"
+    ],
+    "answer": [
+      0,
+      2,
+      3
+    ],
+    "explanation": "广播表复制到多个节点，实时函数可能分别求值并导致不同节点数据不一致。可由应用为一次业务操作提供确定的时间值。",
+    "sources": [
+      {
+        "file": "tdsql",
+        "section": "1.2 表设计规范"
+      }
+    ]
+  },
+  {
+    "id": "TDSQL010",
+    "topic": "建表规则",
+    "level": "进阶",
+    "type": "multiple",
+    "stem": "分布式 TDSQL 应用创建普通业务表，哪些安排符合规范？",
+    "options": [
+      "表继承实例字符集，不作显式声明",
+      "在建表语句中显式指定 DEFAULT CHARSET=utf8mb4",
+      "采用 CREATE TEMPORARY TABLE 代替已有正式表",
+      "为高写入量表评估应用生成的分布式唯一主键"
+    ],
+    "answer": [
+      1,
+      3
+    ],
+    "explanation": "规范要求显式设表字符集，禁止 CREATE TEMPORARY TABLE。高写入表不得用自增列作主键，推荐应用以分布式算法生成主键降低热点。",
+    "sources": [
+      {
+        "file": "tdsql",
+        "section": "1.2 表设计规范"
+      }
+    ]
+  },
+  {
+    "id": "TDSQL011",
+    "topic": "参数表高可用",
+    "level": "综合",
+    "type": "single",
+    "stem": "分布式实例中的参数表对读取一致性有要求，仍需设计只读访问。材料推荐怎样起步？",
+    "options": [
+      "无条件走多分片读写分离，保证强一致",
+      "优先评估单表模式，用只读账户实现读写分离并关注一致性",
+      "将参数表设计成大规模日志表",
+      "让所有参数表变更直接透传到某个 set"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "参数表高可用建议用只读账户实现读写分离，分布式实例建议采用单表模式。材料提醒多分片下的读写分离无法保证读一致性。",
+    "sources": [
+      {
+        "file": "tdsql",
+        "section": "1.2 表设计规范"
+      }
+    ]
+  },
+  {
+    "id": "TDSQL012",
+    "topic": "表类型选择",
+    "level": "综合",
+    "type": "multiple",
+    "stem": "为大交易流水表和日志表设计主键、拆分及归档。哪些符合材料表格列出的设计方向？",
+    "options": [
+      "流水及日志可由应用用分布式算法生成唯一主键",
+      "业务流水和业务模型关联时仍必须选完全不同的分片键",
+      "日志可采用自动分库分表并使用二级分区",
+      "对流水、日志设计二级分区时可结合日期类型"
+    ],
+    "answer": [
+      0,
+      2,
+      3
+    ],
+    "explanation": "材料对高写入流水和日志给出分布式主键设计方向。流水需要与业务模型关联时，可统一分片键，二级分区推荐使用日期类型。",
+    "sources": [
+      {
+        "file": "tdsql",
+        "section": "1.2 表设计规范"
+      },
+      {
+        "file": "tdsql",
+        "section": "1.3 分片设计规范"
+      }
+    ]
+  },
+  {
+    "id": "TDSQL013",
+    "topic": "表类型选择",
+    "level": "进阶",
+    "type": "single",
+    "stem": "材料的“表类型建议”表中，哪组配对正确？",
+    "options": [
+      "业务模型表只允许单表，日志只允许广播表",
+      "业务模型表可用分片表或广播表，参数表可用单表或广播表",
+      "交易流水表只允许普通单表，参数表只允许分片表",
+      "日志表与业务流水均只能用广播表"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "表类型建议把业务模型表选项列为分片表或广播表，把参数表列为单表或广播表。业务流水与日志可评估分片及二级分区。",
+    "sources": [
+      {
+        "file": "tdsql",
+        "section": "1.2 表设计规范"
+      }
+    ]
+  },
+  {
+    "id": "TDSQL014",
+    "topic": "分片键评审",
+    "level": "综合",
+    "type": "multiple",
+    "stem": "以下哪些问题应进入分片键评审？",
+    "options": [
+      "数据能否均匀分配到不同 set",
+      "字段几乎从不出现在 DML 条件中是理想选择",
+      "字段是否常用于查询和联接",
+      "原有主键或唯一约束受影响后由谁保障唯一性"
+    ],
+    "answer": [
+      0,
+      2,
+      3
+    ],
+    "explanation": "评审要看分布、查询和关联度、字段属性、唯一性、拆分方式。分片方案投产后固化，前置评审很重要。",
+    "sources": [
+      {
+        "file": "tdsql",
+        "section": "1.3 分片设计规范"
+      }
+    ]
+  },
+  {
+    "id": "TDSQL015",
+    "topic": "分片键类型",
+    "level": "进阶",
+    "type": "multiple",
+    "stem": "下列字段候选中，哪些符合材料对分片键类型和值的限制？",
+    "options": [
+      "BIGINT 类型的客户号",
+      "TIMESTAMP 类型的创建时间",
+      "VARCHAR(128) 且仅用小写英文字母、数字的账号",
+      "VARCHAR(512) 且含中文的昵称"
+    ],
+    "answer": [
+      0,
+      2
+    ],
+    "explanation": "分片键类型可选 int、bigint、smallint、char、varchar。字符分片键避免中文及大小写不一致，长度也要满足材料上限。",
+    "sources": [
+      {
+        "file": "tdsql",
+        "section": "1.3 分片设计规范"
+      }
+    ]
+  },
+  {
+    "id": "TDSQL016",
+    "topic": "分片键类型",
+    "level": "进阶",
+    "type": "boolean",
+    "stem": "材料规定把含中文的客户简称用作分片键。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "材料禁止分片键值为中文。Proxy 不转换字符集，不同字符集可能造成不一致路由。",
+    "sources": [
+      {
+        "file": "tdsql",
+        "section": "1.3 分片设计规范"
+      }
+    ]
+  },
+  {
+    "id": "TDSQL017",
+    "topic": "唯一性约束",
+    "level": "综合",
+    "type": "single",
+    "stem": "订单按 customer_id 分片，唯一索引改为 (customer_id, order_no)。这能直接推出什么？",
+    "options": [
+      "order_no 作为单列在整个业务范围内必然唯一",
+      "相同 customer_id 允许重复相同 order_no",
+      "该索引约束组合值，order_no 的全局唯一需要另行设计",
+      "分片键可从所有唯一索引中去掉"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "材料要求分片键进入主键和所有唯一索引。联合唯一约束只能约束组合值，跨分片唯一仍要由应用或另一个数据模型保证。",
+    "sources": [
+      {
+        "file": "tdsql",
+        "section": "1.3 分片设计规范"
+      }
+    ]
+  },
+  {
+    "id": "TDSQL018",
+    "topic": "分片与联接",
+    "level": "综合",
+    "type": "multiple",
+    "stem": "客户表、客户联系表及其查询都以 customer_id 为主。同一业务频繁关联这些表。哪些选择符合规范？",
+    "options": [
+      "各表故意选不同键，以保证联接在所有 set 上并行",
+      "相关表沿用统一的 customer_id 分片维度",
+      "将 customer_id 设计成可随时被更新的路由键",
+      "评估统一分片键是否平均分布数据，并检查新组合主键是否改变原业务唯一性"
+    ],
+    "answer": [
+      1,
+      3
+    ],
+    "explanation": "统一键有助于让关联数据同 set 落地。分片键应稳定、常被语句使用并使数据尽量均匀。原主键唯一性的变化也必须纳入评审。",
+    "sources": [
+      {
+        "file": "tdsql",
+        "section": "1.3 分片设计规范"
+      }
+    ]
+  },
+  {
+    "id": "TDSQL019",
+    "topic": "拆分方式",
+    "level": "进阶",
+    "type": "multiple",
+    "stem": "按 TDSQL 分片规范，哪些关于拆分方式的说法正确？",
+    "options": [
+      "一级分库尽量采用 Hash",
+      "使用 Range 或 List 时，要尽可能均匀分布数据",
+      "上线后可以随意修改分片设计",
+      "建议分片数和 set 数保持一致"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "一级尽量用 Hash，Range 和 List 的使用要验证数据均衡。分片配置一旦固化，不应把上线后随时调整作为设计前提。",
+    "sources": [
+      {
+        "file": "tdsql",
+        "section": "1.3 分片设计规范"
+      }
+    ]
+  },
+  {
+    "id": "TDSQL020",
+    "topic": "分片设计",
+    "level": "综合",
+    "type": "single",
+    "stem": "一个实例已指定分片数，新增两张分片表时团队打算分别选择完全不同的分片数。按材料怎样理解？",
+    "options": [
+      "所有表都可各设一个任意分片数",
+      "同实例设定的分片数对分片表固定，单表或复制表不受这套规则约束",
+      "只有日志表受实例分片数约束",
+      "分片数固定指每个实例都只能有一个分片"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "材料写明实例分片数设定后对该实例各表固定，单表和复制表除外。",
+    "sources": [
+      {
+        "file": "tdsql",
+        "section": "1.3 分片设计规范"
+      }
+    ]
+  },
+  {
+    "id": "TDSQL021",
+    "topic": "二级分区",
+    "level": "综合",
+    "type": "multiple",
+    "stem": "日志表已按客户号一级分片，数据按月归档，且结构长期稳定。哪些是有依据的二级分区决策？",
+    "options": [
+      "可用日期维度做二级分区",
+      "选择合理粒度避免过多子表",
+      "所有查询都应省略日期范围",
+      "JOIN 查询条件带上一级和二级分区的键值"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "二级分区适合长期无 DDL 且需定期清理的日志流水。规范建议粒度适当，并用两个分区键定位 JOIN 数据。",
+    "sources": [
+      {
+        "file": "tdsql",
+        "section": "1.4 分区设计规范"
+      }
+    ]
+  },
+  {
+    "id": "TDSQL022",
+    "topic": "列设计",
+    "level": "进阶",
+    "type": "multiple",
+    "stem": "TDSQL 表的列设计评审，哪些选择符合材料？",
+    "options": [
+      "使列级字符集、校对规则与表一致",
+      "统一选用 TIMESTAMP 以避免时区问题",
+      "依赖 TIMESTAMP 存任意年份，无需考虑范围",
+      "评估使用 DATETIME，避免 TIMESTAMP 的时区和 2038 年限制"
+    ],
+    "answer": [
+      0,
+      3
+    ],
+    "explanation": "列级字符集和校对规则应与表一致。材料建议使用 DATETIME，应对 TIMESTAMP 时区影响及时间范围限制。",
+    "sources": [
+      {
+        "file": "tdsql",
+        "section": "1.5 列设计规范"
+      }
+    ]
+  },
+  {
+    "id": "TDSQL023",
+    "topic": "自增列",
+    "level": "综合",
+    "type": "multiple",
+    "stem": "两个计算节点并发导入，展示要求按真实创建先后排序。哪些方案符合规范？",
+    "options": [
+      "按自增值全局排序就一定正确",
+      "用创建时间等业务明确的顺序字段排序",
+      "允许自增值出现空洞和跳跃",
+      "依赖所有节点的自动分配值连续"
+    ],
+    "answer": [
+      1,
+      2
+    ],
+    "explanation": "材料指出自增不能保证多计算节点下的自增顺序，也不保证分配值连续。插入顺序建议依据创建时间。",
+    "sources": [
+      {
+        "file": "tdsql",
+        "section": "1.5 列设计规范"
+      }
+    ]
+  },
+  {
+    "id": "TDSQL024",
+    "topic": "索引设计",
+    "level": "进阶",
+    "type": "single",
+    "stem": "一个 TDSQL 索引键含长 VARCHAR，预计单条索引记录 2.5 KB。材料建议什么？",
+    "options": [
+      "按每条不超过 2 KB 的目标重审索引，必要时用前缀索引",
+      "只要平均不超过 8 KB 就无需修改",
+      "将所有字符列改成全文索引",
+      "默认引擎是 InnoDB，索引长度没有限制"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "TDSQL 补充规范建议单个索引的每条记录不超过 2 KB，索引列太长时用 prefix 前缀索引。",
+    "sources": [
+      {
+        "file": "tdsql",
+        "section": "1.6 索引设计规范"
+      }
+    ]
+  },
+  {
+    "id": "TDSQL025",
+    "topic": "JDBC 连接",
+    "level": "进阶",
+    "type": "multiple",
+    "stem": "按 TDSQL 分布式应用的 JDBC 连接规范，哪些做法符合要求或推荐？",
+    "options": [
+      "设置 connectTimeout",
+      "开启 useLocalSessionState",
+      "完全依赖所有 JDBC 默认值，不用评估连接池配置",
+      "可优先使用 TDSQL 提供的 JDBC 驱动"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "连接超时和开启 useLocalSessionState 属于强制项。TDSQL JDBC 驱动属于推荐，连接池详细配置应参考相应规范。",
+    "sources": [
+      {
+        "file": "tdsql",
+        "section": "2 数据库连接规范"
+      }
+    ]
+  },
+  {
+    "id": "TDSQL026",
+    "topic": "分片 SQL",
+    "level": "综合",
+    "type": "multiple",
+    "stem": "分布式 TDSQL 中有普通 SELECT、批量 SELECT、INSERT 和 GROUP BY。按规范，哪些说法正确？",
+    "options": [
+      "普通 SELECT 条件要包含分片键",
+      "INSERT 和 REPLACE 的列必须包含分片键",
+      "批量 SELECT 无条件要求与普通 SELECT 完全相同",
+      "排序、分组建议带上分片键以避免所有分片各自处理"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "SELECT 的分片键限制为批量场景预留了例外。INSERT、REPLACE 必须包含分片键。排序或分组省略分片键会导致所有分片参与排序或分组。",
+    "sources": [
+      {
+        "file": "tdsql",
+        "section": "3 SQL 开发规范"
+      }
+    ]
+  },
+  {
+    "id": "TDSQL027",
+    "topic": "结构变更",
+    "level": "进阶",
+    "type": "single",
+    "stem": "现有分片键是 VARCHAR(32)。只看 TDSQL 对 ALTER 分片键的约束，哪项允许？",
+    "options": [
+      "为分片键改名",
+      "把分片键从 VARCHAR 改为 INT",
+      "在允许范围内调大 VARCHAR 字段长度",
+      "把分片键从主键直接删掉"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "TDSQL 禁止 ALTER 分片键改名或改变类型，允许调大字段长度。字符键仍要考虑分片设计中的长度上限。",
+    "sources": [
+      {
+        "file": "tdsql",
+        "section": "3 SQL 开发规范"
+      }
+    ]
+  },
+  {
+    "id": "TDSQL028",
+    "topic": "语句限制",
+    "level": "进阶",
+    "type": "multiple",
+    "stem": "以下哪些属于 TDSQL SQL 开发规范的强制禁用操作？",
+    "options": [
+      "CREATE TABLE ... SELECT",
+      "SELECT ... INTO DUMPFILE",
+      "SELECT id FROM t WHERE shard_key = 'u1'",
+      "UPDATE t1,t2 形式的联表更新"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "材料禁止 CREATE TABLE ... SELECT，原因是会影响主从复制；也禁止 SELECT INTO OUTFILE、DUMPFILE、var_name 等形式和联表更新。",
+    "sources": [
+      {
+        "file": "tdsql",
+        "section": "3 SQL 开发规范"
+      }
+    ]
+  },
+  {
+    "id": "TDSQL029",
+    "topic": "语句限制",
+    "level": "进阶",
+    "type": "multiple",
+    "stem": "进行 TDSQL SQL 检查时，哪些项目属于强制禁用清单？",
+    "options": [
+      "FLUSH TABLE ... WITH READ LOCK",
+      "带分片键的主键等值 SELECT",
+      "DELAYED 或 LOW_PRIORITY",
+      "HANDLER 或 DO"
+    ],
+    "answer": [
+      0,
+      2,
+      3
+    ],
+    "explanation": "除带读锁的 FLUSH TABLE，材料还禁止 FLUSH TABLES 和 LOCK TABLE 等。DELAYED、LOW_PRIORITY、HANDLER、DO 另有强制禁用条款。",
+    "sources": [
+      {
+        "file": "tdsql",
+        "section": "3 SQL 开发规范"
+      }
+    ]
+  },
+  {
+    "id": "TDSQL030",
+    "topic": "语句限制",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "把 SET @c=1 与查询中的 @c 引用用于经常调用的 TDSQL 在线 SQL，是材料建议的常规写法。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "材料将 SQL 内部变量的引用和操作列为不建议做法。",
+    "sources": [
+      {
+        "file": "tdsql",
+        "section": "3 SQL 开发规范"
+      }
+    ]
+  },
+  {
+    "id": "TDSQL031",
+    "topic": "深分页",
+    "level": "综合",
+    "type": "single",
+    "stem": "查询 TDSQL 上的订单列表，偏移量已经大到百万级。哪项设计最符合材料给的优化方向？",
+    "options": [
+      "在外层先 SELECT * 再过滤偏移",
+      "先通过子查询或延迟关联取得待返回的键，再关联取展示列",
+      "任意扩大偏移量以减少网络往返",
+      "将 LIMIT 改为 ORDER BY 并返回所有历史数据"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "偏移分页通常处理 offset+N 行并丢弃前 offset 行。材料建议用子查询或延迟关联减少取完整记录的成本。",
+    "sources": [
+      {
+        "file": "tdsql",
+        "section": "3 SQL 开发规范"
+      }
+    ]
+  },
+  {
+    "id": "TDSQL032",
+    "topic": "Proxy 与 set",
+    "level": "综合",
+    "type": "multiple",
+    "stem": "开发同学要在分布式 TDSQL 执行正常写入，并单独做卸数。哪些判断符合材料？",
+    "options": [
+      "正常写入应跳过 Proxy，直连 DB 节点",
+      "正常数据库操作经 Proxy",
+      "可透传绕过 Proxy 对某个 set 执行 UPDATE",
+      "材料允许评估透传到某个 set 做卸数"
+    ],
+    "answer": [
+      1,
+      3
+    ],
+    "explanation": "常规 SQL 使用 Proxy，禁止直连数据库节点，也禁止借透传绕过 Proxy 执行 DDL 或写 DML。材料将卸数列为可考虑透传的场景。",
+    "sources": [
+      {
+        "file": "tdsql",
+        "section": "3 SQL 开发规范"
+      }
+    ]
+  },
+  {
+    "id": "TDSQL033",
+    "topic": "结构变更",
+    "level": "进阶",
+    "type": "single",
+    "stem": "准备把一列 ALTER 为 NOT NULL，查询发现历史行中有 NULL。材料要求怎样处理？",
+    "options": [
+      "先改列，失败后再找空值",
+      "关闭该列所有约束再一次性调整",
+      "对现有空值赋值后再执行 DDL",
+      "把所有历史行直接删除"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "先查是否存在空值，有空值先赋值，再进行 NOT NULL 变更。",
+    "sources": [
+      {
+        "file": "tdsql",
+        "section": "3 SQL 开发规范"
+      }
+    ]
+  },
+  {
+    "id": "TDSQL034",
+    "topic": "Online DDL",
+    "level": "综合",
+    "type": "multiple",
+    "stem": "一个变更计划包括批量新增表、批量删除表、对线上表 ALTER 和 RENAME。哪些安排符合 TDSQL 规范的操作方式？",
+    "options": [
+      "CREATE/DROP TABLE 等批量 DDL 可按流程用命令行或脚本",
+      "把所有变更合成一条 ALTER TABLE 可保证最终一致",
+      "ALTER 和 RENAME 应避开 onlineDDL",
+      "ALTER/RENAME 等结构变更使用赤兔 onlineDDL"
+    ],
+    "answer": [
+      0,
+      3
+    ],
+    "explanation": "规范给出批量 CREATE/DROP 及 ALTER/RENAME 的不同操作方式，使用赤兔 onlineDDL 是为了最大化达到最终一致。单条 ALTER 不建议执行多项操作。",
+    "sources": [
+      {
+        "file": "tdsql",
+        "section": "3 SQL 开发规范"
+      }
+    ]
+  },
+  {
+    "id": "TDSQL035",
+    "topic": "DDL 一致性",
+    "level": "综合",
+    "type": "multiple",
+    "stem": "在 TDSQL 上提交 DDL，客户端返回错误。哪些判断或检查符合材料？",
+    "options": [
+      "某些 set 可能已经执行成功",
+      "客户端只要报错，就可以断定所有 set 都未改动",
+      "使用保留注释参数的客户端经 Proxy 检查各 set",
+      "通过 allsets 的 SHOW CREATE TABLE 或 SHOW TABLES LIKE 检查结构或表是否存在"
+    ],
+    "answer": [
+      0,
+      2,
+      3
+    ],
+    "explanation": "分布式 DDL 出错可能导致部分 set 成功。材料要求检查各 set 表结构一致性，并示例使用 mysql 客户端的 -c 和 allsets 路由提示。",
+    "sources": [
+      {
+        "file": "tdsql",
+        "section": "3 SQL 开发规范"
+      }
+    ]
+  },
+  {
+    "id": "TDSQL036",
+    "topic": "DDL 一致性",
+    "level": "综合",
+    "type": "single",
+    "stem": "CREATE TABLE 返回错误。检查发现部分 set 上残留目标表，预计没有有效业务数据。材料的修复顺序是哪项？",
+    "options": [
+      "不检查残留，直接反复重试 CREATE",
+      "通过 Proxy 清理残留，检查是否还有表；清理完后再重新 CREATE",
+      "只检查其中一个正常 set 就完成修复",
+      "马上对所有 set 做表名批量改动"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "材料的 CREATE/DROP 不一致流程先清理残表并检查是否还有残留。目标是 CREATE 时，应在残留清理后重新创建。",
+    "sources": [
+      {
+        "file": "tdsql",
+        "section": "3 SQL 开发规范"
+      }
+    ]
+  },
+  {
+    "id": "TDSQL037",
+    "topic": "DDL 一致性",
+    "level": "综合",
+    "type": "single",
+    "stem": "TDSQL ALTER 已在三个 set 成功，在一个 set 失败。一致性检查应如何衔接修复？",
+    "options": [
+      "只在成功的三个 set 上重新改一遍",
+      "不检查失败 set，直接将全实例只读",
+      "按各 set 的表结构定位失败 set，针对它修复，再检查所有 set 一致性",
+      "根据应用的 HTTP 状态码推断所有 set 一致"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "材料对 ALTER 部分成功的修复流程是先找出失败 set，经 Proxy 定向处理，再重新检查所有 set 的表结构。",
+    "sources": [
+      {
+        "file": "tdsql",
+        "section": "3 SQL 开发规范"
+      }
+    ]
+  },
+  {
+    "id": "TDSQL038",
+    "topic": "DDL 一致性",
+    "level": "综合",
+    "type": "multiple",
+    "stem": "TDSQL 里 RENAME TABLE 仅部分 set 执行成功。哪些检查要做？",
+    "options": [
+      "修复前用 SHOW TABLES LIKE 分别检查旧名和新名",
+      "仅检索新名即可确认某 set 无残留",
+      "不确认失败对象，直接重命名任意一张表",
+      "修复失败 set 后再检查旧名和新名对各 set 的一致性"
+    ],
+    "answer": [
+      0,
+      3
+    ],
+    "explanation": "RENAME 的专项流程以旧名和新名的存在性定位失败 set，并在定向修复后再次核对两个名字。",
+    "sources": [
+      {
+        "file": "tdsql",
+        "section": "3 SQL 开发规范"
+      }
+    ]
+  },
+  {
+    "id": "TDSQL039",
+    "topic": "性能优化",
+    "level": "进阶",
+    "type": "multiple",
+    "stem": "以下哪些是材料归纳的 TDSQL 性能优化方向？",
+    "options": [
+      "计算下推",
+      "所有跨分片结果都先拉到客户端后排序",
+      "分区键与 JOIN 下推",
+      "索引分布设计，考虑全局索引和分区索引"
+    ],
+    "answer": [
+      0,
+      2,
+      3
+    ],
+    "explanation": "材料明确列出计算下推、分区键与 JOIN 下推，以及索引分布设计三个方向。",
+    "sources": [
+      {
+        "file": "tdsql",
+        "section": "4 性能规范"
+      }
+    ]
+  },
+  {
+    "id": "TDSQL040",
+    "topic": "统计信息",
+    "level": "综合",
+    "type": "multiple",
+    "stem": "某 TDSQL 批任务更改一张表 15% 的行，立即发起查询。哪些判断符合性能规范？",
+    "options": [
+      "变更提交时查询一定已拿到最新统计",
+      "增删改超过 10% 会触发自动统计收集",
+      "统计信息旧也不会影响执行计划",
+      "统计收集异步且可能延迟，随后的查询可能选错执行计划"
+    ],
+    "answer": [
+      1,
+      3
+    ],
+    "explanation": "材料指出批量变更会触发后台收集，但延迟可能达到数分钟。立即发起操作时，应考虑统计仍未更新的风险。",
+    "sources": [
+      {
+        "file": "tdsql",
+        "section": "4 性能规范"
+      }
+    ]
+  },
+  {
+    "id": "TDSQL041",
+    "topic": "JDBC 驱动",
+    "level": "进阶",
+    "type": "multiple",
+    "stem": "关于附件描述的 TDSQL-MySQL Connector/JAVA8，哪些说法准确？",
+    "options": [
+      "JDK 1.8 编译",
+      "只支持 MySQL 8.0",
+      "实现 JDBC 4.2",
+      "支持 MySQL 5.6、5.7 和 8.0"
+    ],
+    "answer": [
+      0,
+      2,
+      3
+    ],
+    "explanation": "附件还列出 TDSQL-MySQL 迭代 16 至迭代 22 的适用范围。这些是该材料所描述驱动的兼容性口径。",
+    "sources": [
+      {
+        "file": "tdsql",
+        "section": "5.1 驱动说明"
+      }
+    ]
+  },
+  {
+    "id": "TDSQL042",
+    "topic": "JDBC 驱动",
+    "level": "进阶",
+    "type": "multiple",
+    "stem": "配置 TDSQL Connector/JAVA8 时，哪些做法符合材料？",
+    "options": [
+      "驱动类名用 com.mysql.cj.jdbc.Driver",
+      "普通连接字符串以前缀 jdbc:mysql:// 开始",
+      "同一应用同时引入 TDSQL 驱动和社区版驱动，按运行时顺序选择",
+      "两种驱动依实际选择其中一个，避免加载冲突"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "附件要求同一个 Java 应用在 TDSQL 驱动和社区版驱动之间二选一，以免驱动加载错误。所列驱动类名和普通 URL 前缀与常见 MySQL 连接写法相同。",
+    "sources": [
+      {
+        "file": "tdsql",
+        "section": "5.3.1 驱动名称"
+      },
+      {
+        "file": "tdsql",
+        "section": "5.3.2 URL 前缀"
+      }
+    ]
+  },
+  {
+    "id": "TDSQL043",
+    "topic": "JDBC URL",
+    "level": "综合",
+    "type": "multiple",
+    "stem": "按 TDSQL JDBC URL 的示例，哪些说法正确？",
+    "options": [
+      "多 IP 故障转移示例在数据库路径前以逗号分隔主机条目",
+      "单 IP 与多 IP 示例都让应用依赖无超时的默认值",
+      "实际 connectTimeout 和 socketTimeout 应按应用测试情况配置",
+      "多 IP 示例设置 failOverReadOnly=false 并配置两个回切相关参数为 0"
+    ],
+    "answer": [
+      0,
+      2,
+      3
+    ],
+    "explanation": "附件提供单 IP 和多 IP 配置参考，超时参数需按业务调整。多 IP 示例还配置连接转移后的可写性与自动回切控制。",
+    "sources": [
+      {
+        "file": "tdsql",
+        "section": "5.2.1 单 IP"
+      },
+      {
+        "file": "tdsql",
+        "section": "5.2.2 多 IP（fail over）"
+      }
+    ]
+  },
+  {
+    "id": "TDSQL044",
+    "topic": "JDBC URL",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "材料称 TDSQL 驱动的 URL 参数兼容 MySQL 社区版驱动参数，并有独有参数。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "TDSQL 驱动可以沿用社区版 URL 参数，还提供额外的专有参数。具体选项以驱动版本和材料说明为准。",
+    "sources": [
+      {
+        "file": "tdsql",
+        "section": "5.3.3 URL 配置参数"
+      }
+    ]
+  },
+  {
+    "id": "TDSQL045",
+    "topic": "JDBC 日志",
+    "level": "进阶",
+    "type": "multiple",
+    "stem": "材料描述的 logger 参数有哪些用途或配置特征？",
+    "options": [
+      "设置服务器审计日志的保留年限",
+      "指定驱动所用日志实现",
+      "默认 StandardLogger 写入应用数据库表",
+      "默认 StandardLogger 输出到标准错误 stderr"
+    ],
+    "answer": [
+      1,
+      3
+    ],
+    "explanation": "logger 用来配置驱动日志，材料列出 SLF4J 等实现；默认 StandardLogger 把日志写到 stderr，而非数据库表。",
+    "sources": [
+      {
+        "file": "tdsql",
+        "section": "5.3.3 URL 配置参数（1 logger）"
+      }
+    ]
+  },
+  {
+    "id": "TDSQL046",
+    "topic": "JDBC 日志",
+    "level": "综合",
+    "type": "single",
+    "stem": "按材料配置 logger 让驱动日志接入应用日志，在列出的生效前置条件中有哪些连接模式？",
+    "options": [
+      "负载均衡或直连模式",
+      "仅普通单 IP 模式",
+      "仅多 IP 故障转移",
+      "所有连接模式的参数前置条件相同"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "材料在 logger 参数前置条件中列出 jdbc:mysql:loadbalance:// 和 jdbc:mysql:direct://。这里的直连是文档所述驱动 URL 模式，应用连接仍应遵从规范对 Proxy 的要求。",
+    "sources": [
+      {
+        "file": "tdsql",
+        "section": "5.3.3 URL 配置参数（1 logger）"
+      }
+    ]
+  },
+  {
+    "id": "TDSQL047",
+    "topic": "JDBC 字符编码",
+    "level": "综合",
+    "type": "single",
+    "stem": "项目使用材料所述 v1.4.2 驱动，遇到认证阶段的中文乱码。材料给出的参数组合是什么？",
+    "options": [
+      "characterEncoding=latin1 且不设密码编码",
+      "passwordCharacterEncoding=UTF-8，characterEncoding=latin1",
+      "passwordCharacterEncoding=latin1，并同时配置 characterEncoding=UTF-8",
+      "只设置 connectionTimeZone"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "v1.4.0 至 v1.4.3 建议用 latin1 密码编码与 UTF-8 字符编码组合。材料称低于 v1.4.0 或从 v1.4.4 起无需单设此密码参数。",
+    "sources": [
+      {
+        "file": "tdsql",
+        "section": "5.3.3 URL 配置参数（2 passwordCharacterEncoding、4 characterEncoding）"
+      }
+    ]
+  },
+  {
+    "id": "TDSQL048",
+    "topic": "JDBC 属性组合",
+    "level": "进阶",
+    "type": "single",
+    "stem": "需要加载驱动的预设属性组合。材料里哪个参数用于传入逗号分隔的配置属性列表？",
+    "options": [
+      "useLocalSessionState",
+      "logger",
+      "prepStmtCacheSize",
+      "useConfigs"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "useConfigs 用于加载适用于特定场景的选项组合。材料一般建议保持默认，不主动配置。",
+    "sources": [
+      {
+        "file": "tdsql",
+        "section": "5.3.3 URL 配置参数（3 useConfigs）"
+      }
+    ]
+  },
+  {
+    "id": "TDSQL049",
+    "topic": "JDBC 字符编码",
+    "level": "进阶",
+    "type": "multiple",
+    "stem": "按附件，关于 characterEncoding 哪些说法正确？",
+    "options": [
+      "它控制字符编码格式",
+      "它用于指定 JDBC 连接超时",
+      "材料建议按需配置，可设为 UTF-8",
+      "它是 TDSQL 驱动独有参数"
+    ],
+    "answer": [
+      0,
+      2
+    ],
+    "explanation": "字符编码与连接超时是不同配置。附件将 characterEncoding 列为社区版已有参数，未设置时记录的默认来源为数据库 character_set_server。",
+    "sources": [
+      {
+        "file": "tdsql",
+        "section": "5.3.3 URL 配置参数（4 characterEncoding）"
+      }
+    ]
+  },
+  {
+    "id": "TDSQL050",
+    "topic": "JDBC 字符编码",
+    "level": "综合",
+    "type": "multiple",
+    "stem": "迭代 16 和迭代 21 的项目评估 connectionCollation，按材料有哪些结论？",
+    "options": [
+      "它用于配置连接的时区",
+      "两个迭代都要求固定使用 utf8mb4_general_ci",
+      "迭代 16 推荐 utf8mb4_bin",
+      "迭代 21 可以不配置该参数"
+    ],
+    "answer": [
+      2,
+      3
+    ],
+    "explanation": "connectionCollation 修改连接使用的排序规则，默认与字符集有关。两个迭代的配置建议有所区别。",
+    "sources": [
+      {
+        "file": "tdsql",
+        "section": "5.3.3 URL 配置参数（5 connectionCollation）"
+      }
+    ]
+  },
+  {
+    "id": "TDSQL051",
+    "topic": "JDBC 超时",
+    "level": "综合",
+    "type": "multiple",
+    "stem": "连接串写了 connectTimeout=10000、socketTimeout=60000。哪些解释准确？",
+    "options": [
+      "前者控制网络套接字建立连接的超时",
+      "后者控制网络套接字操作超时",
+      "这两个数字的单位都是秒",
+      "这两类参数使用毫秒，驱动说明中的 0 表示无超时"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "示例对应 10 秒和 60 秒。驱动默认值说明与分布式应用的验收规则是两个层面，应用仍有设置连接超时的要求。",
+    "sources": [
+      {
+        "file": "tdsql",
+        "section": "5.3.3 URL 配置参数（6 connectTimeout、7 socketTimeout）"
+      }
+    ]
+  },
+  {
+    "id": "TDSQL052",
+    "topic": "JDBC 数据包",
+    "level": "进阶",
+    "type": "multiple",
+    "stem": "应用需要调整 maxAllowedPacket。按材料哪些判断正确？",
+    "options": [
+      "它控制允许发送给服务端的最大数据包",
+      "其单位是毫秒",
+      "按需配置且不超过库端 max_allowed_packet",
+      "只要客户端改大，就能忽略服务端上限"
+    ],
+    "answer": [
+      0,
+      2
+    ],
+    "explanation": "maxAllowedPacket 的单位为字节，材料给出的默认值为 65535。调整时还要检查服务端的限制。",
+    "sources": [
+      {
+        "file": "tdsql",
+        "section": "5.3.3 URL 配置参数（8 maxAllowedPacket）"
+      }
+    ]
+  },
+  {
+    "id": "TDSQL053",
+    "topic": "JDBC 加密",
+    "level": "进阶",
+    "type": "multiple",
+    "stem": "哪些值在材料列出的 sslMode 可选项内？",
+    "options": [
+      "ALWAYS",
+      "VERIFY_CA",
+      "PREFER_TLS",
+      "VERIFY_IDENTITY"
+    ],
+    "answer": [
+      1,
+      3
+    ],
+    "explanation": "可选项包括 PREFERRED、REQUIRED、VERIFY_CA、VERIFY_IDENTITY、DISABLED。默认值列为 PREFERRED。",
+    "sources": [
+      {
+        "file": "tdsql",
+        "section": "5.3.3 URL 配置参数（9 sslMode）"
+      }
+    ]
+  },
+  {
+    "id": "TDSQL054",
+    "topic": "JDBC 缓存",
+    "level": "综合",
+    "type": "multiple",
+    "stem": "设置 cachePrepStmts=false、prepStmtCacheSize=100 后，团队说驱动已缓存 100 条预处理语句。哪些判断准确？",
+    "options": [
+      "cachePrepStmts 控制是否启用缓存",
+      "仅设置容量便必然开启缓存",
+      "先启用缓存后，prepStmtCacheSize 才描述其容量",
+      "容量需要结合应用预编译 SQL 数量配置"
+    ],
+    "answer": [
+      0,
+      2,
+      3
+    ],
+    "explanation": "材料建议将 cachePrepStmts 设为 true 以提升性能，缓存开关和容量分别设置。prepStmtCacheSize 列出的默认容量为 25。",
+    "sources": [
+      {
+        "file": "tdsql",
+        "section": "5.3.3 URL 配置参数（10 cachePrepStmts、11 prepStmtCacheSize）"
+      }
+    ]
+  },
+  {
+    "id": "TDSQL055",
+    "topic": "JDBC 流式结果",
+    "level": "进阶",
+    "type": "single",
+    "stem": "读取流式结果时希望驱动不改服务端会话的 net_write_timeout，按材料怎样配置？",
+    "options": [
+      "用 maxAllowedPacket=0",
+      "将 netTimeoutForStreamingResults 设为 6000",
+      "将 netTimeoutForStreamingResults 设为 0",
+      "打开 allowMultiQueries"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "数值 0 表示驱动不尝试调整 net_write_timeout，沿用服务端配置。材料关于字段单位的转写有疑点，本题只考 0 的语义。",
+    "sources": [
+      {
+        "file": "tdsql",
+        "section": "5.3.3 URL 配置参数（12 netTimeoutForStreamingResults）"
+      }
+    ]
+  },
+  {
+    "id": "TDSQL056",
+    "topic": "JDBC 时区",
+    "level": "综合",
+    "type": "multiple",
+    "stem": "分布式应用要统一 JDBC 时区。按照附件选出正确的描述。",
+    "options": [
+      "LOCAL 使用 JVM 所在主机的时区",
+      "SERVER 采用数据库会话的 time_zone 或 system_time_zone",
+      "中国区域的 GMT+8 在 URL 中必须把加号变成空格",
+      "中国区域可评估 Asia/Shanghai 或 GMT+8，URL 中可写 GMT%2B8"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "connectionTimeZone 可用地理时区、偏移值、LOCAL 或 SERVER。材料给出中国区域的推荐和加号编码示例。",
+    "sources": [
+      {
+        "file": "tdsql",
+        "section": "5.3.3 URL 配置参数（13 connectionTimeZone）"
+      }
+    ]
+  },
+  {
+    "id": "TDSQL057",
+    "topic": "JDBC 日期处理",
+    "level": "进阶",
+    "type": "multiple",
+    "stem": "驱动读取全零 DATETIME 时，附件给出的 zeroDateTimeBehavior 可选行为有哪些？",
+    "options": [
+      "EXCEPTION",
+      "ROUND",
+      "CONVERT_TO_NULL",
+      "SKIP_ROW"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "该参数决定如何处理全零日期时间。附件列出前三种选择，默认值为 EXCEPTION。",
+    "sources": [
+      {
+        "file": "tdsql",
+        "section": "5.3.3 URL 配置参数（14 zeroDateTimeBehavior）"
+      }
+    ]
+  },
+  {
+    "id": "TDSQL058",
+    "topic": "JDBC 连接恢复",
+    "level": "综合",
+    "type": "single",
+    "stem": "TDSQL 项目评审时，有人想直接开启驱动 autoReconnect，且应用不会妥善处理 SQLException。附件建议优先怎样设计？",
+    "options": [
+      "无条件打开驱动自动重连并隐藏所有异常",
+      "保持驱动 autoReconnect 为 false，通过合理配置连接池处理失效连接",
+      "把 socketTimeout 设为 0 作为唯一恢复措施",
+      "把 useLocalSessionState 关闭以代替失效连接管理"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "材料指出驱动自动重连可能带来会话状态与数据一致性副作用，推荐通过连接池管理失效连接。该条考查驱动参数建议。",
+    "sources": [
+      {
+        "file": "tdsql",
+        "section": "5.3.3 URL 配置参数（15 autoReconnect）"
+      }
+    ]
+  },
+  {
+    "id": "TDSQL059",
+    "topic": "JDBC 会话状态",
+    "level": "综合",
+    "type": "multiple",
+    "stem": "开启 useLocalSessionState 主要有什么作用？",
+    "options": [
+      "使用应用端保存的 autocommit、read_only、transaction_isolation 等当前值",
+      "将业务查询读到的数据行长期缓存到浏览器",
+      "要求把所有会话状态每次都从数据库读取一次",
+      "减少驱动反复检查库端只读和自动提交状态"
+    ],
+    "answer": [
+      0,
+      3
+    ],
+    "explanation": "该参数是驱动对本地会话状态的使用开关。材料的分布式连接规范要求开启它。",
+    "sources": [
+      {
+        "file": "tdsql",
+        "section": "5.3.3 URL 配置参数（16 useLocalSessionState）"
+      },
+      {
+        "file": "tdsql",
+        "section": "2 数据库连接规范"
+      }
+    ]
+  },
+  {
+    "id": "TDSQL060",
+    "topic": "JDBC 批处理",
+    "level": "综合",
+    "type": "multiple",
+    "stem": "一组请求用 JDBC 批处理，另一组在一个语句字符串里用分号拼接多个语句。按附件怎样对应两个参数？",
+    "options": [
+      "两种都只需要 cachePrepStmts",
+      "批处理对应 rewriteBatchedStatements",
+      "分号分隔多语句对应 allowMultiQueries",
+      "两个参数都只控制连接恢复"
+    ],
+    "answer": [
+      1,
+      2
+    ],
+    "explanation": "rewriteBatchedStatements 与驱动的批量执行有关。allowMultiQueries 允许用分号分隔多语句，二者用于不同需求。",
+    "sources": [
+      {
+        "file": "tdsql",
+        "section": "5.3.3 URL 配置参数（17 rewriteBatchedStatements、18 allowMultiQueries）"
+      }
+    ]
+  },
+  {
+    "id": "TDSQL061",
+    "topic": "JDBC 批处理",
+    "level": "进阶",
+    "type": "boolean",
+    "stem": "材料分别示例建议启用 rewriteBatchedStatements 和 allowMultiQueries，但在各自参数的默认值一栏都写 false。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "默认值和示例建议值应分别阅读。按附件，二者默认值列为 false，推荐配置列为 true。",
+    "sources": [
+      {
+        "file": "tdsql",
+        "section": "5.3.3 URL 配置参数（17 rewriteBatchedStatements、18 allowMultiQueries）"
+      }
+    ]
+  },
+  {
+    "id": "TDSQL062",
+    "topic": "JDBC 编码与加密",
+    "level": "综合",
+    "type": "multiple",
+    "stem": "只考材料对参数用途的定义，哪些配对正确？",
+    "options": [
+      "useUnicode 与处理字符串时是否使用 Unicode 编码有关",
+      "useUnicode 决定连接目标库名称",
+      "useSSL 与是否使用 SSL 通信有关",
+      "useSSL 用来调整索引长度"
+    ],
+    "answer": [
+      0,
+      2
+    ],
+    "explanation": "这两个开关分别对应字符处理和传输加密。还原稿中的默认值栏与含义栏对默认值表述有冲突，题目只考用途。",
+    "sources": [
+      {
+        "file": "tdsql",
+        "section": "5.3.3 URL 配置参数（19 useUnicode、20 useSSL）"
+      }
+    ]
+  },
+  {
+    "id": "TDSQL063",
+    "topic": "JDBC 类型映射",
+    "level": "进阶",
+    "type": "single",
+    "stem": "JDBC 是否把 MySQL 的 YEAR 当作 java.sql.Date 处理，对应哪个参数？",
+    "options": [
+      "zeroDateTimeBehavior",
+      "connectionTimeZone",
+      "yearIsDateType",
+      "tinyInt1isBit"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "yearIsDateType 控制 YEAR 当作 java.sql.Date 或 SHORT 处理。材料列出的默认值和建议值均为 true。",
+    "sources": [
+      {
+        "file": "tdsql",
+        "section": "5.3.3 URL 配置参数（21 yearIsDateType）"
+      }
+    ]
+  },
+  {
+    "id": "TDSQL064",
+    "topic": "JDBC 类型映射",
+    "level": "进阶",
+    "type": "single",
+    "stem": "tinyInt1isBit 控制哪个类型映射？",
+    "options": [
+      "INT(11) 是否按 BIGINT 读取",
+      "TINYINT(1) 是否按 BIT 类型对待",
+      "YEAR 是否按 Date 处理",
+      "DATE 是否按字符串读取"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "该参数控制 TINYINT(1) 按 BIT 处理与否。YEAR 的映射由 yearIsDateType 处理。",
+    "sources": [
+      {
+        "file": "tdsql",
+        "section": "5.3.3 URL 配置参数（22 tinyInt1isBit）"
+      }
+    ]
+  },
+  {
+    "id": "TDSQL065",
+    "topic": "JDBC 压缩",
+    "level": "进阶",
+    "type": "single",
+    "stem": "如果要评估对客户端与服务端的通信启用 zlib 压缩，应看哪个参数？",
+    "options": [
+      "socketTimeout",
+      "connectionCollation",
+      "useSSL",
+      "useCompression"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "useCompression 决定通信是否使用 zlib 压缩。附件给出的默认值及建议值为 false。",
+    "sources": [
+      {
+        "file": "tdsql",
+        "section": "5.3.3 URL 配置参数（23 useCompression）"
+      }
+    ]
+  },
+  {
+    "id": "TDSQL066",
+    "topic": "JDBC 故障切换",
+    "level": "综合",
+    "type": "single",
+    "stem": "多 IP 连接中主机一失效，连到主机二。业务要求按附件示例在切换后不把连接标记成只读，相关参数取值是什么？",
+    "options": [
+      "failOverReadOnly=true",
+      "failOverReadOnly=false",
+      "cachePrepStmts=false",
+      "autoReconnect=false"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "failOverReadOnly 控制故障转移后连接是否设为只读。附件给出的默认值为 true，多 IP 示例建议显式设为 false。",
+    "sources": [
+      {
+        "file": "tdsql",
+        "section": "5.3.3 URL 配置参数（24 failOverReadOnly）"
+      },
+      {
+        "file": "tdsql",
+        "section": "5.2.2 多 IP（fail over）"
+      }
+    ]
+  },
+  {
+    "id": "TDSQL067",
+    "topic": "JDBC 故障切换",
+    "level": "综合",
+    "type": "multiple",
+    "stem": "故障切换后，驱动通过等待时间和经过的查询次数确定何时尝试返回主机。材料描述的逻辑是什么？",
+    "options": [
+      "先达到任一阈值，就会触发尝试重新连接",
+      "两个阈值必须同时满足才会尝试",
+      "将其中一个设为 0 就等于禁用整个自动回切功能",
+      "将两个阈值都设为 0 可禁用在事务边界自动回切"
+    ],
+    "answer": [
+      0,
+      3
+    ],
+    "explanation": "secondsBeforeRetrySource 的维度是秒，queriesBeforeRetrySource 是次数。附件说明任一条件先满足即可，只有两者均为 0 才禁用所述自动回切。",
+    "sources": [
+      {
+        "file": "tdsql",
+        "section": "5.3.3 URL 配置参数（25 secondsBeforeRetrySource、26 queriesBeforeRetrySource）"
+      }
+    ]
+  },
+  {
+    "id": "TDSQL068",
+    "topic": "JDBC 故障切换",
+    "level": "进阶",
+    "type": "single",
+    "stem": "材料默认值栏中，secondsBeforeRetrySource 和 queriesBeforeRetrySource 分别是多少？",
+    "options": [
+      "50 秒和 30 次",
+      "30 毫秒和 50 次",
+      "30 秒和 50 次",
+      "60 秒和 100 次"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "默认值分别是 30 秒和 50 次。附件在多 IP 示例中提供了两者都设为 0 的配置。",
+    "sources": [
+      {
+        "file": "tdsql",
+        "section": "5.3.3 URL 配置参数（25 secondsBeforeRetrySource、26 queriesBeforeRetrySource）"
+      }
+    ]
+  },
+  {
+    "id": "TDSQL069",
+    "topic": "端到端分片设计",
+    "level": "综合",
+    "type": "multiple",
+    "stem": "新建按客户查询的交易流水系统，跨表关联频繁、月末需清理过期分区。哪些设计符合材料？",
+    "options": [
+      "相关业务表按同一客户维度分片",
+      "普通交易查询不带分片键，固定走全实例",
+      "保证分片键不可变，并纳入主键和唯一索引",
+      "支持按日期做二级分区，带上适用的一级和二级键查询"
+    ],
+    "answer": [
+      0,
+      2,
+      3
+    ],
+    "explanation": "统一客户维度帮助相关数据同 set 落地。普通 SELECT 要带分片键，日志流水适合按日期二级分区，JOIN 时应带一级与二级键。",
+    "sources": [
+      {
+        "file": "tdsql",
+        "section": "1.3 分片设计规范"
+      },
+      {
+        "file": "tdsql",
+        "section": "1.4 分区设计规范"
+      },
+      {
+        "file": "tdsql",
+        "section": "3 SQL 开发规范"
+      }
+    ]
+  }
+]

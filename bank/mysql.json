@@ -1,0 +1,309 @@
+[
+  {
+    "id": "MYSQL001",
+    "topic": "字符集与排序规则",
+    "level": "进阶",
+    "type": "multiple",
+    "stem": "按 MySQL 补充规范，哪些说法准确复述库设计条款？",
+    "options": [
+      "采用区分大小写的 utf8mb4_bin",
+      "采用不区分大小写的 utf8mb4_general_ci",
+      "不写字符集，依赖环境默认值最符合推荐",
+      "创建数据库时显式指定材料推荐的 utf8 字符集"
+    ],
+    "answer": [
+      0,
+      3
+    ],
+    "explanation": "排序规则条款要求使用区分大小写的 utf8mb4_bin，禁止 utf8mb4_general_ci。另一条将显式指定 utf8 字符集列为推荐。两条按材料分别考查，实际配置时需核对字符集与排序规则兼容性。",
+    "sources": [
+      {
+        "file": "mysql",
+        "page": 1,
+        "section": "1 库设计规范"
+      }
+    ]
+  },
+  {
+    "id": "MYSQL002",
+    "topic": "引擎与事务",
+    "level": "基础",
+    "type": "single",
+    "stem": "MySQL 或兼容 MySQL 的分布式数据库，按库设计规范的默认引擎是哪种？",
+    "options": [
+      "MyISAM",
+      "Memory",
+      "InnoDB",
+      "ARCHIVE"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "规范要求默认存储引擎用 InnoDB，并禁止 MyISAM。",
+    "sources": [
+      {
+        "file": "mysql",
+        "page": 1,
+        "section": "1 库设计规范"
+      }
+    ]
+  },
+  {
+    "id": "MYSQL003",
+    "topic": "引擎与事务",
+    "level": "进阶",
+    "type": "single",
+    "stem": "新应用发现当前 MySQL 会话采用 Repeatable Read。以附件的 MySQL 开发规范为验收依据，应落在哪个隔离级别？",
+    "options": [
+      "Serializable",
+      "Read Committed",
+      "Repeatable Read",
+      "Read Uncommitted"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "材料把 Read Committed 列为强制要求。题目问的是附件的验收口径。",
+    "sources": [
+      {
+        "file": "mysql",
+        "page": 1,
+        "section": "1 库设计规范"
+      }
+    ]
+  },
+  {
+    "id": "MYSQL004",
+    "topic": "表设计",
+    "level": "进阶",
+    "type": "single",
+    "stem": "应用在兼容 MySQL 的分布式库建表。即使库的默认引擎已经是 InnoDB，建表语句还应怎样写？",
+    "options": [
+      "显式指定 ENGINE=InnoDB",
+      "省略引擎，默认值足够",
+      "显式指定 ENGINE=MyISAM",
+      "只有临时表需要指定引擎"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "表设计一节的【分布式】条款要求建表时显式指定存储引擎为 InnoDB。",
+    "sources": [
+      {
+        "file": "mysql",
+        "page": 1,
+        "section": "2 表设计规范"
+      }
+    ]
+  },
+  {
+    "id": "MYSQL005",
+    "topic": "索引设计",
+    "level": "综合",
+    "type": "multiple",
+    "stem": "一个待建索引的单条索引记录预计超过 2 KB，索引列是很长的字符串。哪些做法符合 MySQL 补充规范？",
+    "options": [
+      "文档推荐单条索引记录可长到 8 KB",
+      "复核单条索引记录长度，按不超过 2 KB 规划",
+      "评估将长列做前缀索引",
+      "对索引列全部建全文索引即可符合该条"
+    ],
+    "answer": [
+      1,
+      2
+    ],
+    "explanation": "规范推荐每个索引记录的长度不超过 2 KB。遇到太长的列，可考虑建前缀索引。",
+    "sources": [
+      {
+        "file": "mysql",
+        "page": 1,
+        "section": "3 索引设计规范"
+      }
+    ]
+  },
+  {
+    "id": "MYSQL006",
+    "topic": "语句限制",
+    "level": "进阶",
+    "type": "multiple",
+    "stem": "以下哪些 SELECT 变体命中附件的强制禁用条款？",
+    "options": [
+      "SELECT ... INTO OUTFILE",
+      "SELECT ... INTO DUMPFILE",
+      "SELECT ... INTO var_name",
+      "SELECT id FROM t WHERE id = 1"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "材料将输出到文件、转储文件和变量的三种 SELECT INTO 都列入禁用范围。",
+    "sources": [
+      {
+        "file": "mysql",
+        "page": 1,
+        "section": "4 开发规范"
+      }
+    ]
+  },
+  {
+    "id": "MYSQL007",
+    "topic": "语句限制",
+    "level": "进阶",
+    "type": "multiple",
+    "stem": "在 MySQL 补充规范中，哪些语句或选项不允许用于应用 SQL？",
+    "options": [
+      "FLUSH TABLES",
+      "FLUSH TABLE t WITH READ LOCK",
+      "SELECT id FROM t WHERE id=1",
+      "LOCK TABLE t"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "材料对 FLUSH TABLES、带读锁的 FLUSH TABLE 和 LOCK TABLE 等操作有明确禁用条款。",
+    "sources": [
+      {
+        "file": "mysql",
+        "page": 2,
+        "section": "4 开发规范"
+      }
+    ]
+  },
+  {
+    "id": "MYSQL008",
+    "topic": "语句限制",
+    "level": "进阶",
+    "type": "multiple",
+    "stem": "以下哪些属于 MySQL 开发规范明确禁用的操作？",
+    "options": [
+      "在 SQL 中使用 DELAYED",
+      "显式 SELECT 所需列并按主键过滤",
+      "在 SQL 中使用 LOW_PRIORITY",
+      "使用 HANDLER 或 DO"
+    ],
+    "answer": [
+      0,
+      2,
+      3
+    ],
+    "explanation": "DELAYED、LOW_PRIORITY 以及 HANDLER 和 DO 都在强制禁用清单中。",
+    "sources": [
+      {
+        "file": "mysql",
+        "page": 2,
+        "section": "4 开发规范"
+      }
+    ]
+  },
+  {
+    "id": "MYSQL009",
+    "topic": "语句限制",
+    "level": "进阶",
+    "type": "boolean",
+    "stem": "MySQL 补充规范允许普通应用通过联表 UPDATE 一次写入关联表，只要带 WHERE。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "附件明确禁用联表更新，给出了 update t1,t2 where t1.id=t2.id 形式作为例子。带关联条件仍属于该禁用操作。",
+    "sources": [
+      {
+        "file": "mysql",
+        "page": 2,
+        "section": "4 开发规范"
+      }
+    ]
+  },
+  {
+    "id": "MYSQL010",
+    "topic": "深分页",
+    "level": "综合",
+    "type": "multiple",
+    "stem": "查询使用 LIMIT 1000000,20。按材料，深分页评估应考虑哪些事项？",
+    "options": [
+      "数据库会直接定位到偏移处，通常只需读 20 行",
+      "普通偏移分页通常读取 offset+N 行并丢掉 offset 行",
+      "可先从合适的查询内定位所需主键，再关联取展示列",
+      "偏移越大，保持其他条件相同就越快"
+    ],
+    "answer": [
+      1,
+      2
+    ],
+    "explanation": "材料解释了大 offset 的成本，并建议用延迟关联或子查询优化。先取所需键，再查展示数据，可以减少深分页过程中处理的列。",
+    "sources": [
+      {
+        "file": "mysql",
+        "page": 2,
+        "section": "4 开发规范"
+      }
+    ]
+  },
+  {
+    "id": "MYSQL011",
+    "topic": "统计信息",
+    "level": "综合",
+    "type": "multiple",
+    "stem": "MySQL 表短时间发生大量变更，随后立即运行依赖最新统计信息的查询。哪些判断符合规范？",
+    "options": [
+      "自动收集与 DML 同步执行，查询必然获得新统计",
+      "材料写的是表修改超过 10% 会触发自动收集",
+      "只要有自动收集，任何批量后都无需考虑人工收集",
+      "统计信息异步更新，短时大量变更时需要手工收集"
+    ],
+    "answer": [
+      1,
+      3
+    ],
+    "explanation": "自动触发并不保证立即完成。规范明确要求短时间大量变化时手工收集统计信息。",
+    "sources": [
+      {
+        "file": "mysql",
+        "page": 2,
+        "section": "3 统计更新规范（文末）"
+      }
+    ]
+  },
+  {
+    "id": "MYSQL012",
+    "topic": "MySQL 综合评审",
+    "level": "综合",
+    "type": "multiple",
+    "stem": "某 MySQL 交易系统改造后使用 InnoDB、Read Committed，批量刷新后执行报表，计划用联表更新主业务表。哪些处理符合材料？",
+    "options": [
+      "保留引擎和隔离级别",
+      "保留联表更新，只要关联列有主键即可",
+      "大量数据短时变化后安排手工统计信息收集",
+      "要求把引擎换成 MyISAM"
+    ],
+    "answer": [
+      0,
+      2
+    ],
+    "explanation": "InnoDB 和 Read Committed 是规范配置。联表更新被禁止，批量变更后的统计及时性需要单独处理。",
+    "sources": [
+      {
+        "file": "mysql",
+        "page": 1,
+        "section": "1 库设计规范"
+      },
+      {
+        "file": "mysql",
+        "page": 2,
+        "section": "4 开发规范"
+      },
+      {
+        "file": "mysql",
+        "page": 2,
+        "section": "3 统计更新规范（文末）"
+      }
+    ]
+  }
+]

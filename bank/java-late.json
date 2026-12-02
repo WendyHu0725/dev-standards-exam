@@ -1,0 +1,3697 @@
+[
+  {
+    "id": "JL001",
+    "topic": "集合处理",
+    "level": "进阶",
+    "type": "single",
+    "stem": "报表需要读取 Map 中每条记录的键和值。以下哪种增强 for 循环写法直接取得键值对？",
+    "options": [
+      "遍历 map.values()，并把值强转为键",
+      "遍历 map.entrySet()",
+      "遍历 map.keySet()，再逐项 map.get(key)",
+      "遍历 map.keySet()，并把键强转为 Map.Entry"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "entrySet() 提供键值对条目，可直接取 getKey() 和 getValue()。遍历 keySet() 后再调用 get() 会多做一次按键查找。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 111,
+        "section": "集合处理 · 6.18 Map 遍历"
+      }
+    ]
+  },
+  {
+    "id": "JL002",
+    "topic": "集合处理",
+    "level": "进阶",
+    "type": "multiple",
+    "stem": "需要读取 Map 的键和值时，材料推荐哪些写法？",
+    "options": [
+      "先遍历 keySet() 再逐项查找值，作为首选",
+      "只遍历 values() 再从值推断键",
+      "JDK 8 使用 Map.forEach((key, value) -> ...)",
+      "使用 entrySet() 遍历"
+    ],
+    "answer": [
+      2,
+      3
+    ],
+    "explanation": "entrySet() 和 Map.forEach 都直接提供键和值。values() 不携带键，同一个值也可能对应多个键。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 111,
+        "section": "集合处理 · 6.18 Map 遍历"
+      }
+    ]
+  },
+  {
+    "id": "JL003",
+    "topic": "集合处理",
+    "level": "进阶",
+    "type": "single",
+    "stem": "一种导出需要所有订单号，另一种需要订单号和金额的对应关系。分别遍历哪个视图合适？",
+    "options": [
+      "values() 和 keySet()",
+      "entrySet() 和 values()",
+      "keySet() 和 entrySet()",
+      "keySet() 和 values()"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "keySet() 提供键，entrySet() 提供键值对，values() 提供值。单独的 values() 缺少订单号，无法用于导出对应关系。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 111,
+        "section": "集合处理 · 6.18 Map 的三个集合视图"
+      }
+    ]
+  },
+  {
+    "id": "JL004",
+    "topic": "集合处理",
+    "level": "基础",
+    "type": "multiple",
+    "stem": "按材料中常见实现的用法，哪些容器同时拒绝 null 键与 null 值？",
+    "options": [
+      "HashMap",
+      "ConcurrentHashMap",
+      "按自然顺序排序的 TreeMap",
+      "Hashtable"
+    ],
+    "answer": [
+      1,
+      3
+    ],
+    "explanation": "Hashtable 和 ConcurrentHashMap 都拒绝空键、空值。HashMap 允许两者。自然排序的 TreeMap 拒绝空键，允许空值。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 112,
+        "section": "集合处理 · 6.19 Map 对 null 的支持"
+      }
+    ]
+  },
+  {
+    "id": "JL005",
+    "topic": "集合处理",
+    "level": "综合",
+    "type": "single",
+    "stem": "一段代码用 map.put(userId, null) 表示用户数据尚未加载。把 HashMap 直接替换为 ConcurrentHashMap，代码仍保留该调用。会发生什么？",
+    "options": [
+      "抛出 NullPointerException",
+      "向线程安全的映射中写入 null 成功",
+      "忽略写入并自动删除已有键",
+      "将 null 自动换成空字符串"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "ConcurrentHashMap 不允许存储 null 键或值。迁移时还需要重新定义“待加载”的标记方式，例如选择明确的非空状态。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 112,
+        "section": "集合处理 · 6.19 Map 对 null 的支持"
+      }
+    ]
+  },
+  {
+    "id": "JL006",
+    "topic": "集合处理",
+    "level": "综合",
+    "type": "single",
+    "stem": "一张映射表按自然顺序遍历非空键，允许值为 null，用在单线程离线工具中。材料中哪种类型满足要求？",
+    "options": [
+      "ConcurrentHashMap",
+      "TreeMap",
+      "HashMap",
+      "Hashtable"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "自然排序的 TreeMap 按键排序，可以存放 null 值。HashMap 允许 null 值但不保证按键排序，另外两种都拒绝 null 值。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 112,
+        "section": "集合处理 · 6.19–6.20 容器选型"
+      },
+      {
+        "file": "java",
+        "page": 113,
+        "section": "集合处理 · 6.19–6.20 容器选型"
+      }
+    ]
+  },
+  {
+    "id": "JL007",
+    "topic": "集合处理",
+    "level": "进阶",
+    "type": "single",
+    "stem": "遍历集合得到的次序每次都一致，但该结果未按值大小排序。材料将这种集合描述为什么？",
+    "options": [
+      "遍历次序稳定，但未按比较规则排序",
+      "既不稳定也未排序",
+      "已排序且稳定，因次序固定就等同于排序",
+      "遍历次序不稳定，但已排序"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "材料将排序定义为按比较规则排列，将稳定定义为遍历次序确定。ArrayList 的列表次序固定，但无需按元素值的比较规则排列。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 113,
+        "section": "集合处理 · 6.20 集合的排序与遍历次序"
+      }
+    ]
+  },
+  {
+    "id": "JL008",
+    "topic": "集合处理",
+    "level": "进阶",
+    "type": "multiple",
+    "stem": "按课件的例子，哪些描述成立？",
+    "options": [
+      "ArrayList 有确定的遍历顺序，元素排列未必按比较规则",
+      "HashMap 保证按键的自然顺序遍历",
+      "HashMap 保证按插入次序遍历",
+      "TreeSet 的遍历结果按比较规则排列"
+    ],
+    "answer": [
+      0,
+      3
+    ],
+    "explanation": "ArrayList 按列表位置遍历。TreeSet 按自然顺序或比较器遍历。普通 HashMap 没有插入顺序或键排序保证。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 113,
+        "section": "集合处理 · 6.20 集合的排序与遍历次序"
+      }
+    ]
+  },
+  {
+    "id": "JL009",
+    "topic": "集合处理",
+    "level": "综合",
+    "type": "single",
+    "stem": "输入为 [3, 1, 3, 2]，要求去重后保留首次出现顺序 [3, 1, 2]。哪种方案满足两项要求？",
+    "options": [
+      "转换为 TreeSet 并直接输出 [1, 2, 3]",
+      "转换为普通 HashSet 并假设其迭代次序等于输入次序",
+      "用 Set 记录已见元素，首次出现时将元素追加到输出列表",
+      "只将原列表复制一份作为结果"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "Set 可以判断首次出现。输出列表由扫描原输入的先后次序决定，因此不依赖 Set 自身的迭代顺序。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 113,
+        "section": "集合处理 · 6.20–6.21 去重与保留出现顺序"
+      },
+      {
+        "file": "java",
+        "page": 114,
+        "section": "集合处理 · 6.20–6.21 去重与保留出现顺序"
+      }
+    ]
+  },
+  {
+    "id": "JL010",
+    "topic": "集合处理",
+    "level": "进阶",
+    "type": "single",
+    "stem": "批量导入标识符时，需要高效判断某个标识符是否已出现过。以下哪种结构最符合材料建议？",
+    "options": [
+      "每次对列表重新排序后查询",
+      "将所有标识符拼成字符串再用子串匹配",
+      "每次线性扫描全部已见标识符",
+      "使用 Set 保存已见标识符"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "Set 利用元素唯一性支持去重和成员判断。线性遍历 List 会随列表变长反复扫描。子串匹配还可能把不同标识符当成同一个。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 114,
+        "section": "集合处理 · 6.21 集合去重"
+      }
+    ]
+  },
+  {
+    "id": "JL011",
+    "topic": "并发处理",
+    "level": "进阶",
+    "type": "single",
+    "stem": "有人用线程安全的方式初始化了单例，但该类的 public 方法直接并发修改普通可变状态。按材料怎样评审？",
+    "options": [
+      "只要方法是 public 就自动同步",
+      "实例只有一份，所以它的共享状态天然安全",
+      "初始化和方法都要保证线程安全，方法仍需处理共享状态",
+      "线程安全只要求构造方法加锁"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "单例的获取与单例方法的执行是两个环节。即使只有一个实例，多条线程仍可能同时访问或更新实例中的共享状态。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 116,
+        "section": "并发处理 · 7.1 单例的线程安全"
+      }
+    ]
+  },
+  {
+    "id": "JL012",
+    "topic": "并发处理",
+    "level": "综合",
+    "type": "multiple",
+    "stem": "一个单例通过双重检查初始化，每次调用还要更新共享余额。哪些判断符合材料？",
+    "options": [
+      "给单例引用加 volatile 等于使其所有方法原子执行",
+      "多线程获得的是同一个对象，余额更新天然不会冲突",
+      "JDK 5 及以上可对目标引用加 volatile，解决双重检查中的安全发布问题",
+      "即使实例初始化已安全，余额更新方法仍需独立保证线程安全"
+    ],
+    "answer": [
+      2,
+      3
+    ],
+    "explanation": "volatile 单例引用处理的是发布与读取。对象发布后，复合的余额操作仍需要自己的并发控制。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 116,
+        "section": "并发处理 · 7.1 与 7.16 延迟单例的两个环节"
+      },
+      {
+        "file": "java",
+        "page": 132,
+        "section": "并发处理 · 7.1 与 7.16 延迟单例的两个环节"
+      }
+    ]
+  },
+  {
+    "id": "JL013",
+    "topic": "并发处理",
+    "level": "进阶",
+    "type": "single",
+    "stem": "线上 jstack 显示多个线程池使用相似的默认线程名，无法定位调用来源。哪种修改最符合材料示例？",
+    "options": [
+      "统一依赖系统分配的默认线程名",
+      "用 ThreadFactory 设置有意义的来源前缀和递增编号",
+      "用同一个固定名称覆盖所有线程",
+      "把命名逻辑放在调用线程的局部变量里"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "线程工厂可以在创建线程时设置包含业务或机房特征的名称，再加递增编号。线程转储会显示这些名称。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 117,
+        "section": "并发处理 · 7.2 线程命名"
+      }
+    ]
+  },
+  {
+    "id": "JL014",
+    "topic": "并发处理",
+    "level": "综合",
+    "type": "multiple",
+    "stem": "准备新建一个接收支付回执的工作线程池。哪些评审检查同时对应课件的命名与资源限制要求？",
+    "options": [
+      "自定义工厂，使线程名能体现池的职责或调用来源",
+      "用默认工厂和固定线程池，以为限制线程数量也限制了等待任务数量",
+      "用一个共享名称覆盖各业务的线程，避免记录差异",
+      "显式给 ThreadPoolExecutor 设置容量并检查过载时如何拒绝"
+    ],
+    "answer": [
+      0,
+      3
+    ],
+    "explanation": "有意义的线程名帮助通过转储定位任务来源。显式配置池大小和队列容量，可以发现被默认值掩盖的积压风险。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 117,
+        "section": "并发处理 · 7.2 与 7.4 线程池配置审查"
+      },
+      {
+        "file": "java",
+        "page": 119,
+        "section": "并发处理 · 7.2 与 7.4 线程池配置审查"
+      }
+    ]
+  },
+  {
+    "id": "JL015",
+    "topic": "并发处理",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "按材料规定，应用的线程资源应由线程池提供，业务代码不应在每次请求中显式创建并启动线程。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "由线程池提供线程资源可减少重复创建和销毁线程的开销，还能限制大量同类线程造成的资源消耗和上下文切换。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 118,
+        "section": "并发处理 · 7.3 线程资源"
+      }
+    ]
+  },
+  {
+    "id": "JL016",
+    "topic": "并发处理",
+    "level": "进阶",
+    "type": "multiple",
+    "stem": "材料指出，直接使用 Executors 创建线程池可能有哪几类资源耗尽风险？",
+    "options": [
+      "三种线程池都有很小且固定的队列上限",
+      "单线程池的请求队列可能积压大量任务",
+      "固定线程池的请求队列可能积压大量任务",
+      "缓存线程池允许创建的线程数可能过多"
+    ],
+    "answer": [
+      1,
+      2,
+      3
+    ],
+    "explanation": "FixedThreadPool 和 SingleThreadPool 的队列上限可达 Integer.MAX_VALUE，CachedThreadPool 可创建的线程数上限也可达 Integer.MAX_VALUE。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 119,
+        "section": "并发处理 · 7.4 线程池的创建"
+      }
+    ]
+  },
+  {
+    "id": "JL017",
+    "topic": "并发处理",
+    "level": "综合",
+    "type": "single",
+    "stem": "流量突增时，下游服务变慢。线程数保持稳定，但工作队列持续增长并最终 OOM。哪项改造最符合材料？",
+    "options": [
+      "显式用 ThreadPoolExecutor 配置有界队列，并明确任务拒绝策略",
+      "维持原配置，只增加线程名称长度",
+      "改用可无限扩展线程数的缓冲线程池",
+      "把所有请求交给另一个固定线程池，沿用其默认队列"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "固定数量的工作线程仍可能被无界积压拖垮。显式配置 ThreadPoolExecutor 可以同时审查处理能力、队列容量和过载行为。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 119,
+        "section": "并发处理 · 7.4 线程池的创建"
+      }
+    ]
+  },
+  {
+    "id": "JL018",
+    "topic": "并发处理",
+    "level": "进阶",
+    "type": "multiple",
+    "stem": "一个静态 SimpleDateFormat 实例会被多线程共享。哪些改法与材料一致？",
+    "options": [
+      "使用 ThreadLocal，为不同线程提供独立的 DateFormat 实例",
+      "使用 DateTimeFormatter 完成 JDK 8 日期时间格式化",
+      "给该共享实例补上 final 即可",
+      "对所有共享访问加锁"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "SimpleDateFormat 自身有可变状态。加锁可串行访问，ThreadLocal 可隔离格式化器，DateTimeFormatter 可安全共享。final 仅限制引用重新赋值。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 120,
+        "section": "并发处理 · 7.5 日期格式化的线程安全"
+      }
+    ]
+  },
+  {
+    "id": "JL019",
+    "topic": "并发处理",
+    "level": "综合",
+    "type": "single",
+    "stem": "线程池任务用共享 SimpleDateFormat 格式化日期，还用 ThreadLocal 保存当前请求。题目同时要求消除并发格式化错误和任务间上下文残留。哪组改法恰当？",
+    "options": [
+      "换用 DateTimeFormatter，并在请求处理的 finally 清理 ThreadLocal",
+      "只把 ThreadLocal 改为 static，并继续并发用共享格式化器",
+      "只把 SimpleDateFormat 声明为 final，沿用不清理上下文的逻辑",
+      "在正常返回后清理上下文，但多个线程继续共享可变格式化器"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "两个故障相互独立。使用线程安全的时间格式化器可避免共享可变状态。finally 中清理则防止线程复用传播请求信息。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 120,
+        "section": "并发处理 · 7.5–7.6 格式化器和请求上下文"
+      },
+      {
+        "file": "java",
+        "page": 121,
+        "section": "并发处理 · 7.5–7.6 格式化器和请求上下文"
+      }
+    ]
+  },
+  {
+    "id": "JL020",
+    "topic": "并发处理",
+    "level": "进阶",
+    "type": "multiple",
+    "stem": "按材料，为减少遗留日期时间类的使用，哪些 JDK 8 替换关系正确？",
+    "options": [
+      "用 LocalDateTime 无条件保留 Calendar 原时区语义",
+      "用 DateTimeFormatter 代替 SimpleDateFormat 进行格式化",
+      "在只需本地日期时间时考虑 LocalDateTime",
+      "使用 Instant 表示 Date 对应的时间点"
+    ],
+    "answer": [
+      1,
+      2,
+      3
+    ],
+    "explanation": "材料列出 Instant、LocalDateTime 和 DateTimeFormatter。LocalDateTime 本身不携带时区，需要保留时区的业务还应显式建模。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 120,
+        "section": "并发处理 · 7.5 JDK 8 日期时间 API"
+      }
+    ]
+  },
+  {
+    "id": "JL021",
+    "topic": "并发处理",
+    "level": "综合",
+    "type": "single",
+    "stem": "线程池处理请求 A 时保存了用户信息，请求 B 复用同一线程。为避免 B 读到 A 的信息，哪种处理最符合材料？",
+    "options": [
+      "A 仅把 ThreadLocal 字段声明为 static",
+      "A 在 finally 中调用 ThreadLocal.remove()",
+      "A 启动 B 前重新创建线程池",
+      "A 正常返回时清理，抛异常时不处理"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "线程池线程会复用，ThreadLocal 的值可跨任务残留。finally 可覆盖正常返回与异常退出，将当前线程中的值清理掉。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 121,
+        "section": "并发处理 · 7.6 使用后清理 ThreadLocal"
+      }
+    ]
+  },
+  {
+    "id": "JL022",
+    "topic": "并发处理",
+    "level": "进阶",
+    "type": "multiple",
+    "stem": "在高并发场景中，哪些调整符合材料对锁开销的要求？",
+    "options": [
+      "能保证正确性时，使用合适的无锁数据结构",
+      "为便于维护，统一提高为类锁并覆盖整段方法",
+      "避免在持锁期间调用耗时的 RPC",
+      "只对确实需要同步的代码块加锁"
+    ],
+    "answer": [
+      0,
+      2,
+      3
+    ],
+    "explanation": "材料要求尽量缩小锁的粒度和锁内工作量。RPC 延迟不可控，把它放在锁内会延长其他线程的等待。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 122,
+        "section": "并发处理 · 7.7 缩小锁的范围"
+      }
+    ]
+  },
+  {
+    "id": "JL023",
+    "topic": "并发处理",
+    "level": "综合",
+    "type": "multiple",
+    "stem": "订单与库存代码路径会同时使用两把锁，而且在持有两把锁时调用慢速远程服务。哪些改造方向符合材料？",
+    "options": [
+      "在能保持正确性的前提下，把远程调用移出加锁范围",
+      "涉及两把锁的路径采用统一加锁顺序",
+      "为每条代码路径选择相反的锁顺序，以均衡并发",
+      "让两把锁覆盖所有业务步骤，避免再分析共享状态"
+    ],
+    "answer": [
+      0,
+      1
+    ],
+    "explanation": "统一顺序可阻断循环等待。锁内只保留必要的共享状态操作，可降低其余线程因远程调用耗时而被阻塞的风险。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 122,
+        "section": "并发处理 · 7.7–7.8 锁顺序与外部调用"
+      },
+      {
+        "file": "java",
+        "page": 123,
+        "section": "并发处理 · 7.7–7.8 锁顺序与外部调用"
+      }
+    ]
+  },
+  {
+    "id": "JL024",
+    "topic": "并发处理",
+    "level": "综合",
+    "type": "single",
+    "stem": "线程 T1 已持有 A，正等 B。T2 已持有 B，正等 A。哪种统一约定能消除题述循环等待？",
+    "options": [
+      "所有路径需要 A、B 时都先锁 A，再锁 B",
+      "保持原先相反顺序，只把锁改成可重入锁",
+      "增加线程池容量使更多线程同时拿锁",
+      "依旧各按原顺序，只延长超时时间"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "当各线程按一致顺序获取锁时，持有 B 的执行路径不会反过来等待 A。可重入性解决的是同一线程重复获取同一把锁。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 123,
+        "section": "并发处理 · 7.8 按顺序获取多把锁"
+      }
+    ]
+  },
+  {
+    "id": "JL025",
+    "topic": "并发处理",
+    "level": "综合",
+    "type": "single",
+    "stem": "下面四种 ReentrantLock 写法中，哪一种满足材料对阻塞加锁位置的要求？",
+    "options": [
+      "try { lock.lock(); work(); } finally { lock.unlock(); }",
+      "lock.lock(); mayThrow(); try { work(); } finally { lock.unlock(); }",
+      "lock.lock(); try { work(); } finally { lock.unlock(); }",
+      "lock.lock(); work(); lock.unlock();"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "获取成功后要立刻进入 try，且在 finally 解锁。中间调用抛异常会绕过 finally。把获取动作放进 try 也可能在获取失败后尝试解锁。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 124,
+        "section": "并发处理 · 7.9 阻塞加锁与释放"
+      },
+      {
+        "file": "java",
+        "page": 125,
+        "section": "并发处理 · 7.9 阻塞加锁与释放"
+      }
+    ]
+  },
+  {
+    "id": "JL026",
+    "topic": "并发处理",
+    "level": "进阶",
+    "type": "single",
+    "stem": "lock.lock() 已成功，紧接着的 check() 在 try 块之前抛出异常。最直接的后果是什么？",
+    "options": [
+      "finally 一定执行，因为 lock 已锁定",
+      "check() 的异常自动释放该 ReentrantLock",
+      "当前调用绕过 finally，可能一直持有锁",
+      "Java 自动把锁转交给下一个等待线程"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "只有进入受保护的 try 块，退出时才会执行对应的 finally。check() 位于 try 之外，可能造成锁泄漏。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 124,
+        "section": "并发处理 · 7.9 阻塞加锁与释放"
+      },
+      {
+        "file": "java",
+        "page": 125,
+        "section": "并发处理 · 7.9 阻塞加锁与释放"
+      }
+    ]
+  },
+  {
+    "id": "JL027",
+    "topic": "并发处理",
+    "level": "综合",
+    "type": "single",
+    "stem": "一次批处理未能通过 tryLock() 拿到锁。接下来哪种分支是安全的？",
+    "options": [
+      "在 finally 中尝试释放其他线程持有的锁",
+      "先 unlock()，再判断是否完成任务",
+      "执行未获锁的分支，跳过受保护逻辑，并且不调用 unlock()",
+      "继续业务逻辑，最后总是 unlock()"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "tryLock() 返回 false 说明当前调用没有拿到锁。受保护的逻辑和对应解锁只能进入成功分支。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 126,
+        "section": "并发处理 · 7.10 tryLock 的结果"
+      }
+    ]
+  },
+  {
+    "id": "JL028",
+    "topic": "并发处理",
+    "level": "综合",
+    "type": "multiple",
+    "stem": "按材料对并发修改同一记录的建议，哪些处理成立？",
+    "options": [
+      "数据库乐观锁可把版本号纳入更新条件",
+      "可在应用、缓存或数据库层通过合适的锁防止更新丢失",
+      "一般场景下冲突概率小于 20% 时材料推荐乐观锁",
+      "材料要求乐观锁只重试一次"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "条件更新可以通过版本号识别读后发生的修改。材料以 20% 作为这条建议中的阈值，并给出乐观锁重试次数至少三次的要求。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 127,
+        "section": "并发处理 · 7.11 避免并发覆盖"
+      }
+    ]
+  },
+  {
+    "id": "JL029",
+    "topic": "并发处理",
+    "level": "综合",
+    "type": "single",
+    "stem": "两个请求同时读到记录版本 7。甲将记录更新为版本 8，之后乙按原版本执行更新条件 WHERE id = ? AND version = 7。乙应怎样处理？",
+    "options": [
+      "删除版本条件后使用旧值覆盖甲的修改",
+      "把 0 行当成成功提交，直接返回新余额",
+      "将影响行数为 0 视作没有完成更新，重新读取新版本，再按约定重试或报告冲突",
+      "忽略更新是否成功，只把旧版本写进缓存"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "版本条件使过时写入不会匹配记录。影响行数为零时必须处理竞争结果，并重新用当前数据计算，有界重试或报告冲突。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 127,
+        "section": "并发处理 · 7.11 版本号条件更新"
+      }
+    ]
+  },
+  {
+    "id": "JL030",
+    "topic": "并发处理",
+    "level": "综合",
+    "type": "single",
+    "stem": "统计显示余额写入冲突率只有 5%。按课件，资金相关的敏感信息更新优先采用什么策略？",
+    "options": [
+      "由于冲突率低，直接进行无条件覆盖",
+      "允许任何读取后隔一段时间按旧值覆盖",
+      "优先按资金敏感场景采用悲观锁，锁定后校验再更新",
+      "一律按低冲突率使用乐观锁，省略余额校验"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "材料中的低冲突率建议是普通并发更新的参考。对资金相关敏感信息，课件另行推荐悲观锁及锁定、判断、更新、释放的顺序。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 127,
+        "section": "并发处理 · 7.11 与 7.13 通用冲突率和资金更新"
+      },
+      {
+        "file": "java",
+        "page": 129,
+        "section": "并发处理 · 7.11 与 7.13 通用冲突率和资金更新"
+      }
+    ]
+  },
+  {
+    "id": "JL031",
+    "topic": "并发处理",
+    "level": "进阶",
+    "type": "single",
+    "stem": "普通非资金记录的预计访问冲突概率为 12%，且未出现其他约束。按课件的数值要求，符合推荐的初步配置是什么？",
+    "options": [
+      "必须使用悲观锁，因为冲突概率大于 10%",
+      "选择乐观锁，只允许重试 1 次",
+      "跳过并发控制，理由是冲突小于 20%",
+      "选择乐观锁，重试次数不低于 3 次"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "在这条规则的一般场景中，冲突率小于 20% 时推荐乐观锁，并要求乐观锁的重试次数不得小于 3 次。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 127,
+        "section": "并发处理 · 7.11 乐观锁选择阈值和重试"
+      }
+    ]
+  },
+  {
+    "id": "JL032",
+    "topic": "并发处理",
+    "level": "进阶",
+    "type": "single",
+    "stem": "多个定时任务共用一个 Timer。其中一个 TimerTask 抛出未捕获运行时异常。哪项判断符合材料？",
+    "options": [
+      "Timer 一定自动重建线程并补跑全部任务",
+      "其余任务也可能停止，建议使用 ScheduledExecutorService 提供任务调度",
+      "所有任务都会被切换到各自独立的线程执行",
+      "仅失败任务停止，其余 TimerTask 总能继续"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "多个 TimerTask 可能共用同一计时线程。未捕获异常可能终止计时线程。ScheduledExecutorService 避免一个任务的失败连带终止同一调度器中的其他任务。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 128,
+        "section": "并发处理 · 7.12 周期任务与异常"
+      }
+    ]
+  },
+  {
+    "id": "JL033",
+    "topic": "并发处理",
+    "level": "综合",
+    "type": "single",
+    "stem": "周期任务触发多个并行子任务。一个子任务失败时，仍须让本轮 await() 有机会结束，且不能影响其他定时任务。哪项设计符合材料？",
+    "options": [
+      "调度采用 ScheduledExecutorService，子任务在 finally 中递减 CountDownLatch 并按业务处理其异常",
+      "用同一个 Timer，子任务失败时跳过 countDown()",
+      "只在主线程外围捕获所有子任务异常，并取消完成通知",
+      "让异常冒泡退出所有调度任务，再由调用方手工重启"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "调度任务异常隔离和子任务完成通知是两个问题。ScheduledExecutorService 避免一个任务的异常终止整个调度器，finally 保证失败路径也通知完成。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 128,
+        "section": "并发处理 · 7.12–7.14 定时任务与子任务完成通知"
+      },
+      {
+        "file": "java",
+        "page": 130,
+        "section": "并发处理 · 7.12–7.14 定时任务与子任务完成通知"
+      }
+    ]
+  },
+  {
+    "id": "JL034",
+    "topic": "并发处理",
+    "level": "综合",
+    "type": "single",
+    "stem": "余额更新涉及冻结金额与可用余额校验。按材料的金融敏感场景建议，哪一执行顺序合适？",
+    "options": [
+      "因预计冲突很少，必须选乐观锁并省略校验",
+      "读取当前状态，在更新后补锁，再释放",
+      "取得悲观锁，校验当前状态，更新，再释放",
+      "先更新，随后异步检查余额是否充足"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "资金相关敏感信息采用悲观锁。锁定后再校验和更新，可以防止判定与更新之间被其他并发修改打断。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 129,
+        "section": "并发处理 · 7.13 金融敏感更新"
+      }
+    ]
+  },
+  {
+    "id": "JL035",
+    "topic": "并发处理",
+    "level": "进阶",
+    "type": "boolean",
+    "stem": "材料中的“一锁、二判、三更新、四释放”允许先根据锁外旧值完成最终校验，锁内只做覆盖式写入。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "材料的顺序是先锁再校验。校验与更新应基于受保护的当前状态，锁外读到的旧值不足以完成最终判断。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 129,
+        "section": "并发处理 · 7.13 资金敏感更新顺序"
+      }
+    ]
+  },
+  {
+    "id": "JL036",
+    "topic": "并发处理",
+    "level": "综合",
+    "type": "multiple",
+    "stem": "主线程在 await() 等待多个异步统计任务。有一个任务抛出异常导致等待超时。哪些改法或判断符合材料？",
+    "options": [
+      "子任务退出前确保自己的 countDown() 被调用",
+      "可把 countDown() 放在子任务的 finally 中",
+      "需要在子线程中处理或显式传递异常",
+      "只在 await() 外围放 try-catch 就能捕获子线程原样抛出的异常"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "CountDownLatch 依靠每项任务完成时递减计数。子线程的异常不会自动跨线程抛到主线程的 try-catch。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 130,
+        "section": "并发处理 · 7.14 CountDownLatch"
+      }
+    ]
+  },
+  {
+    "id": "JL037",
+    "topic": "并发处理",
+    "level": "进阶",
+    "type": "single",
+    "stem": "多个工作线程共用 Random 来生成随机延迟。它没有产生数据错误，但成为性能热点。材料建议 JDK 7 及以后如何处理？",
+    "options": [
+      "使用 ThreadLocalRandom 以减少对同一随机状态的竞争",
+      "把 Random 替换为 Math.random()，并假设它没有共享状态",
+      "给 Random 字段加 volatile，消除内部 seed 竞争",
+      "每次请求给共享 Random 额外加全局锁"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "共享 Random 的调用可以是线程安全的，但多个线程可能竞争同一随机状态。ThreadLocalRandom 减少这类竞争。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 131,
+        "section": "并发处理 · 7.15 随机数实例竞争"
+      }
+    ]
+  },
+  {
+    "id": "JL038",
+    "topic": "并发处理",
+    "level": "综合",
+    "type": "single",
+    "stem": "线程池中每项任务要产生 0 到 9 的整数随机编号，JDK 版本支持 ThreadLocalRandom。哪种写法同时符合材料关于整数随机 API 和减少共享竞争的建议？",
+    "options": [
+      "把 Math.random() 强转成 int 后再乘 10",
+      "ThreadLocalRandom.current().nextInt(10)",
+      "以 Math.random() 为除数计算随机整数",
+      "共享一个 Random，并用全局锁保护同一个实例"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "nextInt(10) 直接返回 0 到 9 范围内的整数。ThreadLocalRandom 减少共享随机状态竞争。把 [0, 1) 先强转 int 会一直得到 0。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 131,
+        "section": "并发处理 · 7.15 与 11.5 整数随机与性能"
+      },
+      {
+        "file": "java",
+        "page": 186,
+        "section": "其他 · 7.15 与 11.5 整数随机与性能"
+      }
+    ]
+  },
+  {
+    "id": "JL039",
+    "topic": "并发处理",
+    "level": "综合",
+    "type": "single",
+    "stem": "延迟初始化示例在同步块内外都判断 helper 是否为空。为让同步块外读取安全，材料对 JDK 5 及以上提出哪项修改？",
+    "options": [
+      "删除内部的检查，只保留外部判断",
+      "仅把构造器改成 public",
+      "将 helper 声明为 volatile，保留内部第二次检查",
+      "把 helper 引用保存到普通静态字段，移除同步块"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "volatile 保证安全发布所需的可见性和顺序。内部检查还需保留，因为多个线程可能都在进入同步块之前看到空值。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 132,
+        "section": "并发处理 · 7.16 双重检查锁"
+      }
+    ]
+  },
+  {
+    "id": "JL040",
+    "topic": "并发处理",
+    "level": "综合",
+    "type": "multiple",
+    "stem": "多个线程都对 volatile int count 执行 count++ 统计访问量。哪些判断正确？",
+    "options": [
+      "count++ 写成 ++count 就具有原子性",
+      "只做高并发统计累加时可考虑 JDK 8 的 LongAdder",
+      "volatile 保证可见性，不能把整次递增合成原子操作",
+      "可以用 AtomicInteger.addAndGet(1) 实现原子递增"
+    ],
+    "answer": [
+      1,
+      2,
+      3
+    ],
+    "explanation": "递增包含读、加和写，仍可能互相覆盖。AtomicInteger 提供原子递增。LongAdder 适用于高并发累计统计。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 133,
+        "section": "并发处理 · 7.17 volatile 与原子累加"
+      }
+    ]
+  },
+  {
+    "id": "JL041",
+    "topic": "并发处理",
+    "level": "综合",
+    "type": "single",
+    "stem": "多个线程上报任务数，需求仅为定期取得累计统计，不要求每次递增返回全局的精确顺序。以下哪项最贴近课件的 JDK 8 建议？",
+    "options": [
+      "使用 Long 对象并通过重新赋值保证原子性",
+      "使用 volatile long 加 count++ 并认为不丢计数",
+      "使用 LongAdder 记录计数",
+      "每次刷新时将所有线程的局部计数重置为 0，而不汇总"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "LongAdder 适用于高并发累加。包装类型或 volatile 都不能使读、加、写组成一个原子步骤。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 133,
+        "section": "并发处理 · 7.17 高并发统计与更新决策"
+      }
+    ]
+  },
+  {
+    "id": "JL042",
+    "topic": "并发处理",
+    "level": "进阶",
+    "type": "single",
+    "stem": "设计评审发现多个线程并发写同一个 HashMap。材料指出扩容时存在什么风险？",
+    "options": [
+      "整张映射表必然自动切换成线程安全模式",
+      "历史实现中可能形成死链并导致 CPU 飙升",
+      "只有键为 null 才会出现并发缺陷",
+      "扩容时只会增加少量内存，写入不会相互影响"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "材料以并发 resize 形成死链为例提示风险。普通 HashMap 对并发写入没有线程安全保证，不能依赖具体版本是否出现该症状。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 134,
+        "section": "并发处理 · 7.18 HashMap 并发扩容"
+      }
+    ]
+  },
+  {
+    "id": "JL043",
+    "topic": "并发处理",
+    "level": "综合",
+    "type": "single",
+    "stem": "每个线程都对自己的 ThreadLocal.set(sharedList) 传入同一个可变 List，然后并发调用 list.add()。为什么仍有线程安全问题？",
+    "options": [
+      "ThreadLocal 隔离的是每线程保存的引用槽，多个槽仍可指向同一个共享对象",
+      "ThreadLocal 会在各线程之间自动合并更新",
+      "ThreadLocal.set 会浅拷贝列表，只有列表元素共享",
+      "只要 ThreadLocal 字段是 static，List 的方法就自动同步"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "每个线程可以有各自的 ThreadLocal 值，但相同引用仍指向同一 List。ThreadLocal 无法为共享对象的更新提供同步。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 135,
+        "section": "并发处理 · 7.19 ThreadLocal 与共享对象"
+      }
+    ]
+  },
+  {
+    "id": "JL044",
+    "topic": "控制语句",
+    "level": "进阶",
+    "type": "multiple",
+    "stem": "按材料对传统 switch 块的要求，哪些做法合规？",
+    "options": [
+      "默认分支为空时可省略，且分支贯穿无需注释",
+      "默认分支放在最后，即使正文为空",
+      "用 break 退出 switch，用 return 退出当前方法",
+      "分支有意贯穿时注明会执行到哪个 case"
+    ],
+    "answer": [
+      1,
+      2,
+      3
+    ],
+    "explanation": "材料要求每个 case 终止或清楚标注贯穿范围，并要求最后保留 default。break 与 return 的退出范围不同。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 137,
+        "section": "控制语句 · 8.1 switch 分支"
+      }
+    ]
+  },
+  {
+    "id": "JL045",
+    "topic": "控制语句",
+    "level": "综合",
+    "type": "single",
+    "stem": "考虑传统 switch (x) { case 1: f(); case 2: g(); break; default: h(); }。若 x = 1，且三个方法都正常返回，以下哪项正确？",
+    "options": [
+      "先调用 f() 再调用 g()，若有意贯穿应补充说明到哪个 case",
+      "依次调用 f()、g()、h()，因为 break 不退出 switch",
+      "只调用 g()，缺少 break 会跳过 case 1",
+      "只调用 f()，每个 case 自动结束"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "传统 case 没有退出语句会继续执行后续 case。这里遇到 case 2 的 break 退出 switch，所以不执行 default。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 137,
+        "section": "控制语句 · 8.1 case 贯穿的执行结果"
+      }
+    ]
+  },
+  {
+    "id": "JL046",
+    "topic": "控制语句",
+    "level": "综合",
+    "type": "single",
+    "stem": "在课件的传统 switch 写法下，外部 String 参数为 null，未检查就进入 switch，且有 case \"null\" 和 default。执行结果是什么？",
+    "options": [
+      "跳过 switch 并继续正常执行",
+      "进入 default，因为 case 均未匹配",
+      "进入 case \"null\"，因为 null 被转换为字符串",
+      "抛出 NullPointerException"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "引用 null 与字符串 \"null\" 是不同值。课件所示的传统 String switch 对 null 会抛出 NPE，default 不负责接收它。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 138,
+        "section": "控制语句 · 8.2 String switch 的空值"
+      }
+    ]
+  },
+  {
+    "id": "JL047",
+    "topic": "控制语句",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "按课件规范，即使 if、else、for、while 或 do 的语句体只有一行，也要写大括号。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "材料对这些控制语句要求使用大括号。一行语句亦在此规范范围内。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 139,
+        "section": "控制语句 · 8.3 控制语句的大括号"
+      }
+    ]
+  },
+  {
+    "id": "JL048",
+    "topic": "控制语句",
+    "level": "综合",
+    "type": "single",
+    "stem": "Integer a = 1, b = 2, c = null; boolean flag = false; Integer result = flag ? a * b : c; 会发生什么？",
+    "options": [
+      "result 的值是 null",
+      "result 的值是 2",
+      "result 的值是 0",
+      "抛出 NullPointerException"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "计算 a * b 的分支是 int，三目表达式按数值类型对齐。实际选中 c 时也会被拆箱成 int，因此对 null 拆箱抛出异常。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 140,
+        "section": "控制语句 · 8.4 三目表达式与拆箱"
+      }
+    ]
+  },
+  {
+    "id": "JL049",
+    "topic": "控制语句",
+    "level": "综合",
+    "type": "single",
+    "stem": "Integer a = 2, b = 3, c = null; boolean flag = false; 需求是在 flag 为真时计算乘积，否则保留可为空的 c。以下哪项满足需求？",
+    "options": [
+      "Integer result = flag ? Integer.valueOf(a * b) : c;",
+      "int result = flag ? Integer.valueOf(a * b) : c;",
+      "Integer result = flag ? a * b : c.intValue();",
+      "Integer result = flag ? a * b : c;"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "首个写法两个分支都是 Integer，选中 c 时直接保留引用。其余写法使用了基本类型目标或分支，仍会将 null 拆箱。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 140,
+        "section": "控制语句 · 8.4 与 11.9 保留可为空的三目结果"
+      },
+      {
+        "file": "java",
+        "page": 190,
+        "section": "其他 · 8.4 与 11.9 保留可为空的三目结果"
+      }
+    ]
+  },
+  {
+    "id": "JL050",
+    "topic": "控制语句",
+    "level": "综合",
+    "type": "single",
+    "stem": "并发控制有缺陷，剩余库存可能从 1 直接变成 -1。退出发放的判断如何改，才能覆盖题述跳过 0 的情况？",
+    "options": [
+      "remaining > 0",
+      "remaining == 1",
+      "remaining <= 0",
+      "remaining == 0"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "区间判断将 0 与负数都纳入停止条件。它能防止等值条件被跳过，库存扣减本身仍要使用正确的并发控制。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 141,
+        "section": "控制语句 · 8.5 高并发退出条件"
+      }
+    ]
+  },
+  {
+    "id": "JL051",
+    "topic": "并发处理",
+    "level": "综合",
+    "type": "multiple",
+    "stem": "抽奖库存由多个线程扣减。原代码先用 volatile int 的 count == 0 判断是否退出，再执行 count--。哪些判断正确？",
+    "options": [
+      "使用不大于零的退出判断可覆盖计数已越过零的情况",
+      "只把 count == 0 改成 count != 0 就能修复超发",
+      "volatile 让先判断再扣减自动成为原子操作",
+      "检查库存和扣减还要作为同一次并发安全的状态更新，避免超发"
+    ],
+    "answer": [
+      0,
+      3
+    ],
+    "explanation": "区间判断覆盖已跨越零的值。对共享库存的检查与状态更新需按同一次原子操作或锁内操作设计。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 133,
+        "section": "并发处理 · 8.5 与 7.17 库存条件和原子性"
+      },
+      {
+        "file": "java",
+        "page": 141,
+        "section": "控制语句 · 8.5 与 7.17 库存条件和原子性"
+      }
+    ]
+  },
+  {
+    "id": "JL052",
+    "topic": "控制语句",
+    "level": "基础",
+    "type": "single",
+    "stem": "按课件，在超过 10 行的方法里，return 或 throw 所在中断逻辑的右大括号后推荐怎样排版？",
+    "options": [
+      "在每一行代码后都插一个空行",
+      "增加空白注释行取代空行",
+      "增加一个空行",
+      "与后面的语句合并在同一行"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "课件用空行分隔中断分支与后续逻辑，使阅读时容易看出提前退出的位置。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 142,
+        "section": "控制语句 · 8.6 中断逻辑后的空行"
+      }
+    ]
+  },
+  {
+    "id": "JL053",
+    "topic": "控制语句",
+    "level": "进阶",
+    "type": "multiple",
+    "stem": "某方法用四层嵌套 if-else 处理非法参数、权限不足、业务关闭等情况。材料推荐哪些改法？",
+    "options": [
+      "视业务状态和规则采用状态模式或策略模式",
+      "维持全部嵌套并将条件合为同一行",
+      "将异常路径提前 return，主流程在后面顺序展开",
+      "如继续用 if-else 表达逻辑，控制在三层以内"
+    ],
+    "answer": [
+      0,
+      2,
+      3
+    ],
+    "explanation": "材料推荐用卫语句先处理异常分支，也列举策略和状态模式。继续采用条件嵌套时应避免超过三层。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 143,
+        "section": "控制语句 · 8.7 卫语句与分支层级"
+      }
+    ]
+  },
+  {
+    "id": "JL054",
+    "topic": "控制语句",
+    "level": "综合",
+    "type": "single",
+    "stem": "支付方法的主要逻辑埋在几层异常分支里，同时一个复杂布尔条件被重复写了三次。以下哪项改法符合材料？",
+    "options": [
+      "继续增加嵌套层数，同时把所有条件写在同一行",
+      "把复杂条件改成每次判断无条件执行所有原子条件",
+      "用卫语句提前处理无资格等异常路径，给仍需使用的复杂条件取有意义的布尔变量名",
+      "删除所有异常分支和复杂条件，由调用者自己试错"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "卫语句把异常路径先处理掉，主流程可顺序阅读。为复杂条件命名可降低理解成本，同时要保留原来必要的短路语义。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 143,
+        "section": "控制语句 · 8.7–8.8 可读的业务分支"
+      },
+      {
+        "file": "java",
+        "page": 144,
+        "section": "控制语句 · 8.7–8.8 可读的业务分支"
+      }
+    ]
+  },
+  {
+    "id": "JL055",
+    "topic": "控制语句",
+    "level": "进阶",
+    "type": "single",
+    "stem": "if 中混合多个方法调用、取反和布尔运算。哪种重构既符合课件建议，又能保持原来的短路行为？",
+    "options": [
+      "用单个字母替代方法和条件变量名称",
+      "在两个分支分别重复整个条件表达式",
+      "先无条件执行每个子表达式并缓存所有结果",
+      "保持同一布尔表达式，赋给有含义的布尔变量，再判断该变量"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "把原条件整体抽取并命名可以降低阅读成本，也保留原表达式内部的求值顺序和短路行为。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 144,
+        "section": "控制语句 · 8.8 复杂条件命名"
+      }
+    ]
+  },
+  {
+    "id": "JL056",
+    "topic": "控制语句",
+    "level": "进阶",
+    "type": "single",
+    "stem": "代码 return (sync = fair) ? new FairSync() : new NonfairSync(); 在评审中暴露了什么问题？",
+    "options": [
+      "括号令赋值变成比较，sync 不会变化",
+      "三目表达式不能依据布尔变量选择对象",
+      "该语句只需增加一个局部变量用于接收返回值",
+      "条件内部隐藏了赋值，宜先独立赋值，再做条件判断"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "sync = fair 会改变 sync，并以赋给它的布尔值决定分支。赋值独立成行可以让状态变化一眼可见。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 145,
+        "section": "控制语句 · 8.9 赋值语句独立"
+      }
+    ]
+  },
+  {
+    "id": "JL057",
+    "topic": "控制语句",
+    "level": "进阶",
+    "type": "multiple",
+    "stem": "循环批量处理记录时，前提是语义允许不重复执行。课件建议考虑把哪些工作移至循环体外？",
+    "options": [
+      "每条记录本来就必须单独执行的业务更新",
+      "不必逐条捕获的异常处理",
+      "可以安全复用的对象或变量定义",
+      "获取数据库连接"
+    ],
+    "answer": [
+      1,
+      2,
+      3
+    ],
+    "explanation": "可复用对象、连接和部分异常边界可挪出循环。是否移动依赖资源生命周期和失败后是否需要继续逐条处理。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 146,
+        "section": "控制语句 · 8.10 循环体中的操作"
+      }
+    ]
+  },
+  {
+    "id": "JL058",
+    "topic": "控制语句",
+    "level": "基础",
+    "type": "single",
+    "stem": "已知 x 是 int。按材料的可读性建议，!(x >= 628) 宜改成什么？",
+    "options": [
+      "x <= 628",
+      "x != 628",
+      "x < 628",
+      "x > 628"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "对整数而言，x 大于或等于 628 的补集恰好是小于 628。直接使用小于更容易读出判断意图。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 147,
+        "section": "控制语句 · 8.11 用正向逻辑表达条件"
+      }
+    ]
+  },
+  {
+    "id": "JL059",
+    "topic": "控制语句",
+    "level": "综合",
+    "type": "single",
+    "stem": "开放接口的文档限制每次查询 100 条，调用方却提交了 1000 项。哪项处理符合材料？",
+    "options": [
+      "先完成整个查询，再裁剪返回结果",
+      "入口检查批量参数和上限，超限时在查询前拒绝",
+      "由调用方自行判断，接口默认接受任何长度",
+      "只在文档中重复声明上限"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "公开接口要落实入参保护。先拒绝超限请求才能避免后端查询和结果构造已消耗大量资源。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 148,
+        "section": "控制语句 · 8.12–8.13 入口参数保护"
+      },
+      {
+        "file": "java",
+        "page": 149,
+        "section": "控制语句 · 8.12–8.13 入口参数保护"
+      }
+    ]
+  },
+  {
+    "id": "JL060",
+    "topic": "控制语句",
+    "level": "进阶",
+    "type": "multiple",
+    "stem": "按材料，哪些方法适合做参数校验？",
+    "options": [
+      "调用少且执行耗时很大的方法",
+      "敏感权限入口",
+      "对外开放的 RPC 或 HTTP 接口",
+      "已由上游校验且高频循环调用的内部方法，一律重复完整校验",
+      "稳定性和可用性要求极高的方法"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "explanation": "材料列出低调用频率、高执行开销、高稳定性、开放接口和敏感权限入口。入口校验可以尽早发现错误输入。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 149,
+        "section": "控制语句 · 8.13 需要参数校验的场合"
+      }
+    ]
+  },
+  {
+    "id": "JL061",
+    "topic": "控制语句",
+    "level": "综合",
+    "type": "multiple",
+    "stem": "一个公开 HTTP 接口读取用户提供的分页参数，将校验过的值传给内部高频 DAO。按课件怎样分工合适？",
+    "options": [
+      "对外入口检查必填与数值范围等有效性",
+      "在调用契约明确且上游已验证的情况下，评估避免 DAO 重复校验",
+      "只让调用方在浏览器中校验，服务端信任原始输入",
+      "因为 DAO 调用多，公开入口也应跳过校验"
+    ],
+    "answer": [
+      0,
+      1
+    ],
+    "explanation": "材料要求公开接口与用户输入经过有效性验证。已明确前置条件的高频内部调用可酌情省略重复校验。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 149,
+        "section": "控制语句 · 8.13–8.14 与 15.4 分层入参校验"
+      },
+      {
+        "file": "java",
+        "page": 150,
+        "section": "控制语句 · 8.13–8.14 与 15.4 分层入参校验"
+      },
+      {
+        "file": "java",
+        "page": 212,
+        "section": "安全规约 · 8.13–8.14 与 15.4 分层入参校验"
+      }
+    ]
+  },
+  {
+    "id": "JL062",
+    "topic": "控制语句",
+    "level": "综合",
+    "type": "multiple",
+    "stem": "哪些情况满足课件给出的可省略参数校验条件？",
+    "options": [
+      "private 方法仅由已完成参数检查的内部调用者调用",
+      "与 Service 同应用部署的高频 DAO 可根据已校验边界酌情省略重复检查",
+      "对外开放的敏感接口默认省略入参保护",
+      "循环高频调用的方法已在说明中注明由外部校验参数"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "材料允许特定内部高频路径或已明确上游保证的 private 方法避免重复校验。开放接口和敏感入口属于需要校验的场合。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 150,
+        "section": "控制语句 · 8.14 可省略参数校验的场合"
+      }
+    ]
+  },
+  {
+    "id": "JL063",
+    "topic": "注释规约",
+    "level": "基础",
+    "type": "multiple",
+    "stem": "按材料，下面哪些位置的说明必须采用 Javadoc 注释？",
+    "options": [
+      "类",
+      "类方法",
+      "类属性",
+      "方法内部普通单行语句注释"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "类、属性与方法的注释采用 /** 内容 */。IDE 可据此显示悬浮说明，Javadoc 工具也能生成对应文档。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 152,
+        "section": "注释规约 · 9.1 Javadoc 注释"
+      }
+    ]
+  },
+  {
+    "id": "JL064",
+    "topic": "注释规约",
+    "level": "进阶",
+    "type": "multiple",
+    "stem": "一个接口方法会按请求冻结余额，并可能抛出余额不足异常。它的 Javadoc 应覆盖哪些信息？",
+    "options": [
+      "方法功能及业务含义",
+      "入参和返回值的含义",
+      "适用时说明实现要求与调用注意事项",
+      "可能抛出的异常",
+      "只放与方法名相同的标题"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "explanation": "材料要求抽象方法及接口方法说明其功能、参数、返回值和异常，还应说明有关的子类实现要求或调用约束。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 153,
+        "section": "注释规约 · 9.2 抽象方法的注释"
+      }
+    ]
+  },
+  {
+    "id": "JL065",
+    "topic": "注释规约",
+    "level": "综合",
+    "type": "single",
+    "stem": "原方法同步返回扣款结果，重构后只接受扣款请求并返回受理号。最有必要再核对什么？",
+    "options": [
+      "更新 Javadoc 的功能、返回值和异常描述，讲清受理与完成的业务区别",
+      "删除全部注释，让调用者从返回类型猜测",
+      "只更新类的创建日期，返回值仍说明为扣款结果",
+      "保留旧注释，因为方法名没变"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "接口的返回语义已发生变化。材料要求抽象方法写清功能和契约，更新时同步调整说明，避免调用者将受理号误当成扣款完成。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 153,
+        "section": "注释规约 · 9.2、9.7 和 9.10 接口契约的维护"
+      },
+      {
+        "file": "java",
+        "page": 158,
+        "section": "注释规约 · 9.2、9.7 和 9.10 接口契约的维护"
+      },
+      {
+        "file": "java",
+        "page": 161,
+        "section": "注释规约 · 9.2、9.7 和 9.10 接口契约的维护"
+      }
+    ]
+  },
+  {
+    "id": "JL066",
+    "topic": "注释规约",
+    "level": "基础",
+    "type": "single",
+    "stem": "根据课件示例，类注释应添加哪些创建信息，日期格式是什么？",
+    "options": [
+      "只添加最近一次运行日期，日期用 yyyy-MM-dd",
+      "创建者、创建日期，日期用 dd/MM/yyyy",
+      "只有创建者，日期由版本库补齐",
+      "创建者和创建日期，日期用 yyyy/MM/dd"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "材料要求每个类写明创建者及日期，示例采用 @author 和 @date，日期格式为 yyyy/MM/dd。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 154,
+        "section": "注释规约 · 9.3 创建者与创建日期"
+      }
+    ]
+  },
+  {
+    "id": "JL067",
+    "topic": "注释规约",
+    "level": "基础",
+    "type": "single",
+    "stem": "方法内有一行需要说明原因的语句。按课件怎样写单行注释？",
+    "options": [
+      "在该语句上方另起一行并使用 //",
+      "只在类文件结尾统一补充说明",
+      "将注释夹在表达式的两个操作数之间",
+      "在语句的同行末尾使用 Javadoc"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "材料要求方法内部单行注释放在被注释语句的上一行。方法内多行注释可采用 /* */ 并与代码对齐。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 155,
+        "section": "注释规约 · 9.4 方法内部注释"
+      }
+    ]
+  },
+  {
+    "id": "JL068",
+    "topic": "注释规约",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "按材料，只给枚举类加一段总体说明即可，枚举的每个数据项可以不注释。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "每个枚举字段都要说明用途。不同常量的业务含义和适用条件，通常需要分别交代。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 156,
+        "section": "注释规约 · 9.5 枚举字段说明"
+      }
+    ]
+  },
+  {
+    "id": "JL069",
+    "topic": "注释规约",
+    "level": "基础",
+    "type": "single",
+    "stem": "团队评审一条关于 TCP 连接超时的注释。按材料建议，哪种写法合适？",
+    "options": [
+      "用清楚的中文说明原因，保留 TCP 等惯用术语",
+      "仅保留缩写，删除影响范围和原因说明",
+      "把所有技术缩写强制替换成长中文全称",
+      "无论是否准确，必须把所有文字写成英文"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "描述应清楚准确。必要时用中文解释，专有名词和关键字可保留惯用的英文写法。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 157,
+        "section": "注释规约 · 9.6 注释语言"
+      }
+    ]
+  },
+  {
+    "id": "JL070",
+    "topic": "注释规约",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "规范允许用中文把业务原因说清楚，并保留 TCP 等技术术语。对于已经自解释的表达式，无需加一条逐字重复的注释。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "课件支持用合适的语言准确表达，并要求注释精简。自解释代码只在有额外的必要信息时才需要补充说明。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 157,
+        "section": "注释规约 · 9.6 与 9.11 注释的可读性"
+      },
+      {
+        "file": "java",
+        "page": 162,
+        "section": "注释规约 · 9.6 与 9.11 注释的可读性"
+      }
+    ]
+  },
+  {
+    "id": "JL071",
+    "topic": "注释规约",
+    "level": "进阶",
+    "type": "multiple",
+    "stem": "接口实现同时修改了入参语义、返回值和异常条件。合并前哪些动作符合材料？",
+    "options": [
+      "更新入参说明",
+      "更新返回值和异常说明",
+      "保留原注释作为新接口的当前说明",
+      "更新受影响的核心业务逻辑说明"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "代码改动涉及外部可见行为时，相关注释应同步调整。否则调用者可能按旧契约使用新逻辑。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 158,
+        "section": "注释规约 · 9.7 代码与注释同步"
+      }
+    ]
+  },
+  {
+    "id": "JL072",
+    "topic": "注释规约",
+    "level": "基础",
+    "type": "multiple",
+    "stem": "按材料，已确认没有使用且可安全移除的哪些内容应清理？",
+    "options": [
+      "方法的局部变量",
+      "仍由公开契约约束且有外部调用者的参数",
+      "类中的字段、方法和内部类",
+      "方法中的无用参数声明"
+    ],
+    "answer": [
+      0,
+      2,
+      3
+    ],
+    "explanation": "无用的成员和局部声明会干扰阅读。公开契约和实际调用者应先核实，避免把外部依赖误判为未使用。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 159,
+        "section": "注释规约 · 9.8 清理未使用的成员"
+      }
+    ]
+  },
+  {
+    "id": "JL073",
+    "topic": "注释规约",
+    "level": "进阶",
+    "type": "single",
+    "stem": "一段旧逻辑已确认永久停用，原始版本已纳入代码仓库。按课件如何处理？",
+    "options": [
+      "把整段永久保留在块注释中",
+      "移到另一个运行文件并继续禁用",
+      "只在上方放一条没有原因的 TODO",
+      "删除这段旧逻辑，必要时查阅版本历史"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "永久无用的代码直接删除。若暂时禁用且未来可能恢复，材料要求说明禁用原因。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 160,
+        "section": "注释规约 · 9.9 注释掉的代码"
+      }
+    ]
+  },
+  {
+    "id": "JL074",
+    "topic": "注释规约",
+    "level": "进阶",
+    "type": "single",
+    "stem": "读者一眼就能看出 put(elephant, fridge) 调用了什么。下面哪种注释最有保留价值？",
+    "options": [
+      "注释仅记录编辑器里显示的行号",
+      "为每行代码添加字面翻译",
+      "说明该调用为何必须放在某个业务校验之后，以及它依赖的业务约束",
+      "原样朗读方法名和每个变量名"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "有效的注释传达设计意图或代码不容易体现的业务条件。逐字重复清楚的方法名和变量名会增加维护成本。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 161,
+        "section": "注释规约 · 9.10–9.11 注释的业务含义"
+      },
+      {
+        "file": "java",
+        "page": 162,
+        "section": "注释规约 · 9.10–9.11 注释的业务含义"
+      }
+    ]
+  },
+  {
+    "id": "JL075",
+    "topic": "注释规约",
+    "level": "进阶",
+    "type": "multiple",
+    "stem": "按材料，哪些特殊注释方式合适？",
+    "options": [
+      "用 FIXME 标记目前错误、不能工作的逻辑",
+      "给标记注明标记人和标记时间，并及时清理",
+      "标记越久越好，永远无需追踪",
+      "用 TODO 标记计划补做的功能"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "TODO 用于待办，FIXME 用于需纠正的错误。记录标记人和时间便于跟进，材料还列出可选的预计处理时间。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 163,
+        "section": "注释规约 · 9.12 TODO 与 FIXME"
+      }
+    ]
+  },
+  {
+    "id": "JL076",
+    "topic": "注释规约",
+    "level": "进阶",
+    "type": "single",
+    "stem": "依据课件这条约定，TODO 作为其描述的 Javadoc 标记可以用于哪里？",
+    "options": [
+      "只用于网页样式文件",
+      "任意 SQL 脚本的每一行",
+      "只用于字段初始值",
+      "类、接口和方法"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "课件将这种 TODO 标记的适用位置列为类、接口和方法，并要求标明标记人和标记时间。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 163,
+        "section": "注释规约 · 9.12 TODO 的范围"
+      }
+    ]
+  },
+  {
+    "id": "JL077",
+    "topic": "前后端规约",
+    "level": "进阶",
+    "type": "multiple",
+    "stem": "按材料评审一个供前端使用的生产 API，设计应明确哪些内容？",
+    "options": [
+      "路径和请求方法",
+      "状态码",
+      "仅请求路径即可",
+      "请求内容及响应体",
+      "协议和域名"
+    ],
+    "answer": [
+      0,
+      1,
+      3,
+      4
+    ],
+    "explanation": "协议、域名、路径、请求方法、请求内容、状态码和响应体共同描述接口。生产环境要求使用 HTTPS。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 165,
+        "section": "前后端规约 · 10.1 API 的基本约定"
+      }
+    ]
+  },
+  {
+    "id": "JL078",
+    "topic": "前后端规约",
+    "level": "综合",
+    "type": "single",
+    "stem": "接口用于在生产环境读取一个用户组，响应支持协商格式。以下哪种设计符合材料的路径与协议要求？",
+    "options": [
+      "HTTPS + POST /Get_User_Groups.xml，把格式写进固定后缀",
+      "HTTPS + GET /user_groups/42，使用 Accept 表明希望的响应格式",
+      "HTTP + GET /user_groups/42.json，使用扩展名指定格式",
+      "HTTPS + GET /getUserGroup/42，路径使用动词和大写字母"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "材料要求生产使用 HTTPS，路径用小写资源名、必要时用下划线分词，避免格式后缀。读取资源用 GET，并可用 Accept 协商响应格式。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 165,
+        "section": "前后端规约 · 10.1 资源路径命名"
+      }
+    ]
+  },
+  {
+    "id": "JL079",
+    "topic": "前后端规约",
+    "level": "基础",
+    "type": "single",
+    "stem": "按课件列举的常见 HTTP 方法，哪组匹配正确？",
+    "options": [
+      "GET 读取，POST 新建，PUT 更新，DELETE 删除",
+      "GET 更新，POST 新建，PUT 读取，DELETE 删除",
+      "GET 读取，POST 删除，PUT 新建，DELETE 更新",
+      "GET 新建，POST 读取，PUT 删除，DELETE 更新"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "请求方法表达的是在资源上执行的常见动作。课件列出的对应关系是 GET 读取、POST 新建、PUT 更新、DELETE 删除。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 165,
+        "section": "前后端规约 · 10.1 HTTP 方法"
+      }
+    ]
+  },
+  {
+    "id": "JL080",
+    "topic": "前后端规约",
+    "level": "综合",
+    "type": "multiple",
+    "stem": "在发送 JSON 请求体并希望收到 JSON 响应的接口中，哪些描述正确？",
+    "options": [
+      "有 Accept 后即可省略携带正文的请求所需的 Content-Type",
+      "请求的 Content-Type 可设为 application/json",
+      "请求的 Accept 可表明期望收到 JSON",
+      "服务端响应的 Content-Type 描述实际响应体的格式"
+    ],
+    "answer": [
+      1,
+      2,
+      3
+    ],
+    "explanation": "Content-Type 说明当前消息体的媒体类型。Accept 说明客户端希望服务端返回的类型，两者各有用途。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 165,
+        "section": "前后端规约 · 10.1 与 10.12 请求和响应格式"
+      },
+      {
+        "file": "java",
+        "page": 166,
+        "section": "前后端规约 · 10.1 与 10.12 请求和响应格式"
+      },
+      {
+        "file": "java",
+        "page": 167,
+        "section": "前后端规约 · 10.1 与 10.12 请求和响应格式"
+      },
+      {
+        "file": "java",
+        "page": 178,
+        "section": "前后端规约 · 10.1 与 10.12 请求和响应格式"
+      }
+    ]
+  },
+  {
+    "id": "JL081",
+    "topic": "前后端规约",
+    "level": "综合",
+    "type": "single",
+    "stem": "要为前端上线读取订单详情的生产接口，超长订单号字段应保持原值。哪种约定同时符合课件的协议、路径与响应要求？",
+    "options": [
+      "HTTP GET /getOrder.json，响应中使用 order_id 字段并返回浮点数",
+      "HTTPS GET /orders/42，响应中使用 orderId 字段并返回字符串",
+      "HTTPS POST /GetOrder，响应中使用 OrderId 字段并返回 Long 数值",
+      "HTTPS GET /orders.xml，响应中使用 ORDER_ID 字段且截断订单号"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "材料采用 HTTPS、名词小写路径和明确的请求方法。JSON key 使用 lowerCamelCase，超大整数通过字符串返回。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 165,
+        "section": "前后端规约 · 10.1、10.4 和 10.6 订单查询接口"
+      },
+      {
+        "file": "java",
+        "page": 170,
+        "section": "前后端规约 · 10.1、10.4 和 10.6 订单查询接口"
+      },
+      {
+        "file": "java",
+        "page": 172,
+        "section": "前后端规约 · 10.1、10.4 和 10.6 订单查询接口"
+      }
+    ]
+  },
+  {
+    "id": "JL082",
+    "topic": "前后端规约",
+    "level": "进阶",
+    "type": "multiple",
+    "stem": "按材料设计生产 API，下列哪些 URL 参数安排合适？",
+    "options": [
+      "为避免设置请求头，把敏感凭据写进路径",
+      "直接把用户密码放在 URL 查询字符串中",
+      "传递经校验且允许公开的页码",
+      "传递不敏感且符合访问要求的排序方向"
+    ],
+    "answer": [
+      2,
+      3
+    ],
+    "explanation": "材料要求通过 URL 传递的参数无敏感信息，或符合对应安全要求。密码和凭据不适合直接置于 URL。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 165,
+        "section": "前后端规约 · 10.1 URL 参数的数据范围"
+      }
+    ]
+  },
+  {
+    "id": "JL083",
+    "topic": "前后端规约",
+    "level": "进阶",
+    "type": "single",
+    "stem": "接口的返回结构约定 orders 是数组，本次查询没有订单。哪种返回值符合课件约定，并可以直接迭代？",
+    "options": [
+      "{\"orders\":\"null\"}",
+      "{\"orders\":null}",
+      "{\"orders\":\"\"}",
+      "{\"orders\":[]}"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "无数据时返回空数组或与接口约定相符的空集合。orders 约定为数组，应返回 []，前端可以用相同的处理路径遍历。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 168,
+        "section": "前后端规约 · 10.2 列表接口无数据"
+      }
+    ]
+  },
+  {
+    "id": "JL084",
+    "topic": "前后端规约",
+    "level": "进阶",
+    "type": "multiple",
+    "stem": "服务器发生错误时，按材料返回给前端的信息应包含哪些部分？",
+    "options": [
+      "完整数据库连接字符串",
+      "errorCode",
+      "errorMessage",
+      "HTTP 状态码",
+      "面向用户的提示信息"
+    ],
+    "answer": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "explanation": "状态码供 HTTP 层判断，errorCode 便于前端识别，errorMessage 帮助排查，用户提示帮助用户理解和处理。排查信息也不能携带敏感数据。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 169,
+        "section": "前后端规约 · 10.3 错误响应组成"
+      }
+    ]
+  },
+  {
+    "id": "JL085",
+    "topic": "前后端规约",
+    "level": "综合",
+    "type": "single",
+    "stem": "同一接口收到三个请求。甲尚未登录，乙已登录但没有访问权限，丙已通过权限检查但请求的记录不存在。依次适合返回哪些状态码？",
+    "options": [
+      "403、401、404",
+      "404、403、401",
+      "401、403、404",
+      "401、404、500"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "401 对应需要身份验证，403 表示拒绝访问，404 对应资源不存在。服务器内部异常还可使用 500。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 169,
+        "section": "前后端规约 · 10.3 HTTP 状态码"
+      }
+    ]
+  },
+  {
+    "id": "JL086",
+    "topic": "前后端规约",
+    "level": "综合",
+    "type": "single",
+    "stem": "支付网关超时，前端需要帮助用户继续操作，排查人员也需要有线索。按课件如何分配两类内容？",
+    "options": [
+      "用户提示解释暂时失败和可采取的操作，errorMessage 记录不含敏感数据的超时原因，可进入前端日志",
+      "把内部异常堆栈直接作为用户文案，将错误原因从日志删除",
+      "只返回通用用户提示，将状态码和排查信息都省略",
+      "把数据库口令和完整栈信息放进 errorMessage，隐藏控件会自动保护它们"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "友好的用户提示与排查消息服务不同读者。errorMessage 可用于追踪，但仍要排除敏感数据。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 169,
+        "section": "前后端规约 · 10.3 与 10.5 排查信息与用户提示"
+      },
+      {
+        "file": "java",
+        "page": 171,
+        "section": "前后端规约 · 10.3 与 10.5 排查信息与用户提示"
+      }
+    ]
+  },
+  {
+    "id": "JL087",
+    "topic": "前后端规约",
+    "level": "综合",
+    "type": "single",
+    "stem": "生产交易由于系统内部异常失败。问题要支持内部排查，又要给用户清楚的下一步提示。哪项实现符合材料？",
+    "options": [
+      "返回 200 伴随成功文案，只在控制台 printStackTrace()",
+      "返回 404，用户提示原样包含内部连接信息",
+      "响应使用 500 并含错误码和安全的提示，内部用 ERROR 记录业务流水和异常堆栈",
+      "只保留一条无流水的 INFO，然后把堆栈发给用户"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "系统内部异常可用 500，用户获得清楚的提示。内部 ERROR 应带定位交易所需的流水号和足够的异常上下文，并遵守敏感信息要求。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 169,
+        "section": "前后端规约 · 10.3 与 12.4 对外错误和内部排查"
+      },
+      {
+        "file": "java",
+        "page": 195,
+        "section": "日志 · 10.3 与 12.4 对外错误和内部排查"
+      },
+      {
+        "file": "java",
+        "page": 197,
+        "section": "日志 · 10.3 与 12.4 对外错误和内部排查"
+      }
+    ]
+  },
+  {
+    "id": "JL088",
+    "topic": "前后端规约",
+    "level": "基础",
+    "type": "multiple",
+    "stem": "哪些 JSON key 符合课件要求的小写开头、语义完整的 lowerCamelCase 写法？",
+    "options": [
+      "error_message",
+      "orderList",
+      "ErrorMessage",
+      "msg",
+      "errorCode",
+      "assetStatus"
+    ],
+    "answer": [
+      1,
+      4,
+      5
+    ],
+    "explanation": "errorCode、assetStatus、orderList 按驼峰分词且含义明确。大写开头、下划线分隔或含义过于模糊的缩写不符合示例。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 170,
+        "section": "前后端规约 · 10.4 JSON 字段命名"
+      }
+    ]
+  },
+  {
+    "id": "JL089",
+    "topic": "前后端规约",
+    "level": "综合",
+    "type": "single",
+    "stem": "一个 Long 类型的订单号为 9007199254740993。浏览器需要原样展示它并传回后端。JSON 中怎样返回最可靠？",
+    "options": [
+      "以 JSON 数值直接返回，前端读取为普通 Number",
+      "返回截去末位的 JSON 数值",
+      "转换为 double 后再按整数写入响应",
+      "返回字符串 \"9007199254740993\""
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "9007199254740993 超出 JavaScript Number 的安全整数范围。返回字符串可以保留原始十进制标识符，避免浮点数舍入。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 172,
+        "section": "前后端规约 · 10.6 超大整数的接口返回"
+      }
+    ]
+  },
+  {
+    "id": "JL090",
+    "topic": "前后端规约",
+    "level": "进阶",
+    "type": "boolean",
+    "stem": "2 的 53 次方可以用 JavaScript Number 表示。因此超过 2 的 53 次方的每个 Long 都能用 Number 精确表示。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "某些较大的整数仍有精确表示，比如某些 2 的幂。相邻整数不能全部精确表示，所以不能凭某个边界值可表示来推断所有订单号都能保持精度。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 172,
+        "section": "前后端规约 · 10.6 整数精度范围"
+      }
+    ]
+  },
+  {
+    "id": "JL091",
+    "topic": "前后端规约",
+    "level": "综合",
+    "type": "single",
+    "stem": "批量退货的商品 ID 已使 URL 参数超过材料上限。接口允许改用正文，怎样改造既避开截断又控制资源消耗？",
+    "options": [
+      "用请求体承载列表，并限制正文大小和批量条数",
+      "先把完整列表放入 URL，后端再检查是否被截断",
+      "把 URL 参数压成一个无上限的字符串",
+      "用正文承载列表后取消所有长度限制"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "材料规定 URL 传参不能超过 2048 字节，请求正文也须控制长度。正文上限和条数限制分别约束传输开销与后端处理量。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 173,
+        "section": "前后端规约 · 10.7–10.8 HTTP 参数长度"
+      },
+      {
+        "file": "java",
+        "page": 174,
+        "section": "前后端规约 · 10.7–10.8 HTTP 参数长度"
+      }
+    ]
+  },
+  {
+    "id": "JL092",
+    "topic": "前后端规约",
+    "level": "进阶",
+    "type": "multiple",
+    "stem": "按材料给出的口径，哪些说法正确？",
+    "options": [
+      "URL 传递参数限制为 2048 字节",
+      "请求体也要限制长度",
+      "课件例举 nginx 默认值 1 MB、Tomcat 默认值 2 MB",
+      "课件规定任何环境的请求体限制必须为 2048 字节"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "2048 字节对应材料的 URL 参数要求。正文另有限制，1 MB 与 2 MB 是课件对对应服务组件的示例，应结合实际部署配置理解。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 173,
+        "section": "前后端规约 · 10.7–10.8 长度限制与材料示例"
+      },
+      {
+        "file": "java",
+        "page": 174,
+        "section": "前后端规约 · 10.7–10.8 长度限制与材料示例"
+      }
+    ]
+  },
+  {
+    "id": "JL093",
+    "topic": "控制语句",
+    "level": "综合",
+    "type": "multiple",
+    "stem": "上传接口既要接受正文中的订单清单，又可能被调用方误传大量记录。哪些防护有助于材料所说的资源控制？",
+    "options": [
+      "让正文承载业务数据，并按接口约定指定 Content-Type",
+      "在查库前验证清单元素数量",
+      "把超出上限的请求逐字段搬回 URL",
+      "先完整查库后再验证条数",
+      "限制请求体长度"
+    ],
+    "answer": [
+      0,
+      1,
+      4
+    ],
+    "explanation": "正文上限防止无界读入，条数校验防止数据库与内存处理过量，Content-Type 则明确正文格式。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 148,
+        "section": "控制语句 · 10.7–10.8 与 8.12 批量接口边界"
+      },
+      {
+        "file": "java",
+        "page": 173,
+        "section": "前后端规约 · 10.7–10.8 与 8.12 批量接口边界"
+      },
+      {
+        "file": "java",
+        "page": 174,
+        "section": "前后端规约 · 10.7–10.8 与 8.12 批量接口边界"
+      }
+    ]
+  },
+  {
+    "id": "JL094",
+    "topic": "前后端规约",
+    "level": "进阶",
+    "type": "single",
+    "stem": "一共有 12 页。第一次用户输入 0，第二次输入 20。按材料，前端第一次发什么参数，后端第二次返回什么？",
+    "options": [
+      "页码 1，第一页",
+      "页码 1，最后一页（第 12 页）",
+      "页码 0，最后一页（第 12 页）",
+      "页码 0，空页面"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "输入小于 1 时前端发第一页参数。后端发现请求页码超过总页数，则返回最后一页。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 175,
+        "section": "前后端规约 · 10.9 分页越界"
+      }
+    ]
+  },
+  {
+    "id": "JL095",
+    "topic": "前后端规约",
+    "level": "进阶",
+    "type": "multiple",
+    "stem": "按材料，服务器怎样处理内部跳转与外部跳转？",
+    "options": [
+      "允许各模块自行拼接外部 HTTP 地址",
+      "外部跳转地址由 URL 统一代理模块生成",
+      "内部请求也必须绕到浏览器再发一次",
+      "内部跳转使用 forward"
+    ],
+    "answer": [
+      1,
+      3
+    ],
+    "explanation": "内部处理用 forward。外部地址统一生成，便于统一管理 URL 并适配线上 HTTPS。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 176,
+        "section": "前后端规约 · 10.10 内外部重定向"
+      }
+    ]
+  },
+  {
+    "id": "JL096",
+    "topic": "前后端规约",
+    "level": "进阶",
+    "type": "single",
+    "stem": "接口响应允许由共享缓存复用 120 秒。课件示例用哪个 HTTP 头及指令表达共享缓存有效期？",
+    "options": [
+      "Content-Type: s-maxage=120",
+      "Accept: s-maxage=120",
+      "Cache-Control: s-maxage=120",
+      "Cache-Control: s-maxage=120ms"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "课件在 Cache-Control 示例中用 s-maxage 指定共享缓存的新鲜度，时间单位为秒。标记缓存策略有利于减少重复交互。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 177,
+        "section": "前后端规约 · 10.11 缓存标记"
+      }
+    ]
+  },
+  {
+    "id": "JL097",
+    "topic": "前后端规约",
+    "level": "基础",
+    "type": "single",
+    "stem": "材料推荐前后端交换数据优先采用哪种格式及媒体类型？",
+    "options": [
+      "CSV，text/csv",
+      "JSON，application/json",
+      "XML，application/xml",
+      "HTML，text/html"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "课件列举 HTTP 可传输多种格式，并推荐使用易读、精简的 JSON 作为该场景的标准交换格式。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 178,
+        "section": "前后端规约 · 10.12 数据交换格式"
+      }
+    ]
+  },
+  {
+    "id": "JL098",
+    "topic": "前后端规约",
+    "level": "进阶",
+    "type": "single",
+    "stem": "按材料，前后端约定的日期时间格式和时区是什么？",
+    "options": [
+      "yyyy-MM-dd HH:mm:ss，GMT",
+      "yyyy-MM-dd hh:mm:ss，各浏览器本地时区",
+      "yyyy/MM/dd HH:mm:ss，客户端自行推断时区",
+      "YYYY-mm-DD HH:MM:SS，GMT"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "课件约定统一格式和 GMT 时区。格式中的 MM 对应月份，mm 对应分钟，HH 对应 24 小时制。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 179,
+        "section": "前后端规约 · 10.13 时间格式与时区"
+      }
+    ]
+  },
+  {
+    "id": "JL099",
+    "topic": "前后端规约",
+    "level": "进阶",
+    "type": "single",
+    "stem": "团队准备为资源接口增加版本区分，并按材料做版本管理。推荐把版本信息放在哪里？",
+    "options": [
+      "每个资源 ID 的末尾",
+      "响应中业务字段的字段名里",
+      "每个 URL 资源名的中间",
+      "HTTP 头信息"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "课件建议在 HTTP 头中携带版本信息，资源路径可以保持稳定，减少版本切换时的路径变化。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 180,
+        "section": "前后端规约 · 10.14 API 版本信息"
+      }
+    ]
+  },
+  {
+    "id": "JL100",
+    "topic": "前后端规约",
+    "level": "进阶",
+    "type": "boolean",
+    "stem": "按课件，只要在所有接口 URL 加上版本号，就已经满足其关于接口版本控制位置的建议。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "课件建议保持资源路径，版本控制在 HTTP 头信息体现，以减少不同版本切换和地址迁移的复杂度。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 180,
+        "section": "前后端规约 · 10.14 版本切换"
+      }
+    ]
+  },
+  {
+    "id": "JL101",
+    "topic": "其他",
+    "level": "进阶",
+    "type": "single",
+    "stem": "校验方法高频调用，使用的正则表达式固定。哪种修改有利于避免重复预编译？",
+    "options": [
+      "把单个可变 Matcher 给所有线程同时使用",
+      "把 Pattern.compile(...) 放在可复用的字段初始化中，每次创建本次调用所需的 Matcher",
+      "每处理一条记录就重新 Pattern.compile(...)",
+      "把同一个正则放进循环体中重复编译两次"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "固定规则可以预编译为可复用的 Pattern。每次匹配使用对应的 Matcher，就不会每次重编译规则或共享可变匹配状态。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 182,
+        "section": "其他 · 11.1 正则预编译"
+      }
+    ]
+  },
+  {
+    "id": "JL102",
+    "topic": "其他",
+    "level": "综合",
+    "type": "multiple",
+    "stem": "服务用固定正则验证自由文本。哪些措施分别控制重复工作和极端输入带来的消耗？",
+    "options": [
+      "控制服务端接收的字符串长度",
+      "使用单个全局 Matcher 任由多线程同时修改",
+      "取消服务端校验，只靠前端限制",
+      "预编译后复用 Pattern",
+      "检查正则在极端输入上的性能"
+    ],
+    "answer": [
+      0,
+      3,
+      4
+    ],
+    "explanation": "预编译可减少每次调用的规则编译开销。预编译不会自动限制单次匹配需要的工作，因此还要控制输入大小并检查规则。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 182,
+        "section": "其他 · 11.1 与 15.4 固定正则和超长输入"
+      },
+      {
+        "file": "java",
+        "page": 212,
+        "section": "安全规约 · 11.1 与 15.4 固定正则和超长输入"
+      }
+    ]
+  },
+  {
+    "id": "JL103",
+    "topic": "其他",
+    "level": "综合",
+    "type": "single",
+    "stem": "一个对象包含可变地址列表。将 Apache BeanUtils 换成材料推荐的 Spring BeanUtils 做常规属性拷贝后，怎样理解源对象和目标对象的地址列表？",
+    "options": [
+      "目标对象的集合属性会被自动清空",
+      "浅拷贝通常共享嵌套引用。若需隔离修改，要单独复制该列表及必要的元素",
+      "性能改善意味着完整递归拷贝全部成员",
+      "目标列表自动成为不可变对象"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "材料列举 Spring BeanUtils、Cglib BeanCopier 作为替代方案，也提醒它们是浅拷贝。拷贝引用后，修改底层可变对象的影响仍可能传播。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 183,
+        "section": "其他 · 11.2 属性拷贝与浅拷贝"
+      }
+    ]
+  },
+  {
+    "id": "JL104",
+    "topic": "其他",
+    "level": "进阶",
+    "type": "single",
+    "stem": "Velocity 模板读取 user 的 name 和基本类型 boolean active。按课件，模板和 POJO 访问器如何配合？",
+    "options": [
+      "把 boolean 字段命名为 isActive 后，要求访问器命名为 getIsIsActive()",
+      "模板用属性名读取，模板引擎按约定调用 getName() 与 isActive()",
+      "模板只能访问 public 字段，不能通过访问器读取",
+      "模板必须显式拼接 getter 的完整 Java 方法体"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "Velocity 依据属性名调用 getter。材料对基本类型 boolean 给出的访问器约定是 isXxx()，属性字段名无需带 is 前缀。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 184,
+        "section": "其他 · 11.3 Velocity 取 POJO 属性"
+      }
+    ]
+  },
+  {
+    "id": "JL105",
+    "topic": "其他",
+    "level": "综合",
+    "type": "single",
+    "stem": "后台变量 var 可能不存在，页面希望显示空白而非把变量表达式原样显示。按材料应怎样写？",
+    "options": [
+      "var!",
+      "!var",
+      "$!{var}",
+      "${var}"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "在 Velocity 的形式化引用中加入感叹号是安静引用写法。变量空或不存在时，它可避免页面直接显示未解析的表达式。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 185,
+        "section": "其他 · 11.4 Velocity 空值安静引用"
+      }
+    ]
+  },
+  {
+    "id": "JL106",
+    "topic": "其他",
+    "level": "综合",
+    "type": "single",
+    "stem": "用户地址由后端查询后交给 Velocity 页面，可能没有记录。怎样同时兼顾空值、模板展示和异常安全？",
+    "options": [
+      "模板通过多层 getter 直接连着访问，为空时继续执行",
+      "依赖非空结果集合保证每个元素和所有属性都非空",
+      "把地址的数据库查询与默认值业务规则都写进模板",
+      "后端安全读取缺省值，模板保持简单，对可缺失的展示变量使用安静引用"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "远程或数据库取值应处理空值，复杂准备逻辑放在后端。Velocity 的安静引用可以避免缺失变量显示为占位表达式。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 185,
+        "section": "其他 · 11.4、11.6 和 11.9 视图缺省值"
+      },
+      {
+        "file": "java",
+        "page": 187,
+        "section": "其他 · 11.4、11.6 和 11.9 视图缺省值"
+      },
+      {
+        "file": "java",
+        "page": 190,
+        "section": "其他 · 11.4、11.6 和 11.9 视图缺省值"
+      }
+    ]
+  },
+  {
+    "id": "JL107",
+    "topic": "其他",
+    "level": "进阶",
+    "type": "multiple",
+    "stem": "根据材料，以下对 Math.random() 的判断哪些成立？",
+    "options": [
+      "若要取指定范围的整数，可使用 Random.nextInt(bound)",
+      "返回范围为 (0, 1]",
+      "不会返回 1.0",
+      "返回 double",
+      "可能返回 0.0"
+    ],
+    "answer": [
+      0,
+      2,
+      3,
+      4
+    ],
+    "explanation": "Math.random() 的范围为 [0, 1)。如果取值用于除数，应考虑零的情况。整数随机数可用对应的整数 API。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 186,
+        "section": "其他 · 11.5 随机数范围"
+      }
+    ]
+  },
+  {
+    "id": "JL108",
+    "topic": "其他",
+    "level": "进阶",
+    "type": "single",
+    "stem": "页面模板同时查询数据库、计算交易费用并渲染结果。按材料，这段代码应如何拆分？",
+    "options": [
+      "模型或控制器准备展示所需的数据，模板负责呈现",
+      "由模板调用多个远程服务并管理事务",
+      "把更多数据库查询移入模板以便集中维护",
+      "维持模板中的业务规则，只把变量重命名"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "材料以 MVC 职责划分为依据，视图负责展示。复杂业务逻辑应放在相应的模型或控制器处理流程中。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 187,
+        "section": "其他 · 11.6 视图模板职责"
+      }
+    ]
+  },
+  {
+    "id": "JL109",
+    "topic": "其他",
+    "level": "综合",
+    "type": "single",
+    "stem": "后台任务把所有历史结果无限期留在一个可扩容的内存映射中，创建时已传入初始容量 1000。为什么仍需改造？",
+    "options": [
+      "初始容量 1000 等同于硬上限，无需改造",
+      "使用默认初始容量就可以保证无限增长时不耗尽内存",
+      "初始容量只是分配提示，还需依据用途限制增长或安排清理",
+      "只加大初始容量即可消除这类风险"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "材料要求在构造或初始化时考量大小并防止无限增长。对可扩容结构，仅设置初始容量不能限制长期保留的数据量。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 188,
+        "section": "其他 · 11.7 数据结构的容量"
+      }
+    ]
+  },
+  {
+    "id": "JL110",
+    "topic": "其他",
+    "level": "进阶",
+    "type": "boolean",
+    "stem": "初始化指定容量有助于规划资源，但普通可扩容容器的初始容量本身不能约束长期增长。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "容量估算和增长上限是两件事。要在长期运行中限制内存，需要明确容量策略、淘汰或其他生命周期约束。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 188,
+        "section": "其他 · 11.7 容器初始容量和上限"
+      }
+    ]
+  },
+  {
+    "id": "JL111",
+    "topic": "其他",
+    "level": "进阶",
+    "type": "single",
+    "stem": "按材料，某段代码因活动暂停被注释掉，确定未来可能恢复。哪项处理符合课件示例？",
+    "options": [
+      "将过期配置永久保留且无需复核",
+      "删除说明，只保留时间戳作为代码",
+      "只逐行注释，没有任何说明",
+      "在该段上方用三个斜杠说明被禁用的原因"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "课件给出用 /// 说明临时注释原因的约定。不再使用的代码段和过期配置则应及时清理。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 189,
+        "section": "其他 · 11.8 清理代码和配置"
+      }
+    ]
+  },
+  {
+    "id": "JL112",
+    "topic": "其他",
+    "level": "综合",
+    "type": "single",
+    "stem": "Integer lookup() 可能返回 null。定义 int remaining() { return lookup(); }，本次查询没有记录。调用 remaining() 会怎样？",
+    "options": [
+      "能够正常返回 Optional.empty()",
+      "返回基本类型默认值 0",
+      "得到 null，但仍按 int 传给调用者",
+      "return 处自动拆箱，抛出 NullPointerException"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "方法承诺返回 int，返回语句会把 Integer 拆箱。没有值时解除包装会抛出 NPE。应在明确业务语义后处理缺值。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 190,
+        "section": "其他 · 11.9 基本类型返回值与空包装对象"
+      }
+    ]
+  },
+  {
+    "id": "JL113",
+    "topic": "其他",
+    "level": "进阶",
+    "type": "multiple",
+    "stem": "下列哪些情况需要按材料考虑空值？",
+    "options": [
+      "集合非空就能保证取出的每项都具有有效对象",
+      "集合非空，但取到的元素本身可能为 null",
+      "链式访问的中间对象可能不存在",
+      "读取远程调用或 Session 的返回值",
+      "数据库查询没有匹配结果"
+    ],
+    "answer": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "explanation": "容器非空不能保证元素非空。数据库、远程调用、Session 以及对象链的各环节也都需要检查缺值情况。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 190,
+        "section": "其他 · 11.9 空值的来源"
+      }
+    ]
+  },
+  {
+    "id": "JL114",
+    "topic": "其他",
+    "level": "综合",
+    "type": "single",
+    "stem": "远程调用返回 Order，且其 Address 和 String city 都可能缺失。界面合同约定缺值时展示“未知”。哪个实现符合该合同？",
+    "options": [
+      "先判断 order 是否为空，之后直接对 order.getAddress() 的结果调用 getCity()",
+      "Optional.of(order).map(Order::getAddress).map(Address::getCity).get()",
+      "Optional.ofNullable(order).map(Order::getAddress).map(Address::getCity).orElse(\"未知\")",
+      "order.getAddress().getCity()，因为最后一段才可能为空"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "ofNullable 可容纳空初值，map 在没有值时跳过调用，返回 null 时转为空。最后 orElse 为缺值提供约定的默认内容。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 190,
+        "section": "其他 · 11.9 链式空值处理"
+      }
+    ]
+  },
+  {
+    "id": "JL115",
+    "topic": "日志",
+    "level": "基础",
+    "type": "single",
+    "stem": "按课件，可选用哪一组日志框架替代旧的 Log4j？",
+    "options": [
+      "Log4j 2、Logback",
+      "Java 序列化框架、Log4j 1",
+      "Log4j 1、System.out.println",
+      "只能使用控制台打印"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "材料禁止使用旧版 Log4j，列出 Log4j 2 和 Logback 作为可用选择。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 192,
+        "section": "日志 · 12.1 日志框架"
+      }
+    ]
+  },
+  {
+    "id": "JL116",
+    "topic": "日志",
+    "level": "进阶",
+    "type": "single",
+    "stem": "按材料列出的默认日志级别，从低到高的顺序是什么？",
+    "options": [
+      "OFF、TRACE、DEBUG、INFO、WARN、ERROR、FATAL、ALL",
+      "ALL、TRACE、DEBUG、INFO、WARN、ERROR、FATAL、OFF",
+      "ALL、TRACE、DEBUG、INFO、ERROR、WARN、FATAL、OFF",
+      "ALL、DEBUG、TRACE、WARN、INFO、ERROR、FATAL、OFF"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "课件列出从 ALL 到 OFF 的顺序。业务应用通常使用 DEBUG、INFO、WARN 和 ERROR 四个级别。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 193,
+        "section": "日志 · 12.2 日志级别"
+      }
+    ]
+  },
+  {
+    "id": "JL117",
+    "topic": "日志",
+    "level": "基础",
+    "type": "boolean",
+    "stem": "按材料，业务日志和系统日志可以直接用 System.out 输出到生产控制台，便于快速排查。",
+    "options": [
+      "正确",
+      "错误"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "材料规定业务日志和系统日志不得输出到控制台，应通过日志设施按统一配置输出。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 194,
+        "section": "日志 · 12.3 日志输出位置"
+      }
+    ]
+  },
+  {
+    "id": "JL118",
+    "topic": "日志",
+    "level": "综合",
+    "type": "single",
+    "stem": "交易处理依次发生三件事。正常进入处理，发现次要字段不合法但按默认值继续，最后核心校验失败而终止。按课件，三条日志应依次记为什么级别？",
+    "options": [
+      "ERROR、WARN、INFO",
+      "INFO、WARN、ERROR",
+      "WARN、ERROR、DEBUG",
+      "DEBUG、INFO、WARN"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "INFO 记录正常处理步骤，WARN 适用于异常但业务仍能继续，ERROR 适用于交易无法完成。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 195,
+        "section": "日志 · 12.4 按交易影响区分日志级别"
+      },
+      {
+        "file": "java",
+        "page": 196,
+        "section": "日志 · 12.4 按交易影响区分日志级别"
+      }
+    ]
+  },
+  {
+    "id": "JL119",
+    "topic": "日志",
+    "level": "进阶",
+    "type": "multiple",
+    "stem": "关于生产交易日志，以下哪些符合课件？",
+    "options": [
+      "INFO 中不得打印敏感信息",
+      "为了排查方便在 INFO 中记录完整敏感信息",
+      "INFO 用于记录交易步骤并带上交易流水信息",
+      "生产环境必须关闭 DEBUG"
+    ],
+    "answer": [
+      0,
+      2,
+      3
+    ],
+    "explanation": "课件要求 INFO 带追踪交易所需的流水信息，禁止该级别记录敏感数据，并要求生产关闭 DEBUG。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 195,
+        "section": "日志 · 12.4 调试日志与生产配置"
+      }
+    ]
+  },
+  {
+    "id": "JL120",
+    "topic": "日志",
+    "level": "综合",
+    "type": "single",
+    "stem": "交易日志要关联到一笔业务，同时页面列表需要展示联系手机号。哪些数据可分别用于这两处？",
+    "options": [
+      "页面显示完整手机号，日志删除所有交易追踪标识",
+      "INFO 和页面都完整记录手机号以便检索",
+      "只在页面脱敏，生产 INFO 仍可无条件记录所有敏感信息",
+      "生产 INFO 记录匹配交易的业务流水号，页面只展示脱敏手机号"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "材料要求生产 INFO 具备可追踪的流水信息且不打印敏感数据，用户敏感数据展示前须脱敏。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 195,
+        "section": "日志 · 12.4 与 15.2 日志和展示"
+      },
+      {
+        "file": "java",
+        "page": 210,
+        "section": "安全规约 · 12.4 与 15.2 日志和展示"
+      }
+    ]
+  },
+  {
+    "id": "JL121",
+    "topic": "日志",
+    "level": "综合",
+    "type": "single",
+    "stem": "远程调用异常，当前代码只记录 e.getMessage()，记录中也没有业务流水。按课件如何增强可排查性？",
+    "options": [
+      "吞掉异常并输出固定的 INFO 文案",
+      "把所有用户输入无过滤地写进普通交易日志",
+      "只记录异常类名并去掉流水号",
+      "记录对应业务流水号和有用的上下文，并将异常对象作为日志方法的 Throwable 参数"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "业务流水号用于串起该交易，异常对象可供日志框架输出堆栈。只调用 getMessage() 往往只保留一条消息，缺少调用位置。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 196,
+        "section": "日志 · 12.4 排查用的日志示例"
+      },
+      {
+        "file": "java",
+        "page": 197,
+        "section": "日志 · 12.4 排查用的日志示例"
+      }
+    ]
+  },
+  {
+    "id": "JL122",
+    "topic": "日志",
+    "level": "进阶",
+    "type": "multiple",
+    "stem": "哪些写法有助于材料示例中的交易追踪？",
+    "options": [
+      "仍可降级继续时在 WARN 记录异常字段及采用的默认处理",
+      "交易无法继续时使用 ERROR 记录失败原因",
+      "各步骤统一输出“交易处理”，省略唯一标识",
+      "业务开始与结束的 INFO 都包含同一业务流水号"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "同一个流水号让不同阶段的日志可以对应起来。记录继续或终止的真实影响，排查人员才能按级别定位问题。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 196,
+        "section": "日志 · 12.4 交易开始与结束日志"
+      },
+      {
+        "file": "java",
+        "page": 197,
+        "section": "日志 · 12.4 交易开始与结束日志"
+      }
+    ]
+  },
+  {
+    "id": "JL123",
+    "topic": "文件处理",
+    "level": "进阶",
+    "type": "single",
+    "stem": "实现文件复制，原代码循环调用 read() 和 write(int)，每轮读写一个字节。按课件怎样处理？",
+    "options": [
+      "使用缓冲区分批读写，或使用符合要求的 Files 工具方法",
+      "每轮重新打开输入和输出文件再读写一个字节",
+      "不改读写代码，只增加循环次数",
+      "先转成字符后继续逐字符写入任意二进制文件"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "按块读写可以降低反复进行单字节 I/O 的开销。适用时可以选用 JDK 7 后的 Files 工具方法。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 199,
+        "section": "文件处理 · 13.1 文件读写缓冲"
+      }
+    ]
+  },
+  {
+    "id": "JL124",
+    "topic": "文件处理",
+    "level": "综合",
+    "type": "single",
+    "stem": "大文件必须允许导出，但不需要在内存中保存整个文件。一种实现使用 Files.readAllBytes 后写出，另一种循环按块拷贝。按材料，哪种适合此场景？",
+    "options": [
+      "按字节复制，避免设置任何缓冲区",
+      "使用 readAllBytes，再把文件声明为无大小限制",
+      "以文件大小为缓冲区容量，分配好全部空间再复制",
+      "按块拷贝并正确关闭资源，避免大文件整体占用内存"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "课件分别强调批量 I/O 和整份读取前的大小检查。本题不需要全量加载，可用有限缓冲区完成拷贝。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 199,
+        "section": "文件处理 · 13.1–13.2 批量复制与读入内存的边界"
+      },
+      {
+        "file": "java",
+        "page": 200,
+        "section": "文件处理 · 13.1–13.2 批量复制与读入内存的边界"
+      }
+    ]
+  },
+  {
+    "id": "JL125",
+    "topic": "文件处理",
+    "level": "综合",
+    "type": "single",
+    "stem": "用 byte[] buffer 拷贝文件，int n = in.read(buffer) 读到最后一块且 n 小于 buffer.length。应怎样写这一块？",
+    "options": [
+      "out.write(buffer, n, buffer.length - n)",
+      "out.write(n)",
+      "out.write(buffer, 0, n)",
+      "out.write(buffer)"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "按块读写时每轮写入本次实际读到的 n 个字节。写入整个缓冲区可能把上一轮残留的字节追加到输出文件。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 199,
+        "section": "文件处理 · 13.1 按块复制的末块"
+      }
+    ]
+  },
+  {
+    "id": "JL126",
+    "topic": "文件处理",
+    "level": "综合",
+    "type": "single",
+    "stem": "服务按现有接口需要将一个文件整份读入内存，文件来自用户。哪项对溢出风险的控制符合材料？",
+    "options": [
+      "只根据文件名后缀判断它有多大",
+      "先读进数组，再以数组的大小检查上限",
+      "读取全部字节前检查文件大小，超出业务上限就拒绝",
+      "在运行参数里指定更大的堆，取消所有输入限制"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "读取全部内容本身可能消耗大量堆内存。课件以 Files.size(...) 检查大小为例，超过上限应在整份读取前处理。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 200,
+        "section": "文件处理 · 13.2 检查文件大小"
+      }
+    ]
+  },
+  {
+    "id": "JL127",
+    "topic": "单元测试",
+    "level": "基础",
+    "type": "multiple",
+    "stem": "材料把单元测试的哪些特点概括为 AIR？",
+    "options": [
+      "Repeatable，可重复",
+      "Interconnected，各测试彼此依赖",
+      "Randomized，每次结果不受控制",
+      "Automatic，自动化",
+      "Independent，独立性"
+    ],
+    "answer": [
+      0,
+      3,
+      4
+    ],
+    "explanation": "AIR 要求测试可自动执行、相互独立，并在受控条件下可重复运行。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 202,
+        "section": "单元测试 · 14.1 AIR 原则"
+      }
+    ]
+  },
+  {
+    "id": "JL128",
+    "topic": "单元测试",
+    "level": "综合",
+    "type": "single",
+    "stem": "某单测只有数据库里事先留有上一条测试生成的记录，且人工按顺序运行时才通过。如何改造更符合课件？",
+    "options": [
+      "固定所有测试的顺序，保留隐式数据依赖",
+      "每个测试自行准备所需数据和断言，并通过自动回滚或明确清理避免影响其他测试",
+      "在说明文档中要求每次运行前手工补一条数据",
+      "把前一个测试的失败自动忽略"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "既有数据和执行顺序依赖破坏独立及可重复性。把测试准备和收尾放进受控流程，更容易稳定重跑。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 202,
+        "section": "单元测试 · 14.1 与 14.5 单元测试的独立性"
+      },
+      {
+        "file": "java",
+        "page": 206,
+        "section": "单元测试 · 14.1 与 14.5 单元测试的独立性"
+      }
+    ]
+  },
+  {
+    "id": "JL129",
+    "topic": "单元测试",
+    "level": "综合",
+    "type": "multiple",
+    "stem": "核心应用新增手续费计算及跨服务入账联动。哪些措施符合课件的测试粒度与隔离要求？",
+    "options": [
+      "涉及数据库的测试安排自动回滚或明确标记数据",
+      "让每个单测都按顺序使用前一条单测残留的入账记录",
+      "另外用集成测试覆盖跨服务交互",
+      "只验证所有服务同时启动，跳过手续费计算边界值",
+      "给计算方法增加独立、可重复的单测"
+    ],
+    "answer": [
+      0,
+      2,
+      4
+    ],
+    "explanation": "单测用足够小的范围验证计算规则，集成测试负责验证跨边界联动。受控测试数据能避免一次运行影响另一次。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 202,
+        "section": "单元测试 · 14.1–14.5 核心规则的测试设计"
+      },
+      {
+        "file": "java",
+        "page": 203,
+        "section": "单元测试 · 14.1–14.5 核心规则的测试设计"
+      },
+      {
+        "file": "java",
+        "page": 204,
+        "section": "单元测试 · 14.1–14.5 核心规则的测试设计"
+      },
+      {
+        "file": "java",
+        "page": 206,
+        "section": "单元测试 · 14.1–14.5 核心规则的测试设计"
+      }
+    ]
+  },
+  {
+    "id": "JL130",
+    "topic": "单元测试",
+    "level": "综合",
+    "type": "single",
+    "stem": "费用计算方法目前每次从真实远程服务取汇率，用例随时段变化偶尔失败。怎样保持方法级测试的可重复性？",
+    "options": [
+      "锁定测试执行时间为某个工作日，仍依赖真实服务",
+      "测试失败时无限重跑直到通过",
+      "在单测中为计算提供固定汇率输入或替身，真实远程链路另用集成测试验证",
+      "只打印真实汇率，不对费用做断言"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "隔离外部变化可以让方法级测试在相同输入下重复得到相同结果。真实服务交互有自己对应的集成测试边界。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 202,
+        "section": "单元测试 · 14.1–14.2 隔离单测依赖"
+      },
+      {
+        "file": "java",
+        "page": 203,
+        "section": "单元测试 · 14.1–14.2 隔离单测依赖"
+      }
+    ]
+  },
+  {
+    "id": "JL131",
+    "topic": "单元测试",
+    "level": "进阶",
+    "type": "single",
+    "stem": "需求同时要验证一个金额计算方法和支付服务与对账服务的完整交互。按材料如何分配测试？",
+    "options": [
+      "金额计算用单元测试，跨服务交互用集成测试",
+      "两个服务的完整交互只需要验证一个 getter",
+      "两项都必须写成单个庞大的单元测试",
+      "单元测试最小粒度为整个应用"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "课件指出单测通常在方法级，最多到类级。跨类或跨系统的完整交互属于集成测试。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 203,
+        "section": "单元测试 · 14.2 单测粒度与集成测试"
+      }
+    ]
+  },
+  {
+    "id": "JL132",
+    "topic": "单元测试",
+    "level": "进阶",
+    "type": "multiple",
+    "stem": "修改核心业务逻辑并新增规则后，哪些动作符合课件？",
+    "options": [
+      "检查受影响的旧用例，按新规则和预期行为修正并保证通过",
+      "为核心增量补充合适的单元测试",
+      "将测试代码放在 src/test/java",
+      "把测试一并写在业务方法所在的 src/main/java 文件中"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "核心增量代码要求保证单元测试通过，测试放在规定的测试源码目录。改动影响旧用例时要确认预期行为并维护用例。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 204,
+        "section": "单元测试 · 14.3–14.4 测试通过和目录"
+      },
+      {
+        "file": "java",
+        "page": 205,
+        "section": "单元测试 · 14.3–14.4 测试通过和目录"
+      }
+    ]
+  },
+  {
+    "id": "JL133",
+    "topic": "单元测试",
+    "level": "进阶",
+    "type": "multiple",
+    "stem": "按材料，涉及数据库的测试可采用什么方式减少测试记录对其他业务的影响？",
+    "options": [
+      "为测试记录设置明确的前缀或后缀以便识别",
+      "使用自动回滚机制",
+      "让测试依赖任意一笔已有的真实业务记录",
+      "让后续生产交易接管所有测试记录"
+    ],
+    "answer": [
+      0,
+      1
+    ],
+    "explanation": "自动回滚避免残留写入。用命名标记可识别测试产生的数据，便于按既定规则管理或清理。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 206,
+        "section": "单元测试 · 14.5 数据库测试数据隔离"
+      }
+    ]
+  },
+  {
+    "id": "JL134",
+    "topic": "单元测试",
+    "level": "进阶",
+    "type": "multiple",
+    "stem": "材料对开发人员和单测的关系有哪些观点？",
+    "options": [
+      "开发人员需要参与编写和维护单测",
+      "单元部件的正确性关系到系统整体功能",
+      "单测可以交付后永久不维护",
+      "单测与规避线上故障毫无关系",
+      "业务修改后测试也要维护"
+    ],
+    "answer": [
+      0,
+      1,
+      4
+    ],
+    "explanation": "课件纠正了把单测一概交给测试人员、认为单测多余或无需维护的看法。持续维护能够降低部分线上故障风险。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 207,
+        "section": "单元测试 · 14.6 单元测试的维护"
+      }
+    ]
+  },
+  {
+    "id": "JL135",
+    "topic": "安全规约",
+    "level": "综合",
+    "type": "single",
+    "stem": "已登录用户提交某条私信的记录 ID，后端目前只检查登录状态。按材料还需要什么检查？",
+    "options": [
+      "验证当前用户对这条记录拥有读取权限，更新和删除也要校验",
+      "依赖其他人的 ID 很难猜到",
+      "隐藏浏览器按钮，保留后端任意 ID 可访问",
+      "只检查记录 ID 是否为数字"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "登录只能确认身份。属于个人的记录还需资源级授权，避免任意用户越权读取、修改或删除他人的数据。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 209,
+        "section": "安全规约 · 15.1 水平权限校验"
+      }
+    ]
+  },
+  {
+    "id": "JL136",
+    "topic": "安全规约",
+    "level": "综合",
+    "type": "multiple",
+    "stem": "提供“查看个人账户”的检索接口，可根据名称筛选并展示手机号。哪些服务端实现同时符合材料的安全条款？",
+    "options": [
+      "只检查登录态，把该用户传来的账户 ID 视为可信归属证明",
+      "限制筛选和分页参数的有效范围",
+      "对名称条件使用 SQL 参数绑定",
+      "校验请求者有权读取指定个人资源",
+      "展示时将手机号码中间四位脱敏"
+    ],
+    "answer": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "explanation": "该接口需要对象级权限校验、请求参数验证、查询参数绑定和展示脱敏。登录身份本身不能证明对任意账户的访问权限。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 209,
+        "section": "安全规约 · 15.1–15.4 个人账户查询的防护"
+      },
+      {
+        "file": "java",
+        "page": 210,
+        "section": "安全规约 · 15.1–15.4 个人账户查询的防护"
+      },
+      {
+        "file": "java",
+        "page": 211,
+        "section": "安全规约 · 15.1–15.4 个人账户查询的防护"
+      },
+      {
+        "file": "java",
+        "page": 212,
+        "section": "安全规约 · 15.1–15.4 个人账户查询的防护"
+      }
+    ]
+  },
+  {
+    "id": "JL137",
+    "topic": "安全规约",
+    "level": "基础",
+    "type": "single",
+    "stem": "按课件例子，页面如何展示 13912341219 这个用于说明的大陆手机号？",
+    "options": [
+      "13912341219",
+      "完整显示，但把字体调小",
+      "139****1219",
+      "只在页面提示手机号敏感，列表仍显示完整值"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "材料要求展示数据脱敏，示例隐藏手机号的中间四位，同时保留可识别的前后位。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 210,
+        "section": "安全规约 · 15.2 展示敏感数据"
+      }
+    ]
+  },
+  {
+    "id": "JL138",
+    "topic": "安全规约",
+    "level": "综合",
+    "type": "multiple",
+    "stem": "查询同时接受用户名称与排序字段。哪些实现符合材料的防注入原则？",
+    "options": [
+      "使用绑定参数传入查询条件的值",
+      "将允许的排序字段映射到后端预先定义的列名",
+      "只做字符检查，仍把原始输入当作任意字段名拼入 SQL",
+      "直接拼接原始输入作为 SQL 表达式"
+    ],
+    "answer": [
+      0,
+      1
+    ],
+    "explanation": "值用参数绑定。动态字段可以从限定的元数据字段或白名单中映射，避免让用户输入直接决定 SQL 语句结构。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 211,
+        "section": "安全规约 · 15.3 SQL 入参的防护"
+      }
+    ]
+  },
+  {
+    "id": "JL139",
+    "topic": "安全规约",
+    "level": "综合",
+    "type": "multiple",
+    "stem": "接口提供分页、排序、外部地址和正则校验。哪些服务端措施与材料一致？",
+    "options": [
+      "限制正则输入大小并选用可控的表达式",
+      "验证 URL 目标符合服务端应访问的范围",
+      "为每页条数设置范围",
+      "把可用排序项限定在业务支持的集合内",
+      "让前端承担全部校验，后端接受任意参数"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "explanation": "用户请求参数须在服务端验证。条数、排序、URL 和正则输入可能分别带来内存耗尽、慢查询、SSRF、重定向或 ReDoS 等问题。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 212,
+        "section": "安全规约 · 15.4 用户参数的有效性检查"
+      }
+    ]
+  },
+  {
+    "id": "JL140",
+    "topic": "安全规约",
+    "level": "综合",
+    "type": "single",
+    "stem": "表单规则在普通输入下很快，但某些超长输入会让正则匹配占用线程很久。下一项改动如何同时照顾正确性和性能？",
+    "options": [
+      "延长请求超时并继续使用同一高开销规则",
+      "前端限制输入长度，后端不检查",
+      "限制输入长度，并审查验证规则在极端输入下的运行时间",
+      "只增加同时运行正则验证的线程数"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "课件指出普通输入通过并不能证明规则对特殊输入同样安全。服务端限制长度并选用性能可控的正则能减少拒绝服务风险。",
+    "sources": [
+      {
+        "file": "java",
+        "page": 212,
+        "section": "安全规约 · 15.4 参数验证与异常资源消耗"
+      }
+    ]
+  }
+]
